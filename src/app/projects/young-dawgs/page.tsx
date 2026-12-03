@@ -27,6 +27,39 @@ export default function YoungDawgsPage() {
       />
       <ProjectStats items={stats} />
 
+      <Section id="checkpoint" title="One verified compression loading point" kicker="ANSYS compression">
+        <div className="space-y-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <FigureCard
+              src="/images/young-dawgs/geometry-and-deformation.png"
+              caption="The 412-pore specimen before compression and the recovered ANSYS boundary at true scale, without deformation magnification."
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              fit="contain"
+            />
+            <FigureCard
+              src="/images/young-dawgs/ansys-stress.png"
+              caption="Recovered normal and equivalent stress fields from the same independently checked native result."
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              fit="contain"
+            />
+          </div>
+          <p className="text-sm">
+            <a className="underline" href="https://github.com/saahildoshi/Young-Dawgs/tree/54fad159bf5705db56e03963d41e1adce8c58c6c/experiments/pipeline_v0.6.5/run_001/figures">Figure source: Young Dawgs v0.6.5, run 001</a>
+          </p>
+          <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr]">
+            <div className="space-y-5">
+              <p>
+                The v0.6.5 recovery produced one accepted, nonzero measurement for the complete 412-pore model at 0.005% engineering compression. The imposed plate travel was 0.000512 mm, and the recovered nominal compression stress was approximately 0.00590 MPa.
+              </p>
+              <p>
+                This checkpoint demonstrates that the geometry, contact model, solution, and native ANSYS result can be recovered and audited together. It does not establish an effective modulus, stress-strain curve, or comparative material ranking.
+              </p>
+            </div>
+            <PullQuote>Scientific progress here is the verified checkpoint and its evidence chain - not a larger claim than the data supports.</PullQuote>
+          </div>
+        </div>
+      </Section>
+
       <Section id="question" title="The research question connects image generation to material behavior" kicker="Research objective">
         <ProjectBrief
           items={[
@@ -41,9 +74,9 @@ export default function YoungDawgsPage() {
               detail: 'Separate 20-sample development and held-out sets are evaluated using solid fraction, correlation, lineal-path, thickness, and connectivity metrics.',
             },
             {
-              label: 'Mechanics',
-              title: 'Move from morphology to response',
-              detail: 'Qualified geometry is converted to a vector boundary, meshed, imported into ANSYS, and compressed between rigid frictionless plates.',
+              label: 'My decision',
+              title: 'Keep the boundary and quality threshold fixed',
+              detail: 'When the fine mesh missed the 10° minimum-angle requirement, I revised the meshing strategy. The new mesh passed at 11.404° with the same specimen boundary and acceptance threshold.',
             },
           ]}
         />
@@ -112,34 +145,6 @@ export default function YoungDawgsPage() {
           wide
           fit="contain"
         />
-      </Section>
-
-      <Section id="checkpoint" title="The current result is one accepted loading point - not yet a material curve" kicker="ANSYS compression">
-        <div className="space-y-6">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <FigureCard
-              src="/images/young-dawgs/ansys-displacement.png"
-              caption="Recovered vertical displacement and displacement magnitude at the accepted 0.005% compression checkpoint."
-              fit="contain"
-            />
-            <FigureCard
-              src="/images/young-dawgs/ansys-stress.png"
-              caption="Recovered normal and equivalent stress fields from the same independently checked native result."
-              fit="contain"
-            />
-          </div>
-          <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr]">
-            <div className="space-y-5">
-              <p>
-                The v0.6.5 recovery produced one accepted, nonzero measurement for the complete 412-pore model at 0.005% engineering compression. The imposed plate travel was 0.000512 mm, and the recovered nominal compression stress was approximately 0.00590 MPa.
-              </p>
-              <p>
-                This checkpoint demonstrates that the geometry, contact model, solution, and native ANSYS result can be recovered and audited together. It does not establish an effective modulus, stress-strain curve, or comparative material ranking.
-              </p>
-            </div>
-            <PullQuote>Scientific progress here is the verified checkpoint and its evidence chain - not a larger claim than the data supports.</PullQuote>
-          </div>
-        </div>
       </Section>
 
       <Section id="next" title="The next stage is sensitivity qualification before additional loading" kicker="Current work">

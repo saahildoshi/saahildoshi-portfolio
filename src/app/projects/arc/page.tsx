@@ -11,8 +11,8 @@ import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
 const stats = [
-  { label: 'National placement', value: '24th' },
-  { label: 'Qualifying score', value: '9 points' },
+  { label: 'National finals overall', value: '23rd' },
+  { label: 'First finals flight', value: '11 points' },
   { label: 'My role', value: 'Co-Captain' },
 ];
 
@@ -23,7 +23,7 @@ export default function ArcProjectPage() {
         image="/images/arc/Capitol-Hill-Rocket-Team-Picture-350x260.png"
         badge="American Rocketry Challenge · 2024"
         title="Engineering repeatability into a precision flight mission"
-        subtitle="A 605 g competition rocket optimized for an 820 ft apogee, a 43 - 46 second flight, and the safe recovery of a raw egg payload."
+        subtitle="A 605 g competition rocket designed around the qualifying target of 820 ft, a 43 - 46 second flight, and the safe recovery of a raw egg payload."
       />
       <ProjectStats items={stats} />
 
@@ -32,8 +32,8 @@ export default function ArcProjectPage() {
           items={[
             {
               label: 'My role',
-              title: 'Co-Captain',
-              detail: 'I led vehicle design, OpenRocket simulation, custom-component CAD, test planning, and field decisions through the qualifying campaign.',
+              title: 'Co-Captain · Adjustable nose ballast',
+              detail: 'I led vehicle design and custom-component CAD. I used a printed nose cone with adjustable ballast so we could tune apogee and check stability between test flights without rebuilding the airframe.',
             },
             {
               label: 'Mission challenge',
@@ -42,8 +42,8 @@ export default function ArcProjectPage() {
             },
             {
               label: 'Outcome',
-              title: '24th nationally',
-              detail: 'A qualifying score of 9 advanced the team to the national finals and created the performance record that led into NASA Student Launch.',
+              title: '23rd overall at the national finals',
+              detail: 'Oconee County High School (team 24-1423) advanced from qualifying and flew both rounds at the national finals.',
             },
           ]}
         />
@@ -63,7 +63,8 @@ export default function ArcProjectPage() {
       <Section id="constraints" title="The rules became an engineering specification" kicker="Mission definition">
         <TechnicalList
           items={[
-            { label: 'Target apogee', value: '820 ft under the 2024 ruleset.' },
+            { label: 'Qualifying target', value: '820 ft.' },
+            { label: 'Finals targets', value: '850 ft in round one and 800 ft in round two.' },
             { label: 'Flight duration', value: '43 - 46 seconds from launch to landing.' },
             { label: 'Mass', value: '605 g flight-ready with egg payload, below the 650 g maximum.' },
             { label: 'Propulsion', value: 'AeroTech F32-6T motor.' },
@@ -126,11 +127,14 @@ export default function ArcProjectPage() {
         </div>
       </Section>
 
-      <Section id="result" title="The qualifying campaign established a national result" kicker="Outcome">
+      <Section id="result" title="From qualifying to the national finals" kicker="Outcome">
         <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr]">
           <div className="space-y-5">
             <p>
-              The final qualifying score of <strong className="text-white">9</strong> placed the team <strong className="text-white">24th in the nation</strong>. The result validated a simulation-led, test-heavy process and advanced us to the national finals.
+              The <a className="underline" href="https://www.rocketrychallenge.org/result/2024-finalists/">official qualifier list</a> confirms our invitation. The <a className="underline" href="https://www.rocketrychallenge.org/news/alabama-students-crowned-national-champion-in-worlds-largest-rocketry-challenge/">organizer’s flight recap</a> sets out the targets for each round and the 24-team cutoff for the second finals flight.
+            </p>
+            <p>
+              Our first finals flight scored 11 points and advanced us to round two. We scored 72.52 on that flight for a combined 83.52 points and <strong className="text-white">23rd overall</strong> in the <a className="underline" href="https://www.rocketrychallenge.org/result/2024/">official finals standings</a>.
             </p>
             <p>
               ARC also established the team’s foundation for NASA Student Launch: documented testing, custom fabrication, disciplined field operations, and confidence working across an integrated launch vehicle.

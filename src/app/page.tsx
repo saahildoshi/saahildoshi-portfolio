@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 
 const PROOF_POINTS = [
   { value: '4,274.8 ft', label: 'NASA SLI final apogee' },
-  { value: '24th', label: 'ARC national placement' },
+  { value: '23rd', label: '2024 ARC finals overall' },
   { value: '24 g', label: 'ERAS2 measured thrust' },
   { value: 'Spaatz', label: 'CAP cadet-program capstone' },
 ];
@@ -44,7 +44,7 @@ const SELECTED_WORK: Array<{
     index: '04',
     title: 'American Rocketry Challenge',
     discipline: 'Flight Dynamics · Optimization',
-    summary: 'Competition vehicle iterated through simulation and flight testing to achieve a 24th-place national finish.',
+    summary: 'Competition vehicle iterated through simulation and flight testing to achieve 23rd overall at the 2024 national finals.',
     image: '/images/arc/Capitol-Hill-Rocket-Team-Picture-350x260.png',
   },
 ];

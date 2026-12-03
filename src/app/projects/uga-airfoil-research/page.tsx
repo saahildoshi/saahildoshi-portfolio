@@ -14,8 +14,15 @@ const base = '/images/uga-airfoil';
 
 const stats = [
   { label: 'Research duration', value: '8 weeks · 8 hr/day' },
-  { label: 'Best measured efficiency', value: 'L/D ≈ 61.5' },
+  { label: 'Peak measured L/D in paper', value: '3.50' },
   { label: 'Recognition', value: 'AIAA Region II · First Place' },
+];
+
+// Paired 8 m/s tunnel conditions and corresponding Reynolds numbers in paper Tables 3–4.
+const efficiencyAtEight = [
+  { airfoil: 'GOE 265 (peregrine-inspired)', measured: 3.17, predicted: 22.48 },
+  { airfoil: 'NACA 5415', measured: 2.33, predicted: 5.20 },
+  { airfoil: 'GenAI', measured: 1.25, predicted: 1.42 },
 ];
 
 export default function UgaAirfoilResearchPage() {
@@ -29,13 +36,41 @@ export default function UgaAirfoilResearchPage() {
       />
       <ProjectStats items={stats} />
 
+      <Section id="comparison" title="Wind-tunnel measurements and 2D predictions" kicker="AIAA results">
+        <figure className="border border-white/10 bg-surface/70 p-4 sm:p-6">
+          <h3 className="font-medium text-white">Lift-to-drag ratio at 8 m/s and 0° angle of attack</h3>
+          <div className="mt-4 space-y-4">
+            {efficiencyAtEight.map(({ airfoil, measured, predicted }) => (
+              <div key={airfoil}>
+                <h4 className="text-sm font-medium text-white">{airfoil}</h4>
+                {[
+                  { label: 'Measured', value: measured, color: 'bg-accentneongreen' },
+                  { label: 'Predicted', value: predicted, color: 'bg-primary-foreground/60' },
+                ].map(({ label, value, color }) => (
+                  <div key={label} className="mt-2 grid grid-cols-[5rem,1fr,3rem] items-center gap-2 font-mono text-xs">
+                    <span>{label}</span>
+                    <div aria-hidden="true" className="h-2 bg-primary">
+                      <div className={`h-full ${color}`} style={{ width: `${value / 25 * 100}%` }} />
+                    </div>
+                    <span className="text-right tabular-nums">{value.toFixed(2)}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <figcaption className="mt-5 border-t border-white/10 pt-4 text-sm">
+            At this shared test condition, measurements and NeuralFoil gave the same ordering. The largest gap was for GOE 265 (3.17 measured versus 22.48 predicted). The 2D model omits finite-wing effects such as induced drag. <a href="/Integrated_Aero_Structural_Optimization_of_Bio_Inspired_and_Generative_AI_Airfoils_with_Internal_Lattice_Architectures_Final.pdf#page=6" className="underline">AIAA paper, Tables 3–4</a>
+          </figcaption>
+        </figure>
+      </Section>
+
       <Section id="overview" title="The research question required both computation and experiment" kicker="Case study">
         <ProjectBrief
           items={[
             {
               label: 'My role',
               title: 'Full-pipeline student researcher',
-              detail: 'Under Dr. Ramana Pidaparti’s mentorship, I worked across geometry selection, XFOIL analysis, CAD, fabrication, test-rig use, data interpretation, and presentation.',
+              detail: 'I used XFOIL to screen profiles and built Fusion 360 models with common chord, span, and mounting interfaces so the tunnel comparison could focus on profile geometry.',
             },
             {
               label: 'Research question',
@@ -113,28 +148,28 @@ export default function UgaAirfoilResearchPage() {
         <DecisionGrid
           items={[
             {
-              label: 'Efficiency',
-              title: 'Peregrine-inspired · L/D ≈ 61.5',
-              detail: 'The peregrine-derived geometry produced the highest lift-to-drag ratio under the tested conditions, making it the most aerodynamically efficient candidate in the study.',
+              label: 'Measured efficiency',
+              title: 'GOE 265 · L/D 3.17–3.50',
+              detail: 'The peregrine-inspired wing returned stable measurements across all four speeds in the conference paper.',
             },
             {
-              label: 'Absolute lift',
-              title: 'Hawk-inspired · up to 6.757 N',
-              detail: 'The hawk section generated the greatest measured lift, illustrating that the preferred geometry depends on whether efficiency or lift capacity dominates the mission.',
+              label: 'Stability limit',
+              title: 'GenAI and NACA 5415',
+              detail: 'Both wings became unstable above 10 m/s in the paper’s mounting setup.',
             },
             {
-              label: 'Design-space value',
-              title: 'AI geometry remained competitive',
-              detail: 'The generated airfoil approached the bio-inspired candidates in portions of the test range, supporting AI as an exploration tool rather than a substitute for validation.',
+              label: 'Computational benchmark',
+              title: 'Hawk-inspired S1223',
+              detail: 'The conference paper included this profile in its 2D prediction matrix only.',
             },
           ]}
         />
         <div className="grid gap-6 md:grid-cols-2">
           <FigureCard src={`${base}/Final-Formative-Testing-Results.png`} caption="Formative tunnel runs used to refine setup and calibration." />
-          <FigureCard src={`${base}/Final-WindTunnel(Summative-Testing)-Results.png`} caption="Summative wind-tunnel comparison under matched final conditions." />
+          <FigureCard src={`${base}/Final-WindTunnel(Summative-Testing)-Results.png`} caption="Science-fair summative tunnel measurements from the earlier study." />
         </div>
         <p>
-          XFOIL and tunnel results agreed in their broad trends even when their absolute values differed. Surface roughness, printed tolerances, small alignment errors, and finite-model effects provided plausible explanations and became part of the final uncertainty discussion.
+          XFOIL supported the earlier candidate screening. The conference paper used NeuralFoil for the paired comparison above and discussed induced drag and mounting effects as contributors to the measured differences.
         </p>
       </Section>
 

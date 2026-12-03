@@ -11,6 +11,7 @@ export type FigureCardProps = {
   ultraWide?: boolean;
   fit?: 'contain' | 'cover';
   position?: string;
+  sizes?: string;
   className?: string;
 };
 
@@ -24,6 +25,7 @@ export function FigureCard({
   ultraWide,
   fit = 'contain',
   position,
+  sizes = "(min-width: 1024px) 33vw, 100vw",
   className,
 }: FigureCardProps) {
   // Determine aspect ratio
@@ -47,7 +49,7 @@ export function FigureCard({
           alt={caption}
           fill
           className={cn(fit === 'cover' ? 'object-cover' : 'object-contain p-5', position)}
-          sizes="(min-width: 1024px) 33vw, 100vw"
+          sizes={sizes}
         />
       </div>
       <figcaption className="border-t border-white/10 px-5 py-4 font-mono text-xs leading-5 text-primary-foreground/60">
