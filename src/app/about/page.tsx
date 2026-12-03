@@ -20,7 +20,7 @@ const MILESTONES = [
   ['2025', 'Completed the Governor’s Honors Program and helped develop a functioning ERAS2 ionic engine producing 24 g total thrust.'],
   ['2025', 'Project RANCH completed NASA Student Launch with a measured final apogee of 4,274.8 ft.'],
   ['2024-2026', 'Conducted UGA airfoil research and presented the resulting work through science-fair and technical-review settings. Recognized at the AIAA Region II Conference as 1st Place in the High School Category.'],
-  ['2024', 'Co-led an American Rocketry Challenge team to 24th place nationally.'],
+  ['2024', 'Co-led an American Rocketry Challenge team to 23rd overall at the 2024 national finals.'],
   ['Ongoing', 'Serve as a Civil Air Patrol Cadet Colonel and Squadron Commander, leading approximately 30 cadets.'],
 ];
 

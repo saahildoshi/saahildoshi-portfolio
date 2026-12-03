@@ -63,7 +63,7 @@ const PROJECTS: Project[] = [
     timeline: '2023 - 2024',
     discipline: 'Flight optimization',
     role: 'Co-Captain',
-    result: '24th nationally',
+    result: '23rd overall at the 2024 national finals',
     image: '/images/arc/Capitol-Hill-Rocket-Team-Picture-350x260.png',
     tier: 'selected',
   },

@@ -33,7 +33,7 @@ export default function NasaSliPage() {
             {
               label: 'My ownership',
               title: 'Payload Team Lead',
-              detail: 'I led ACORN architecture, packaging, CAD coordination, test planning, field integration, and the documentation of payload interfaces.',
+              detail: 'I led ACORN packaging and integrated the 360° camera mount with the removable nose cone. The same cone doubled as ballast, balancing space for the camera with the forward mass needed for stability and apogee tuning.',
             },
             {
               label: 'System challenge',
@@ -46,6 +46,11 @@ export default function NasaSliPage() {
               detail: 'After two full-scale tests, the final Huntsville flight reached 4,274.8 ft against the nominal 4,300 ft mission target.',
             },
           ]}
+        />
+        <FigureCard
+          src="/images/nasa-sli/NoseCone-and-Camera-Assembly.png"
+          caption="Project RANCH forward assembly CAD showing the 360° camera mount and removable nose cone that doubled as ballast. From the team’s NASA Student Launch report."
+          sizes="(min-width: 1280px) 1152px, 100vw"
         />
         <div className="grid gap-10 pt-4 lg:grid-cols-[1.25fr,0.75fr]">
           <div className="space-y-5">
@@ -103,9 +108,8 @@ export default function NasaSliPage() {
             },
           ]}
         />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           <FigureCard src="/images/nasa-sli/Payload-Bay-Assembly.png" caption="ACORN payload-bay assembly and sensor packaging." />
-          <FigureCard src="/images/nasa-sli/NoseCone-and-Camera-Assembly.png" caption="Nose and 360° camera assembly integrated ahead of the payload bay." />
           <FigureCard src="/images/nasa-sli/AvBay-Assembled-RealLife-Picture.png" caption="Flight avionics bay during physical integration." fit="cover" />
         </div>
       </Section>

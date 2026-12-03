@@ -33,7 +33,7 @@ export default function LevelOneFleetPage() {
             {
               label: 'My focus',
               title: 'BEAMS mission architecture',
-              detail: 'I developed the Botanical Experiment on Aeronautical Mechanical Stress concept, payload arrangement, and integration into the shared modular vehicle.',
+              detail: 'I developed the BEAMS sample layout and integrated it into the shared vehicle. A transition between body diameters gave the experiment more room while retaining the common booster and avionics.',
             },
             {
               label: 'Platform challenge',

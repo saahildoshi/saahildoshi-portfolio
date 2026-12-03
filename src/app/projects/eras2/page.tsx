@@ -33,7 +33,7 @@ export default function Eras2ProjectPage() {
             {
               label: 'My role',
               title: 'Engine subteam',
-              detail: 'I developed electrode concepts, defined thrust-testing procedures, documented nonconformances, and coordinated engine-to-wing interfaces with the Flight team.',
+              detail: 'I developed electrode concepts and test procedures. After an attachment failed, I documented it and helped move the design toward one-piece brackets and spar-aligned mounting points.',
             },
             {
               label: 'Design challenge',

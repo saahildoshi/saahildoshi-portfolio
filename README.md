@@ -10,7 +10,7 @@ A Next.js portfolio documenting aerospace engineering projects through requireme
 
 - **NASA Student Launch Initiative — Project RANCH:** Payload Team Lead for a 92-inch fiberglass launch vehicle that reached a measured 4,274.8 ft final apogee.
 - **UGA airfoil research:** XFOIL analysis, Fusion 360 modeling, additive manufacturing, and wind-tunnel validation of control, bio-inspired, and AI-generated airfoils.
-- **American Rocketry Challenge:** Co-Captain of a team that placed 24th nationally.
+- **American Rocketry Challenge:** Co-Captain of a team that placed 23rd overall at the 2024 national finals.
 - **ERAS2 ionic-wind aircraft:** Engine-subteam work during a four-week residential engineering program averaging approximately 65 hours per week; the final functioning engine produced 24 g of total thrust.
 - **Civil Air Patrol:** Cadet Captain and Squadron Commander responsible for approximately 30 cadets.
 - **BEAMS research rocket:** Modular biological-payload vehicle developed within an AIAA-published project; NAR Level 1 certification is in progress.
