@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 
 import { AnimatedSection } from '@/components/animated/AnimatedSection';
+import { ProjectGallery } from '@/components/ProjectGallery';
 import { Button } from '@/components/ui/button';
 
 const PROOF_POINTS = [
@@ -23,25 +24,33 @@ const SELECTED_WORK: Array<{
   imageClassName?: string;
 }> = [
   {
-    href: '/projects/young-dawgs',
+    href: '/projects/gears-and-spears',
     index: '02',
+    title: 'Gears & Spears',
+    discipline: 'Robotics · FIRST Tech Challenge',
+    summary: 'Our first retrieval mechanism twisted on contact. I revised the approach angle, added rollers, and tested the changes at the field.',
+    image: '/images/gears-and-spears/team.webp',
+  },
+  {
+    href: '/projects/young-dawgs',
+    index: '03',
     title: 'AI Microstructure Mechanics',
     discipline: 'Computational Mechanics · Research',
-    summary: 'A Python-to-ANSYS research pipeline connecting generated porous microstructures to verified morphology, meshing, and mechanical-response evidence.',
+    summary: 'I kept the geometry of a 412-pore specimen fixed while improving its mesh, then verified one compression point in ANSYS.',
     image: '/images/young-dawgs/ansys-stress.png',
     imageClassName: 'object-cover transition duration-700 group-hover:scale-[1.025]',
   },
   {
     href: '/projects/uga-airfoil-research',
-    index: '03',
+    index: '04',
     title: 'Bio-Inspired & AI Airfoil Research',
     discipline: 'Aerodynamics · Research',
-    summary: 'An eight-week research program combining XFOIL analysis, parametric CAD, additive manufacturing, and physical wind-tunnel validation.',
+    summary: 'The model and the wind tunnel ranked three wings in the same order. For one wing, the predicted lift-to-drag ratio was seven times the measured value.',
     image: '/images/uga-airfoil/Cashton&Saahil-Presenting.jpeg',
   },
   {
     href: '/projects/arc',
-    index: '04',
+    index: '05',
     title: 'American Rocketry Challenge',
     discipline: 'Flight Dynamics · Optimization',
     summary: 'Competition vehicle iterated through simulation and flight testing to achieve 23rd overall at the 2024 national finals.',
@@ -84,15 +93,15 @@ export default function HomePage() {
           <AnimatedSection className="relative z-10 max-w-2xl">
             <p className="eyebrow">Class of 2027 · Aerospace Engineering</p>
             <h1 className="mt-7 text-[clamp(3rem,7vw,6.2rem)] font-medium leading-[0.91] tracking-[-0.065em] text-white">
-              Engineering systems from analysis to flight.
+              From the workbench to the launch pad.
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-8 text-primary-foreground/70 sm:text-xl">
-              I&apos;m Saahil Doshi, a student engineer developing launch vehicles, experimental propulsion systems, aerodynamic research, and computational material models through simulation, fabrication, and physical testing.
+              I&apos;m Saahil Doshi. I build rocket payloads and competition robots, then test how closely the hardware matches my models. At UGA, I study airfoils and porous materials.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link href="/projects" className="gap-2">
-                  Inspect projects <ArrowDownRight className="h-4 w-4" />
+                  Explore projects <ArrowDownRight className="h-4 w-4" />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
@@ -104,24 +113,7 @@ export default function HomePage() {
           </AnimatedSection>
 
           <AnimatedSection className="relative lg:pl-8">
-            <div className="relative aspect-[4/5] overflow-hidden border border-white/15 bg-surface sm:aspect-[16/13] lg:aspect-[4/5]">
-              <Image
-                src="/images/uga-airfoil/Cashton&Saahil-Presenting.jpeg"
-                alt="Saahil Doshi presenting aerospace research at an AIAA event"
-                fill
-                priority
-                className="object-cover object-[55%_center] grayscale-[12%]"
-                sizes="(min-width: 1024px) 48vw, 100vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 border-t border-white/15 bg-primary/75 px-5 py-4 backdrop-blur-md">
-                <div>
-                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-accentneongreen">Research communication</p>
-                  <p className="mt-1 text-sm text-white">Presenting aero-structural research · AIAA</p>
-                </div>
-                <span className="font-mono text-xs text-primary-foreground/45">01 / 04</span>
-              </div>
-            </div>
+            <ProjectGallery />
             <div aria-hidden className="absolute -right-16 -top-8 -z-10 hidden h-40 w-40 border-r border-t border-accentneongreen/25 lg:block" />
           </AnimatedSection>
         </div>
@@ -189,18 +181,18 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <p className="eyebrow">Selected work</p>
-              <h2 className="mt-4 text-4xl font-medium tracking-[-0.045em] text-white sm:text-5xl">Research, flight, and propulsion.</h2>
+              <h2 className="mt-4 text-4xl font-medium tracking-[-0.045em] text-white sm:text-5xl">Robotics, research, and flight.</h2>
             </div>
             <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-primary-foreground/65 hover:text-accentneongreen">
               View project index <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-px bg-white/10 lg:grid-cols-3">
+          <div className="mt-12 grid gap-px bg-white/10 md:grid-cols-2">
             {SELECTED_WORK.map((project) => (
               <Link key={project.href} href={project.href} className="group flex flex-col bg-primary">
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface">
-                  <Image src={project.image} alt="" fill className={project.imageClassName ?? 'object-cover transition duration-700 group-hover:scale-[1.025]'} sizes="(min-width: 1024px) 33vw, 100vw" />
+                  <Image src={project.image} alt="" fill className={project.imageClassName ?? 'object-cover transition duration-700 group-hover:scale-[1.025]'} sizes="(min-width: 768px) 50vw, 100vw" />
                   <span className="absolute left-4 top-4 border border-white/20 bg-primary/75 px-2 py-1 font-mono text-[0.65rem] text-white backdrop-blur">{project.index}</span>
                 </div>
                 <div className="flex flex-1 flex-col border-x border-b border-white/10 p-6">
@@ -221,7 +213,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <AnimatedSection>
             <p className="eyebrow">Leadership · Civil Air Patrol</p>
-            <h2 className="mt-5 text-4xl font-medium leading-tight tracking-[-0.045em] text-white sm:text-5xl">Engineering teams require more than technical competence.</h2>
+            <h2 className="mt-5 text-4xl font-medium leading-tight tracking-[-0.045em] text-white sm:text-5xl">Leading a squadron of 30 cadets.</h2>
             <p className="mt-6 max-w-xl text-lg leading-8 text-primary-foreground/68">
               As a Cadet Colonel and Squadron Commander, I lead approximately 30 cadets alongside 15 senior members, plan weekly training, mentor developing leaders, and teach aerospace concepts through applied activities. I earned the General Carl A. Spaatz Award, the cadet program&apos;s capstone honor.
             </p>
@@ -265,8 +257,8 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <p className="eyebrow">Research · Admissions · Collaboration</p>
-            <h2 className="mt-5 text-4xl font-medium leading-tight tracking-[-0.05em] text-white sm:text-6xl">Looking for the complete technical record?</h2>
-            <p className="mt-6 text-lg text-primary-foreground/65">Inspect the case studies, open the supporting reports, or download my résumé for a concise overview.</p>
+            <h2 className="mt-5 text-4xl font-medium leading-tight tracking-[-0.05em] text-white sm:text-6xl">Explore the full project archive.</h2>
+            <p className="mt-6 text-lg text-primary-foreground/65">Browse flight logs, research papers, technical drawings, and our robotics notebook.</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <Button asChild size="lg"><Link href="/projects">Project index</Link></Button>

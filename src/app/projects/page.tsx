@@ -32,6 +32,18 @@ const PROJECTS: Project[] = [
   },
   {
     number: '02',
+    title: 'Gears & Spears',
+    href: '/projects/gears-and-spears',
+    summary: 'I redesigned the flower retrieval mechanism on our BioBuzz robot and coached Team 14682 through three meets. The notebook follows the build from early sketches to field trials.',
+    timeline: 'Aug – Dec 2026',
+    discipline: 'Competition robotics',
+    role: 'Flower retrieval · Match coach',
+    result: '2nd of 8 at Meet 2',
+    image: '/images/gears-and-spears/robot.webp',
+    tier: 'selected',
+  },
+  {
+    number: '03',
     title: 'Young Dawgs - AI Microstructure Mechanics',
     href: '/projects/young-dawgs',
     summary: 'A reproducible Python-to-ANSYS pipeline for generating porous microstructures, evaluating morphology and connectivity, preserving geometry, and recovering mechanical-response fields.',
@@ -44,7 +56,7 @@ const PROJECTS: Project[] = [
     tier: 'selected',
   },
   {
-    number: '03',
+    number: '04',
     title: 'Bio-Inspired & AI Airfoil Research',
     href: '/projects/uga-airfoil-research',
     summary: 'An eight-week research pipeline comparing control, bio-inspired, and AI-generated airfoils through analysis, CAD, additive manufacturing, and wind-tunnel testing.',
@@ -56,7 +68,7 @@ const PROJECTS: Project[] = [
     tier: 'selected',
   },
   {
-    number: '04',
+    number: '05',
     title: 'American Rocketry Challenge',
     href: '/projects/arc',
     summary: 'A competition launch vehicle optimized for a constrained altitude and flight-time mission through repeated simulation, fabrication, and flight testing.',
@@ -68,7 +80,7 @@ const PROJECTS: Project[] = [
     tier: 'selected',
   },
   {
-    number: '05',
+    number: '06',
     title: 'ERAS2 Ionic-Wind Aircraft',
     href: '/projects/eras2',
     summary: 'A four-week residential engineering program developing an integrated electrohydrodynamic propulsion and airframe system.',
@@ -80,7 +92,7 @@ const PROJECTS: Project[] = [
     tier: 'selected',
   },
   {
-    number: '06',
+    number: '07',
     title: 'Civil Air Patrol',
     href: '/projects/civil-air-patrol',
     summary: 'Squadron command, aerospace education, mentorship, and weekly operational planning for a cadet organization at Ben Epps Airport.',
@@ -93,7 +105,7 @@ const PROJECTS: Project[] = [
     tier: 'additional',
   },
   {
-    number: '07',
+    number: '08',
     title: 'BEAMS Research Rocket',
     href: '/projects/level1',
     summary: 'A modular high-power research vehicle carrying a biological payload of 132 germinated bean samples, developed within an AIAA-published fleet architecture.',
@@ -105,7 +117,7 @@ const PROJECTS: Project[] = [
     tier: 'additional',
   },
   {
-    number: '08',
+    number: '09',
     title: 'Governor’s Honors Program - Mechanical & Aerospace',
     href: '/projects/ghp-mechanical-aero',
     summary: 'A four-week residential program combining calculus-based physics, thermodynamics, signal processing, and sustained applied engineering work.',
@@ -120,7 +132,7 @@ const PROJECTS: Project[] = [
 
 function ProjectRow({ project }: { project: Project }) {
   return (
-    <Link href={project.href} className="group grid gap-0 border border-white/10 bg-primary lg:grid-cols-[0.9fr_1.1fr]">
+    <Link id={project.href.split('/').pop()} href={project.href} className="group grid scroll-mt-24 gap-0 border border-white/10 bg-primary lg:grid-cols-[0.9fr_1.1fr]">
       <div className="relative min-h-72 overflow-hidden bg-surface lg:min-h-[25rem]">
         <Image
           src={project.image}
@@ -158,21 +170,28 @@ export default function ProjectsPage() {
 
   return (
     <div>
-      <header className="border-b border-white/10 py-16 sm:py-24">
+      <header className="border-b border-white/10 py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-6">
           <p className="eyebrow">Project index · 2023 - present</p>
-          <h1 className="mt-6 max-w-4xl text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-white sm:text-7xl">Engineering work documented from requirement to result.</h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-primary-foreground/65">Selected launch systems, aerodynamic research, experimental propulsion, and leadership programs. Each case study separates personal responsibility from team outcomes and links supporting evidence where available.</p>
+          <h1 className="mt-6 max-w-4xl text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-white sm:text-7xl">Engineering projects</h1>
+          <nav aria-label="Jump to a project" className="mt-8 flex flex-wrap gap-2">
+            {featured.map((project) => (
+              <a key={project.href} href={`#${project.href.split('/').pop()}`} className="border border-white/15 px-4 py-3 text-sm hover:border-accentneongreen hover:text-accentneongreen">
+                {project.discipline}
+              </a>
+            ))}
+            <a href="#additional" className="border border-white/15 px-4 py-3 text-sm hover:border-accentneongreen hover:text-accentneongreen">More work &amp; leadership</a>
+          </nav>
         </div>
       </header>
 
-      <section className="py-16 sm:py-24">
+      <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-6xl space-y-8 px-6">
           {featured.map((project) => <ProjectRow key={project.href} project={project} />)}
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-[#0c1011] py-16 sm:py-24">
+      <section id="additional" className="border-t border-white/10 bg-[#0c1011] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-6">
           <p className="eyebrow">Additional work & leadership</p>
           <div className="mt-8 grid gap-px bg-white/10 lg:grid-cols-3">
