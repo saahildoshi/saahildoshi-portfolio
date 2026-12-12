@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk } from 'next/font/google';
+import { IBM_Plex_Mono, Space_Grotesk } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: '400', variable: '--font-geist-mono' });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${spaceGrotesk.variable} bg-primary text-primary-foreground`}>
+      <body className={`${spaceGrotesk.variable} ${mono.variable} bg-primary text-primary-foreground`}>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-6D1P22S7QM" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];

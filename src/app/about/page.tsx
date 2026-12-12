@@ -14,6 +14,7 @@ const METHODS = [
 ];
 
 const MILESTONES = [
+  ['2026', 'Took responsibility for the Gears & Spears flower retrieval mechanism and coached Team 14682 during matches.'],
   ['2026', 'Began a UGA Young Dawgs internship with Dr. Xianqiao Wang, developing a reproducible microstructure-generation and 2D ANSYS compression pipeline.'],
   ['2026', 'Earned the General Carl A. Spaatz Award and promotion to Civil Air Patrol Cadet Colonel while serving as Squadron Commander.'],
   ['2026', 'BEAMS modular research rocket documented in an AIAA-published project; NAR Level 1 certification remains in progress.'],
@@ -31,12 +32,12 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <p className="eyebrow">About · Class of 2027</p>
-            <h1 className="mt-6 text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-white sm:text-7xl">A student engineer committed to evidence, iteration, and useful systems.</h1>
+            <h1 className="mt-6 text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-white sm:text-7xl">I like finding out where the model breaks.</h1>
             <p className="mt-7 text-lg leading-8 text-primary-foreground/68">
-              I am a senior at Oconee County High School pursuing aerospace engineering. My work spans flight-tested rockets, aerodynamic and computational mechanics research, electrohydrodynamic propulsion, technical publication, and sustained youth leadership.
+              I’m Saahil, a senior at Oconee County High School. I started with a rocket that had to carry an egg to 820 feet. A year later, I led the payload team on a NASA Student Launch vehicle that reached 4,274.8 feet.
             </p>
             <p className="mt-5 text-lg leading-8 text-primary-foreground/68">
-              I am most interested in the point where analysis becomes hardware: defining constraints, evaluating a design, building the system, measuring its performance, and documenting what the result actually demonstrates.
+              At UGA, I saw a wing perform very differently in the tunnel than it did in a two-dimensional model. As a robotics coach and Civil Air Patrol squadron commander, I’ve learned to bring the same question to a team debrief. What did we miss, and how can we test it?
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild><Link href="/projects">Inspect projects</Link></Button>
@@ -57,7 +58,7 @@ export default function AboutPage() {
           <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
             <div>
               <p className="eyebrow">How I work</p>
-              <h2 className="mt-5 text-4xl font-medium tracking-[-0.045em] text-white">Technical range supported by project evidence.</h2>
+              <h2 className="mt-5 text-4xl font-medium tracking-[-0.045em] text-white">Tools I use in the lab and field.</h2>
             </div>
             <div className="border-t border-white/10">
               {METHODS.map(([title, detail], index) => (
@@ -80,9 +81,9 @@ export default function AboutPage() {
           </figure>
           <div>
             <p className="eyebrow">Team responsibility</p>
-            <h2 className="mt-5 text-4xl font-medium leading-tight tracking-[-0.045em] text-white">Personal ownership within larger engineering programs.</h2>
-            <p className="mt-6 leading-7 text-primary-foreground/68">My portfolio distinguishes between team outcomes and my direct contribution. On Project RANCH, I served as Payload Team Lead. In ARC, I served as Co-Captain. In ERAS2, I worked on the engine subteam. In Young Dawgs, I build and validate the computational pipeline. In Civil Air Patrol, I hold direct command and instructional responsibility as a Cadet Colonel.</p>
-            <p className="mt-5 leading-7 text-primary-foreground/68">That distinction matters: strong engineering is collaborative, but an accurate technical record should still make ownership, interfaces, and decisions clear.</p>
+            <h2 className="mt-5 text-4xl font-medium leading-tight tracking-[-0.045em] text-white">What changed when I became a lead</h2>
+            <p className="mt-6 leading-7 text-white/75">On Project RANCH, moving a camera meant talking to the people responsible for stability, recovery, and assembly in the field. As payload lead, I coordinated those decisions and documented how the pieces fit together.</p>
+            <p className="mt-5 leading-7 text-white/75">I take that experience to the robotics field. I built the flower retrieval mechanism, but as match coach I also had to help the drivers recognize when to change their approach.</p>
           </div>
         </div>
       </section>

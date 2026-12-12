@@ -18,12 +18,12 @@ const stats = [
 
 export default function Eras2ProjectPage() {
   return (
-    <main className="min-h-screen bg-primary text-primary-foreground">
+    <article className="min-h-screen bg-primary text-primary-foreground">
       <AnimatedHero
         image="/images/eras2/Plane-In-Workshop.jpeg"
         badge="Georgia Governor’s Honors Program · 2025"
         title="ERAS2 - electroaerodynamic aircraft"
-        subtitle="A four-week systems-engineering sprint to design, fabricate, test, and integrate an ionic-wind propulsion system into a flight-capable airframe."
+        subtitle="When an attachment failed, I documented the break and helped revise the mounts. Our four modules produced 24 g of total thrust."
       />
       <ProjectStats items={stats} />
 
@@ -60,7 +60,7 @@ export default function Eras2ProjectPage() {
         </div>
       </Section>
 
-      <Section id="development" title="Three decisions shaped the final engine" kicker="Design evolution">
+      <Section id="development" title="From a wing-length concept to four modules" kicker="Design evolution">
         <DecisionGrid
           items={[
             {
@@ -80,7 +80,8 @@ export default function Eras2ProjectPage() {
             },
           ]}
         />
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-3">
+          <FigureCard src="/images/eras2/Engine-Initial-Design.png" caption="Early engine concept before the team split the span into replaceable modules." />
           <FigureCard
             src="/images/eras2/Engine-Thrust-Test-Rig.jpeg"
             caption="Final electrode modules in the rigid thrust-test fixture."
@@ -153,6 +154,6 @@ export default function Eras2ProjectPage() {
           secondary={{ href: '/images/eras2/Anode%20Blades.pdf', label: 'Open anode drawing' }}
         />
       </Section>
-    </main>
+    </article>
   );
 }

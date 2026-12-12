@@ -18,22 +18,27 @@ const stats = [
 
 export default function YoungDawgsPage() {
   return (
-    <main className="min-h-screen bg-primary text-primary-foreground">
+    <article className="min-h-screen bg-primary text-primary-foreground">
       <AnimatedHero
         image="/images/young-dawgs/ansys-stress.png"
         badge="UGA Young Dawgs · Bio-Digital Mechanics Lab · 2026 - present"
-        title="From AI-generated microstructures to mechanics that can be tested"
-        subtitle="A research internship with Dr. Xianqiao Wang developing a reproducible Python-to-ANSYS pipeline for generating, evaluating, meshing, and mechanically testing porous material microstructures."
+        title="Inside a porous material"
+        subtitle="When my first mesh failed, I kept the 412 pores intact and changed the meshing strategy. That let me check one compression result against the original geometry."
       />
       <ProjectStats items={stats} />
 
       <Section id="checkpoint" title="One verified compression loading point" kicker="ANSYS compression">
         <div className="space-y-6">
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-3">
             <FigureCard
               src="/images/young-dawgs/geometry-and-deformation.png"
               caption="The 412-pore specimen before compression and the recovered ANSYS boundary at true scale, without deformation magnification."
               sizes="(min-width: 1024px) 50vw, 100vw"
+              fit="contain"
+            />
+            <FigureCard
+              src="/images/young-dawgs/mesh-before-after.png"
+              caption="Local comparison of the rejected and accepted fine meshes. The boundary is unchanged while midside placement and element quality improve."
               fit="contain"
             />
             <FigureCard
@@ -44,7 +49,7 @@ export default function YoungDawgsPage() {
             />
           </div>
           <p className="text-sm">
-            <a className="underline" href="https://github.com/saahildoshi/Young-Dawgs/tree/54fad159bf5705db56e03963d41e1adce8c58c6c/experiments/pipeline_v0.6.5/run_001/figures">Figure source: Young Dawgs v0.6.5, run 001</a>
+            <a className="underline" href="https://github.com/saahildoshi/Young-Dawgs/tree/54fad159bf5705db56e03963d41e1adce8c58c6c/experiments/pipeline_v0.6.5/run_001/figures">Geometry and stress fields · Young Dawgs v0.6.5, run 001</a>
           </p>
           <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr]">
             <div className="space-y-5">
@@ -124,7 +129,7 @@ export default function YoungDawgsPage() {
       </Section>
 
       <Section id="meshing" title="Mesh remediation preserved the boundary while improving element quality" kicker="Geometry and finite elements">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr,1.15fr] lg:items-start">
+        <div className="space-y-5">
           <div className="space-y-5">
             <p>
               The initial fine mesh failed the frozen 10° minimum-angle gate at 8.28°. I changed the meshing strategy without changing the immutable vector boundary or relaxing the acceptance threshold.
@@ -133,11 +138,7 @@ export default function YoungDawgsPage() {
               The revised mesh passed at 11.404° with 2,766,505 nodes and 1,261,670 quadratic triangular elements. That result established a defensible input for the full microstructure model rather than forcing a mechanically convenient geometry.
             </p>
           </div>
-          <FigureCard
-            src="/images/young-dawgs/mesh-before-after.png"
-            caption="Local comparison of the rejected and accepted fine meshes. The boundary is unchanged while midside placement and element quality improve."
-            fit="contain"
-          />
+          <a href="#checkpoint" className="text-accentneongreen underline">Compare the mesh and stress fields above</a>
         </div>
         <FigureCard
           src="/images/young-dawgs/ansys-compression-setup.png"
@@ -178,6 +179,6 @@ export default function YoungDawgsPage() {
           secondary={{ href: '/contact', label: 'Discuss the research' }}
         />
       </Section>
-    </main>
+    </article>
   );
 }

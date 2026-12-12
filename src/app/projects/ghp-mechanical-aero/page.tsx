@@ -18,7 +18,7 @@ const stats = [
 
 export default function GhpmAeroPage() {
   return (
-    <main className="min-h-screen bg-primary text-primary-foreground">
+    <article className="min-h-screen bg-primary text-primary-foreground">
       <AnimatedHero
         image="/images/ghp/Full-GHP-Engineering(Including-Other-Concentrations).jpeg"
         badge="Georgia Governor’s Honors Program · 2025"
@@ -122,6 +122,6 @@ export default function GhpmAeroPage() {
         </div>
         <ProjectActions primary={{ href: '/projects/eras2', label: 'View ERAS2 capstone' }} />
       </Section>
-    </main>
+    </article>
   );
 }

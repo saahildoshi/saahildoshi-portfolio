@@ -18,14 +18,26 @@ const stats = [
 
 export default function ArcProjectPage() {
   return (
-    <main className="min-h-screen bg-primary text-primary-foreground">
+    <article className="min-h-screen bg-primary text-primary-foreground">
       <AnimatedHero
         image="/images/arc/Capitol-Hill-Rocket-Team-Picture-350x260.png"
         badge="American Rocketry Challenge · 2024"
-        title="Engineering repeatability into a precision flight mission"
+        title="American Rocketry Challenge"
         subtitle="A 605 g competition rocket designed around the qualifying target of 820 ft, a 43 - 46 second flight, and the safe recovery of a raw egg payload."
       />
       <ProjectStats items={stats} />
+
+      <Section id="rounds" title="Three targets, one national final" kicker="2024 competition">
+        <ol className="grid gap-px bg-white/15 sm:grid-cols-3">
+          {[
+            ['Qualifying','820 ft','We earned a place in the national finals.'],
+            ['Finals · Round 1','850 ft','11 points moved us into the top 24.'],
+            ['Finals · Round 2','800 ft','72.52 points brought our total to 83.52, placing us 23rd overall.'],
+          ].map(([stage,target,result])=><li key={stage} className="bg-surface p-6">
+            <p className="eyebrow">{stage}</p><p className="my-4 text-3xl text-cyan-200">{target} target</p>{result}
+          </li>)}
+        </ol>
+      </Section>
 
       <Section id="overview" title="Small score differences came from system-level discipline" kicker="Case study">
         <ProjectBrief
@@ -189,6 +201,6 @@ export default function ArcProjectPage() {
         />
         <ProjectActions primary={{ href: '/projects/nasa-sli', label: 'Continue to NASA SLI' }} />
       </Section>
-    </main>
+    </article>
   );
 }

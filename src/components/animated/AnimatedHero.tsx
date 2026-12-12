@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 import { Image } from '@/components/ui/image';
 import { cn } from '@/lib/utils';
@@ -16,6 +16,7 @@ type AnimatedHeroProps = {
 };
 
 export function AnimatedHero({ image, badge, title, subtitle, actions, className }: AnimatedHeroProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <section className={cn('relative isolate min-h-[34rem] overflow-hidden border-b border-white/10', className)}>
       <div className="absolute inset-0">
@@ -26,7 +27,7 @@ export function AnimatedHero({ image, badge, title, subtitle, actions, className
       <div className="relative mx-auto flex min-h-[34rem] max-w-6xl flex-col justify-end gap-8 px-6 py-16 sm:py-20">
         <motion.div
           className="max-w-4xl"
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
@@ -41,7 +42,7 @@ export function AnimatedHero({ image, badge, title, subtitle, actions, className
         {actions ? (
           <motion.div
             className="flex flex-wrap items-center gap-4"
-            initial={{ opacity: 0, y: 16 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: 'easeOut', delay: 0.05 }}
           >
