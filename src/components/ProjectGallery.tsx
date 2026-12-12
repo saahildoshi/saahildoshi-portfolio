@@ -32,8 +32,8 @@ const PROJECTS: Project[] = [
     timeline: '2024 - 2025',
     discipline: 'Launch systems',
     role: 'Payload Team Lead',
-    result: '4,274.8 ft final apogee',
-    image: '/images/nasa-sli/Final-Team-Photo-At-Hunstville-With-FinalPaintedRocket.png',
+    result: 'Demonstration flight · Dalzell, SC',
+    image: '/images/nasa-sli/Onsite-Setup-Photo.png',
   },
   {
     category: 'Robotics',
@@ -69,7 +69,7 @@ const PROJECTS: Project[] = [
     timeline: 'Summer 2024',
     discipline: 'Aerodynamics research',
     role: 'Research intern',
-    result: 'AIAA Region II first place',
+    result: 'AIAA Region II · 1st in high school',
     image: '/images/uga-airfoil/Cashton&Saahil-Presenting.jpeg',
   },
   {
@@ -77,7 +77,7 @@ const PROJECTS: Project[] = [
     title: 'American Rocketry Challenge',
     href: '/projects/arc',
     summary:
-      'A competition launch vehicle optimized for a constrained altitude and flight-time mission through repeated simulation, fabrication, and flight testing.',
+      'We had to bring a raw egg back intact. At nationals, the target altitude changed between rounds.',
     timeline: '2023 - 2024',
     discipline: 'Flight optimization',
     role: 'Co-Captain',
@@ -138,7 +138,7 @@ const PROJECTS: Project[] = [
 export function ProjectGallery({ selected = false }: { selected?: boolean }) {
   const [filter, setFilter] = useState<(typeof categories)[number]>('All');
   const visible = selected
-    ? PROJECTS.slice(0, 4)
+    ? PROJECTS.slice(1, 5)
     : PROJECTS.filter((project) => filter === 'All' || project.category === filter);
   return (
     <>

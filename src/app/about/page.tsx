@@ -19,7 +19,7 @@ const MILESTONES = [
   ['2026', 'Earned the General Carl A. Spaatz Award and promotion to Civil Air Patrol Cadet Colonel while serving as Squadron Commander.'],
   ['2026', 'BEAMS modular research rocket documented in an AIAA-published project; NAR Level 1 certification remains in progress.'],
   ['2025', 'Completed the Governor’s Honors Program and helped develop a functioning ERAS2 ionic engine producing 24 g total thrust.'],
-  ['2025', 'Project RANCH completed NASA Student Launch with a measured final apogee of 4,274.8 ft.'],
+  ['2025', 'Led the ACORN payload team for NASA Student Launch. We flew our vehicle and payload demonstration in Dalzell, South Carolina.'],
   ['2024-2026', 'Conducted UGA airfoil research and presented the resulting work through science-fair and technical-review settings. Recognized at the AIAA Region II Conference as 1st Place in the High School Category.'],
   ['2024', 'Co-led an American Rocketry Challenge team to 23rd overall at the 2024 national finals.'],
   ['Ongoing', 'Serve as a Civil Air Patrol Cadet Colonel and Squadron Commander, leading approximately 30 cadets.'],
@@ -32,15 +32,15 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <p className="eyebrow">About · Class of 2027</p>
-            <h1 className="mt-6 text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-white sm:text-7xl">I like finding out where the model breaks.</h1>
+            <h1 className="mt-6 text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-white sm:text-7xl">Saahil Doshi</h1>
             <p className="mt-7 text-lg leading-8 text-primary-foreground/68">
-              I’m Saahil, a senior at Oconee County High School. I started with a rocket that had to carry an egg to 820 feet. A year later, I led the payload team on a NASA Student Launch vehicle that reached 4,274.8 feet.
+              I’m Saahil, a senior at Oconee County High School. I split my time between our rocketry team, the robotics field and the Civil Air Patrol squadron at Ben Epps Airport.
             </p>
             <p className="mt-5 text-lg leading-8 text-primary-foreground/68">
-              At UGA, I saw a wing perform very differently in the tunnel than it did in a two-dimensional model. As a robotics coach and Civil Air Patrol squadron commander, I’ve learned to bring the same question to a team debrief. What did we miss, and how can we test it?
+              At UGA, I tested three wing designs in a wind tunnel. The simulations got the order right, but for one wing they predicted seven times the lift-to-drag ratio we measured. That gap became one of the most interesting parts of our research.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild><Link href="/projects">Inspect projects</Link></Button>
+              <Button asChild><Link href="/projects">View projects</Link></Button>
               <Button asChild variant="outline"><a href="/Saahil-Doshi-Resume.pdf" className="gap-2">Résumé <Download className="h-4 w-4" /></a></Button>
             </div>
           </div>

@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { Component, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { Minus, Pause, Play, Plus, RotateCcw, RotateCw } from 'lucide-react';
+import { MoveHorizontal, Minus, Pause, Play, Plus, RotateCcw, RotateCw } from 'lucide-react';
 
 const Scene = dynamic(() => import('./AssemblyScene'), { ssr: false });
 const views = {
@@ -44,7 +44,7 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
   const [angle, setAngle] = useState(0);
   const [reset, setReset] = useState(0);
   const container = useRef<HTMLDivElement>(null);
-  const manual = useRef(false);
+  const [scan, setScan] = useState(56);
   const paused = useRef(false);
   const onReady = useCallback(() => setReady(true), []);
   const onFailure = useCallback(() => setFailed(true), []);
@@ -61,17 +61,13 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
     observer.observe(element);
     function update() {
       if (reduce.matches) setSpin(false);
-      if (!hero || !desktop.matches || reduce.matches || manual.current) return;
-      setView(element.getBoundingClientRect().top < -element.offsetHeight * 0.24 ? 'payload' : 'assembled');
     }
     reduce.addEventListener('change', update);
-    if (hero) window.addEventListener('scroll', update, { passive: true });
     return () => {
       observer.disconnect();
       reduce.removeEventListener('change', update);
-      window.removeEventListener('scroll', update);
     };
-  }, [hero]);
+  }, []);
   useEffect(() => {
     if (!active) return;
     const context = document.createElement('canvas').getContext('webgl2');
@@ -83,12 +79,12 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
     setSupported(true);
   }, [active]);
   function stop() {
-    manual.current = true;
     paused.current = true;
     setSpin(false);
   }
   function restore() {
     stop();
+    setScan(56);
     setZoom(1);
     setAngle(0);
     setView('assembled');
@@ -99,7 +95,6 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
       name: spin ? 'Pause rotation' : 'Play rotation',
       icon: spin ? Pause : Play,
       action: () => {
-        manual.current = true;
         paused.current = spin;
         setSpin(!spin);
       },
@@ -116,6 +111,11 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
     { name: 'Zoom in', icon: Plus, action: () => setZoom((n) => Math.min(2.4, n + 0.2)) },
     { name: 'Reset view', icon: RotateCcw, action: restore },
   ];
+  let caption = choices.find((item) => item[0] === view)?.[2];
+  if (failed) caption = choices[0][2] + ' · Static preview';
+  else if (active && !ready) caption = 'Loading 3D model…';
+  else if (hero && ready && view === 'assembled')
+    caption = 'Slide the line to see inside. Drag the rocket to rotate.';
   return (
     <div
       ref={container}
@@ -123,28 +123,23 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
       role="group"
       aria-label={kind === 'rocket' ? 'Project RANCH model' : 'PEKKA robot model'}
     >
-      {hero && (
-        <div className="flex items-center justify-between gap-3 px-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-cyan-200">
-          <span>NASA Student Launch</span>
-          <span>4,274.8 ft · Apogee</span>
-        </div>
-      )}
       <div className="model-stage">
-        <div className="orbit" aria-hidden />
+        {!hero && <div className="orbit" aria-hidden />}
         {(!ready || failed) && (
           <Image
-            src={`/models/${kind}.webp`}
+            src={hero ? '/models/ranch.webp' : `/models/${kind}.webp`}
             alt={choices[0][2]}
             priority={hero}
             fill
             className="object-contain"
-            sizes="(max-width: 767px) 100vw, 55vw"
+            sizes={hero ? '100vw' : '(max-width: 767px) 100vw, 55vw'}
           />
         )}
         {supported && !failed && (
           <SceneBoundary onFailure={onFailure}>
             <Scene
               kind={kind}
+              scan={hero ? scan : undefined}
               view={view}
               spin={spin}
               zoom={zoom}
@@ -156,11 +151,33 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
             />
           </SceneBoundary>
         )}
+        {hero && ready && !failed && (
+          <label className="scan-handle">
+            <span style={{ left: scan + '%' }}>
+              <MoveHorizontal size={19} />
+            </span>
+            <input
+              type="range"
+              aria-label="Reveal the rocket wireframe"
+              aria-valuetext={`${scan}% wireframe`}
+              min={0}
+              max={100}
+              value={scan}
+              onChange={(event) => setScan(Number(event.target.value))}
+              style={{ clipPath: `inset(0 ${100 - scan}cqw 0 ${scan}cqw)` }}
+            />
+          </label>
+        )}
       </div>
       <div className="model-controls">
         <div className="flex flex-wrap justify-center gap-1">
-          {!active && !failed && <button className="border-accentneongreen" onClick={() => setActive(true)}>Explore in 3D</button>}
-          {active && !failed &&
+          {!active && !failed && (
+            <button className="border-accentneongreen" onClick={() => setActive(true)}>
+              Explore in 3D
+            </button>
+          )}
+          {active &&
+            !failed &&
             choices.map(([id, label]) => (
               <button
                 key={id}
@@ -169,6 +186,7 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
                 onClick={() => {
                   restore();
                   setView(id);
+                  if (id === 'payload') setScan(12);
                 }}
               >
                 {label}
@@ -176,7 +194,7 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
             ))}
         </div>
         <p aria-live="polite" className="min-h-10 text-center font-mono text-xs leading-5 text-white/75">
-          {failed ? choices[0][2] + ' · Static preview' : active && !ready ? 'Loading 3D model…' : choices.find((item) => item[0] === view)?.[2]}
+          {caption}
         </p>
         {active && !failed && (
           <div className="flex justify-center gap-1">
