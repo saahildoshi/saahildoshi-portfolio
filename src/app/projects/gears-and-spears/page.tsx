@@ -1,3 +1,4 @@
+import { PracticeChart } from '@/components/PracticeChart';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react';
@@ -10,14 +11,6 @@ export const metadata = {
 };
 
 const notebook = '/gears-and-spears-notebook.pdf';
-const practice = [
-  { made: 29, attempts: 32 },
-  { made: 21, attempts: 23 },
-  { made: 7, attempts: 12 },
-  { made: 17, attempts: 22 },
-  { made: 16, attempts: 25 },
-];
-
 export default function GearsAndSpears() {
   return (
     <article>
@@ -69,25 +62,7 @@ export default function GearsAndSpears() {
       </Section>
       <Section id="practice" kicker="Team performance · Five practice matches" title="90 of 114 shots scored">
         <div className="grid gap-8 lg:grid-cols-2">
-          <figure className="border border-white/15 bg-surface p-4 sm:p-7">
-            <figcaption className="mb-6 flex justify-between gap-3 font-mono text-xs text-white/75">
-              <span>Practice run</span><span>Made / attempted</span>
-            </figcaption>
-            {practice.map(({ made, attempts }, index) => {
-              const percent = (100 * made / attempts).toFixed(1);
-              return (
-                <div key={index} className="my-4 grid grid-cols-[3rem_1fr_4rem_3rem] items-center gap-2 font-mono text-xs text-white">
-                  <span>Run {index + 1}</span>
-                  <div aria-hidden className="h-3 bg-white/10">
-                    <div className="h-full bg-accentneongreen" style={{ width: percent + '%' }} />
-                  </div>
-                  <span className="text-right">{made} / {attempts}</span>
-                  <span className="text-right">{percent}%</span>
-                </div>
-              );
-            })}
-            <a className="mt-4 inline-block text-sm text-accentneongreen hover:underline" href={`${notebook}#page=128`}>Practice log · pp. 128–129 ↗</a>
-          </figure>
+          <PracticeChart />
           <div className="space-y-4">
             <p>We made 78.9% of our shots across 35 visits to the hive. Run 3 was the outlier. The shooter stuck, and we made just 7 of 12 attempts in four visits.</p>
             <p>As match coach, I had to account for defenders blocking the direct lane. We used the floor tiles to line up diagonal approaches and released smaller batches when the lane opened briefly.</p>

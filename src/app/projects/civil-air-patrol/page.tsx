@@ -18,14 +18,22 @@ const stats = [
 
 export default function CivilAirPatrolPage() {
   return (
-    <main className="min-h-screen bg-primary text-primary-foreground">
+    <article className="min-h-screen bg-primary text-primary-foreground">
       <AnimatedHero
         image="/images/cap/Emcee-During-Ceremony.JPEG"
         badge="Civil Air Patrol · Cadet Colonel · Spaatz Award"
-        title="Leadership practiced through operations, instruction, and service"
+        title="Leading a Civil Air Patrol squadron"
         subtitle="As a Cadet Colonel and Squadron Commander, I translate squadron objectives into weekly training, develop junior leaders, and maintain professional standards across a 30-cadet corps."
       />
       <ProjectStats items={stats} />
+
+      <Section id="progression" title="From flight sergeant to squadron commander" kicker="Leadership timeline">
+        <ol className="space-y-5 border-l border-accentneongreen pl-6">
+          <li><a href="#field-leadership" className="text-white underline">Encampment</a> · I led 20 cadets through six days of training as Hotel Flight Sergeant.</li>
+          <li><a href="#spaatz" className="text-white underline">Ira C. Eaker Award</a> · Completing Phase IV made me eligible for the Spaatz examination.</li>
+          <li><a href="#operations" className="text-white underline">Cadet Colonel · 2026</a> · I earned the Spaatz Award while serving as Squadron Commander, planning weekly training for about 30 cadets.</li>
+        </ol>
+      </Section>
 
       <Section id="command" title="Command is a system for developing people" kicker="Leadership scope">
         <ProjectBrief
@@ -228,6 +236,6 @@ export default function CivilAirPatrolPage() {
           secondary={{ href: '/contact', label: 'Discuss leadership experience' }}
         />
       </Section>
-    </main>
+    </article>
   );
 }

@@ -1,3 +1,4 @@
+import { AssemblyViewer } from '@/components/AssemblyViewer';
 import AnimatedHero from '@/components/animated/AnimatedHero';
 import {
   DecisionGrid,
@@ -18,14 +19,25 @@ const stats = [
 
 export default function NasaSliPage() {
   return (
-    <main className="min-h-screen bg-primary text-primary-foreground">
+    <article className="min-h-screen bg-primary text-primary-foreground">
       <AnimatedHero
         image="/images/nasa-sli/Onsite-Setup-Photo.png"
         badge="NASA Student Launch Initiative · 2024 - 2025"
-        title="Project RANCH - a full-scale launch vehicle built around verifiable interfaces"
-        subtitle="A 92-inch fiberglass rocket with redundant dual deployment, K-class propulsion, and the ACORN data-return payload; the final flight reached 4,274.8 feet."
+        title="Project RANCH"
+        subtitle="I led the ACORN payload team. Our job was to bring back flight data and fit a 360° camera into the same nose assembly that set the forward ballast."
       />
       <ProjectStats items={stats} />
+
+      <Section id="assembly" kicker="NASA Student Launch · Interactive CAD" title="Inside the forward assembly">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <AssemblyViewer kind="rocket" />
+          <div className="space-y-5">
+            <p>Select the exploded view to separate the major sections, or choose My payload to see the camera housing and its supports. Drag to rotate.</p>
+            <p>The model shows our design review assembly with simplified hardware and illustrative colors. The flight photos and altimeter plots document the team’s final configuration.</p>
+            <a className="text-accentneongreen underline" href="#payload">Explore my payload decisions</a>
+          </div>
+        </div>
+      </Section>
 
       <Section id="overview" title="The mission demanded accuracy at the vehicle level" kicker="Case study">
         <ProjectBrief
@@ -187,6 +199,6 @@ export default function NasaSliPage() {
           secondary={{ href: '/Final-SLI-Technical-Drawings.pdf', label: 'Open drawing package' }}
         />
       </Section>
-    </main>
+    </article>
   );
 }

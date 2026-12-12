@@ -18,7 +18,7 @@ const stats = [
 
 export default function LevelOneFleetPage() {
   return (
-    <main className="min-h-screen bg-primary text-primary-foreground">
+    <article className="min-h-screen bg-primary text-primary-foreground">
       <AnimatedHero
         image="/images/level1/IMG_6786.jpeg"
         badge="Published AIAA project · NAR Level 1 in progress"
@@ -134,6 +134,6 @@ export default function LevelOneFleetPage() {
           secondary={{ href: '/contact', label: 'Discuss the project' }}
         />
       </Section>
-    </main>
+    </article>
   );
 }

@@ -25,7 +25,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-primary/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
         <Link href="/" className="group flex items-center gap-3" onClick={() => setMenuOpen(false)}>
           <span className="flex h-8 w-8 items-center justify-center border border-accentneongreen/60 font-mono text-xs text-accentneongreen">SD</span>
           <span className="text-sm font-medium tracking-[-0.01em] text-white group-hover:text-accentneongreen">Saahil Doshi</span>
@@ -61,7 +61,7 @@ export function SiteHeader() {
       </div>
       {menuOpen ? (
         <nav className="border-t border-white/10 bg-primary px-6 py-6 md:hidden" aria-label="Mobile navigation">
-          <div className="mx-auto flex max-w-6xl flex-col gap-1">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)} className="border-b border-white/10 py-3 text-base text-primary-foreground/75 hover:text-white">
                 {link.label}

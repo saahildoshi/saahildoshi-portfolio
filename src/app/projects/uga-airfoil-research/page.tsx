@@ -27,12 +27,12 @@ const efficiencyAtEight = [
 
 export default function UgaAirfoilResearchPage() {
   return (
-    <main className="min-h-screen bg-primary text-primary-foreground">
+    <article className="min-h-screen bg-primary text-primary-foreground">
       <AnimatedHero
         image={`${base}/Cashton&Saahil-Presenting.jpeg`}
         badge="University of Georgia · Pidaparti Research Lab"
         title="Comparing bio-inspired and AI-designed airfoils"
-        subtitle="An eight-week research workflow connecting XFOIL analysis, Fusion 360, additive manufacturing, wind-tunnel validation, and technical communication."
+        subtitle="The prediction for one wing was seven times the lift-to-drag ratio we measured. I used the tunnel results to examine what a two-dimensional model leaves out."
       />
       <ProjectStats items={stats} />
 
@@ -45,7 +45,7 @@ export default function UgaAirfoilResearchPage() {
                 <h4 className="text-sm font-medium text-white">{airfoil}</h4>
                 {[
                   { label: 'Measured', value: measured, color: 'bg-accentneongreen' },
-                  { label: 'Predicted', value: predicted, color: 'bg-primary-foreground/60' },
+                  { label: 'Predicted', value: predicted, color: 'bg-cyan-300' },
                 ].map(({ label, value, color }) => (
                   <div key={label} className="mt-2 grid grid-cols-[5rem,1fr,3rem] items-center gap-2 font-mono text-xs">
                     <span>{label}</span>
@@ -199,6 +199,6 @@ export default function UgaAirfoilResearchPage() {
           secondary={{ href: '/Wing-Performance-Characteristics-Science-Fair.png', label: 'Open science-fair board' }}
         />
       </Section>
-    </main>
+    </article>
   );
 }
