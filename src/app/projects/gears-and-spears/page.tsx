@@ -1,3 +1,4 @@
+import { AssemblyViewer } from '@/components/AssemblyViewer';
 import { PracticeChart } from '@/components/PracticeChart';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -37,6 +38,20 @@ export default function GearsAndSpears() {
         { label: 'Meet 2', value: '2nd of 8 teams' },
         { label: 'Meet 3', value: '3rd of 8 teams' },
       ]} />
+      <Section id="pekka" kicker="Team 14682 · Interactive CAD" title="Inside PEKKA">
+        <div className="grid items-center gap-6 lg:grid-cols-[1fr_2fr]">
+          <div className="space-y-5">
+            <p>
+              I designed the orange arm and shoe at the front of PEKKA. They reach into the flower to free
+              the pollen. The blue rollers pull it inside, and the shooter at the opposite end sends it toward the hive.
+            </p>
+            <p className="font-mono text-xs leading-5 text-white/60">
+              PEKKA Final Design · Simplified for the web · Colors identify subsystems
+            </p>
+          </div>
+          <AssemblyViewer kind="robot" />
+        </div>
+      </Section>
       <Section id="retrieval" kicker="My subsystem" title="The first version twisted on entry">
         <div className="grid items-center gap-8 md:grid-cols-[1fr_2fr]">
           <figure>

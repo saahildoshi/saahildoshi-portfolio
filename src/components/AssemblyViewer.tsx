@@ -13,10 +13,10 @@ const views = {
     ['payload', 'My payload', 'Camera housing, nose cone and ACORN support structure'],
   ],
   robot: [
-    ['assembled', 'Robot', 'Team 14682 · CAD assembly'],
-    ['chassis', 'Chassis', 'The chassis carries the drive wheels and provides mounting points.'],
-    ['intake', 'Intake', 'The front rollers collect pollen from the field.'],
-    ['transfer', 'Transfer', 'The transfer moves pollen inward for staging.'],
+    ['assembled', 'Robot', 'PEKKA · Team 14682 · Final design'],
+    ['retrieval', 'Retrieval', 'My flower retrieval mechanism frees pollen for the intake.'],
+    ['intake', 'Intake', 'The rollers carry pollen into the robot.'],
+    ['shooter', 'Shooter', 'The shooter sends the pollen toward the hive.'],
   ],
 };
 
@@ -121,7 +121,7 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
       ref={container}
       className="assembly"
       role="group"
-      aria-label={kind === 'rocket' ? 'Project RANCH model' : 'BioBuzz robot model'}
+      aria-label={kind === 'rocket' ? 'Project RANCH model' : 'PEKKA robot model'}
     >
       {hero && (
         <div className="flex items-center justify-between gap-3 px-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-cyan-200">

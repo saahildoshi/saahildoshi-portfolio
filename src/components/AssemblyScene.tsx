@@ -26,8 +26,9 @@ const colors: Record<string, string> = {
   payload: '#e2a562',
   avionics: '#79cfdd',
   base: '#929da9',
-  intake: '#ec9747',
-  transfer: '#63bdce',
+  retrieval: '#ff872e',
+  intake: '#63bdce',
+  shooter: '#ebcb82',
   chassis: '#a3afba',
 };
 const offsets: Record<string, number> = {
