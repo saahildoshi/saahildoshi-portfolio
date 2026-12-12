@@ -1,4 +1,4 @@
-import AnimatedHero from '@/components/animated/AnimatedHero';
+import ProjectHero from '@/components/layout/ProjectHero';
 import {
   DecisionGrid,
   ProjectActions,
@@ -10,6 +10,8 @@ import {
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
+export const metadata = { title: 'Inside a porous material' };
+
 const stats = [
   { label: 'Evaluation sets', value: '20 + 20 samples' },
   { label: 'Full-model mesh', value: '1.26M TRI6' },
@@ -19,15 +21,17 @@ const stats = [
 export default function YoungDawgsPage() {
   return (
     <article className="min-h-screen bg-primary text-primary-foreground">
-      <AnimatedHero
+      <ProjectHero
+        contain
         image="/images/young-dawgs/ansys-stress.png"
-        badge="UGA Young Dawgs · Bio-Digital Mechanics Lab · 2026 - present"
+        alt="ANSYS stress fields for the same 412-pore specimen"
+        badge="UGA Young Dawgs · Bio-Digital Mechanics Lab"
         title="Inside a porous material"
-        subtitle="When my first mesh failed, I kept the 412 pores intact and changed the meshing strategy. That let me check one compression result against the original geometry."
+        subtitle="My first mesh failed. I kept all 412 pores in place, rebuilt the mesh and checked one compression result against the original geometry."
       />
       <ProjectStats items={stats} />
 
-      <Section id="checkpoint" title="One verified compression loading point" kicker="ANSYS compression">
+      <Section id="checkpoint" title="One compression test in ANSYS" kicker="ANSYS compression">
         <div className="space-y-6">
           <div className="grid gap-6 lg:grid-cols-3">
             <FigureCard
@@ -54,18 +58,18 @@ export default function YoungDawgsPage() {
           <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr]">
             <div className="space-y-5">
               <p>
-                The v0.6.5 recovery produced one accepted, nonzero measurement for the complete 412-pore model at 0.005% engineering compression. The imposed plate travel was 0.000512 mm, and the recovered nominal compression stress was approximately 0.00590 MPa.
+                I checked the full 412-pore model at 0.005% compression. Moving the plate by 0.000512 mm produced a nominal compressive stress of about 0.00590 MPa in ANSYS.
               </p>
               <p>
-                This checkpoint demonstrates that the geometry, contact model, solution, and native ANSYS result can be recovered and audited together. It does not establish an effective modulus, stress-strain curve, or comparative material ranking.
+                I could trace that result back through the contact model and mesh to the original geometry. With one verified loading point, I can’t establish an effective modulus, draw a stress-strain curve or rank materials.
               </p>
             </div>
-            <PullQuote>Scientific progress here is the verified checkpoint and its evidence chain - not a larger claim than the data supports.</PullQuote>
+            <PullQuote>All 412 pores survived the change in mesh.</PullQuote>
           </div>
         </div>
       </Section>
 
-      <Section id="question" title="The research question connects image generation to material behavior" kicker="Research objective">
+      <Section id="question" title="How does pore geometry affect a material?" kicker="Research objective">
         <ProjectBrief
           items={[
             {
@@ -94,11 +98,11 @@ export default function YoungDawgsPage() {
               My role is to build and validate the computational pipeline: generate structures, compute quantitative descriptors, preserve boundaries through vector conversion, prepare finite-element meshes, and maintain an evidence trail that separates accepted results from failed or provisional runs.
             </p>
           </div>
-          <PullQuote>The pipeline treats every transition - image, vector boundary, mesh, solver input, and result - as a verification interface.</PullQuote>
+          <PullQuote>I wanted to know whether the mesh still described the same 412 pores.</PullQuote>
         </div>
       </Section>
 
-      <Section id="evaluation" title="Quantitative gates keep visual resemblance from becoming the only criterion" kicker="Morphology evaluation">
+      <Section id="evaluation" title="Comparing pore patterns" kicker="Morphology evaluation">
         <TechnicalList
           items={[
             { label: 'Representation', value: '256 × 256 binary arrays with explicit solid and void definitions and four-neighbor connectivity.' },
@@ -128,7 +132,7 @@ export default function YoungDawgsPage() {
         />
       </Section>
 
-      <Section id="meshing" title="Mesh remediation preserved the boundary while improving element quality" kicker="Geometry and finite elements">
+      <Section id="meshing" title="Rebuilding the mesh around 412 pores" kicker="Geometry and finite elements">
         <div className="space-y-5">
           <div className="space-y-5">
             <p>
@@ -148,7 +152,7 @@ export default function YoungDawgsPage() {
         />
       </Section>
 
-      <Section id="next" title="The next stage is sensitivity qualification before additional loading" kicker="Current work">
+      <Section id="next" title="What I still need to test" kicker="Current work">
         <DecisionGrid
           columns={2}
           items={[

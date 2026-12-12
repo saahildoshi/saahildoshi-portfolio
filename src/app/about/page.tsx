@@ -4,26 +4,58 @@ import { ArrowUpRight, Download } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
-const METHODS = [
-  ['Flight analysis', 'OpenRocket stability, performance trade studies, motor selection, and flight reconstruction.'],
-  ['Analysis', 'XFOIL aerodynamics, ANSYS finite-element analysis, morphology metrics, experimental comparison, and wind-tunnel validation.'],
-  ['Design & fabrication', 'Fusion 360, parametric assemblies, additive manufacturing, fiberglass structures, and integration fixtures.'],
-  ['Avionics & data', 'Redundant deployment electronics, GPS telemetry, wiring architecture, and post-flight data analysis.'],
-  ['Technical communication', 'NASA design reviews, engineering reports, research presentations, and STEM instruction.'],
-  ['Leadership', 'Technical-team coordination, cadet command, mentorship, outreach planning, and after-action review.'],
-];
+export const metadata = { title: 'About' };
 
 const MILESTONES = [
-  ['2026', 'Took responsibility for the Gears & Spears flower retrieval mechanism and coached Team 14682 during matches.'],
-  ['2026', 'Began a UGA Young Dawgs internship with Dr. Xianqiao Wang, developing a reproducible microstructure-generation and 2D ANSYS compression pipeline.'],
-  ['2026', 'Earned the General Carl A. Spaatz Award and promotion to Civil Air Patrol Cadet Colonel while serving as Squadron Commander.'],
-  ['2026', 'BEAMS modular research rocket documented in an AIAA-published project; NAR Level 1 certification remains in progress.'],
-  ['2025', 'Completed the Governor’s Honors Program and helped develop a functioning ERAS2 ionic engine producing 24 g total thrust.'],
-  ['2025', 'Led the ACORN payload team for NASA Student Launch. We flew our vehicle and payload demonstration in Dalzell, South Carolina.'],
-  ['2024-2026', 'Conducted UGA airfoil research and presented the resulting work through science-fair and technical-review settings. Recognized at the AIAA Region II Conference as 1st Place in the High School Category.'],
-  ['2024', 'Co-led an American Rocketry Challenge team to 23rd overall at the 2024 national finals.'],
-  ['Ongoing', 'Serve as a Civil Air Patrol Cadet Colonel and Squadron Commander, leading approximately 30 cadets.'],
-];
+  [
+    '2026',
+    'Gears & Spears',
+    'I redesigned the flower retrieval mechanism and coached Team 14682 through three meets.',
+    '/projects/gears-and-spears',
+  ],
+  [
+    '2026',
+    'UGA Young Dawgs',
+    'In Dr. Xianqiao Wang’s lab, I worked on generating porous structures and testing them in ANSYS.',
+    '/projects/young-dawgs',
+  ],
+  [
+    '2026',
+    'Civil Air Patrol',
+    'I earned the General Carl A. Spaatz Award and became a Cadet Colonel while commanding a squadron of about 30 cadets.',
+    '/projects/civil-air-patrol',
+  ],
+  [
+    '2026',
+    'BEAMS',
+    'I led the BEAMS mission for a modular research rocket documented in an AIAA publication. My Level 1 certification is in progress.',
+    '/projects/level1',
+  ],
+  [
+    '2025',
+    'Governor’s Honors Program',
+    'I joined the ERAS2 engine team. Together our four modules produced 24 g of thrust.',
+    '/projects/ghp-mechanical-aero',
+  ],
+  [
+    '2025',
+    'NASA Student Launch',
+    'I led the ACORN payload team through our demonstration flight in Dalzell, South Carolina.',
+    '/projects/nasa-sli',
+  ],
+  [
+    '2024–26',
+    'Airfoil research',
+    'Our UGA research won first place in the high school category at the AIAA Region II Conference.',
+    '/projects/uga-airfoil-research',
+  ],
+  [
+    '2024',
+    'American Rocketry Challenge',
+    'I co-led our school team to 23rd overall at the national finals.',
+    '/projects/arc',
+  ],
+] as const;
 
 export default function AboutPage() {
   return (
@@ -31,77 +63,125 @@ export default function AboutPage() {
       <section className="border-b border-white/10 py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <p className="eyebrow">About · Class of 2027</p>
-            <h1 className="mt-6 text-5xl font-medium leading-[0.98] tracking-[-0.055em] text-white sm:text-7xl">Saahil Doshi</h1>
-            <p className="mt-7 text-lg leading-8 text-primary-foreground/68">
-              I’m Saahil, a senior at Oconee County High School. I split my time between our rocketry team, the robotics field and the Civil Air Patrol squadron at Ben Epps Airport.
+            <h1 className="text-6xl font-medium leading-none tracking-[-0.04em] text-paper sm:text-7xl">
+              About me
+            </h1>
+            <p className="mt-7 text-lg leading-8 text-primary-foreground/80">
+              I’m Saahil, a senior at Oconee County High School. I split my time between our rocketry team,
+              the robotics field and the Civil Air Patrol squadron at Ben Epps Airport.
             </p>
-            <p className="mt-5 text-lg leading-8 text-primary-foreground/68">
-              At UGA, I tested three wing designs in a wind tunnel. The simulations got the order right, but for one wing they predicted seven times the lift-to-drag ratio we measured. That gap became one of the most interesting parts of our research.
+            <p className="mt-5 text-lg leading-8 text-primary-foreground/80">
+              At UGA, I tested three wing designs in a wind tunnel. The simulations got the order right, but
+              for one wing they predicted seven times the lift-to-drag ratio we measured. That gap became one
+              of the most interesting parts of our research.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild><Link href="/projects">View projects</Link></Button>
-              <Button asChild variant="outline"><a href="/Saahil-Doshi-Resume.pdf" className="gap-2">Résumé <Download className="h-4 w-4" /></a></Button>
+              <Button asChild>
+                <Link href="/projects">View projects</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <a href="/Saahil-Doshi-Resume.pdf" className="gap-2">
+                  Résumé <Download className="h-4 w-4" />
+                </a>
+              </Button>
             </div>
           </div>
-          <figure className="border border-white/10 bg-surface">
+          <figure>
             <div className="relative aspect-[4/3]">
-              <Image src="/images/uga-airfoil/Cashton&Saahil-With-Award.jpeg" alt="Saahil Doshi and research partner with awards following their aerospace research presentation" fill priority className="object-cover" sizes="(min-width: 1024px) 52vw, 100vw" />
+              <Image
+                src="/images/uga-airfoil/Cashton&Saahil-With-Award.jpeg"
+                alt="Saahil Doshi and research partner with awards following their aerospace research presentation"
+                fill
+                priority
+                className="object-cover"
+                sizes="(min-width: 1024px) 52vw, 100vw"
+              />
             </div>
-            <figcaption className="border-t border-white/10 px-5 py-4 font-mono text-xs leading-5 text-primary-foreground/55">Research presentation and recognition · Aero-structural optimization project</figcaption>
+            <figcaption className="mt-3 text-sm text-white/70">
+              With my research partner after presenting our airfoil study.
+            </figcaption>
           </figure>
-        </div>
-      </section>
-
-      <section className="border-b border-white/10 py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
-            <div>
-              <p className="eyebrow">How I work</p>
-              <h2 className="mt-5 text-4xl font-medium tracking-[-0.045em] text-white">Tools I use in the lab and field.</h2>
-            </div>
-            <div className="border-t border-white/10">
-              {METHODS.map(([title, detail], index) => (
-                <div key={title} className="grid gap-3 border-b border-white/10 py-5 sm:grid-cols-[2rem_12rem_1fr]">
-                  <span className="font-mono text-xs text-accentneongreen">{String(index + 1).padStart(2, '0')}</span>
-                  <h3 className="font-medium text-white">{title}</h3>
-                  <p className="text-sm leading-6 text-primary-foreground/62">{detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
       <section className="border-b border-white/10 bg-[#151a1c] py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <figure className="border border-white/10 bg-primary">
-            <div className="relative aspect-[4/3]"><Image src="/images/nasa-sli/Final-Team-Photo-At-Hunstville-With-FinalPaintedRocket.png" alt="Project RANCH team with its final launch vehicle at NASA Student Launch" fill className="object-cover" sizes="(min-width: 1024px) 55vw, 100vw" /></div>
-            <figcaption className="border-t border-white/10 px-5 py-4 font-mono text-xs text-primary-foreground/55">Project RANCH · NASA Student Launch · Huntsville</figcaption>
+          <figure>
+            <div className="relative aspect-[4/3]">
+              <Image
+                src="/images/nasa-sli/Final-Team-Photo-At-Hunstville-With-FinalPaintedRocket.png"
+                alt="Project RANCH team with its final launch vehicle at NASA Student Launch"
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 55vw, 100vw"
+              />
+            </div>
+            <figcaption className="border-t border-white/10 px-5 py-4 font-mono text-xs text-primary-foreground/55">
+              Project RANCH · NASA Student Launch · Huntsville
+            </figcaption>
           </figure>
           <div>
-            <p className="eyebrow">Team responsibility</p>
-            <h2 className="mt-5 text-4xl font-medium leading-tight tracking-[-0.045em] text-white">What changed when I became a lead</h2>
-            <p className="mt-6 leading-7 text-white/75">On Project RANCH, moving a camera meant talking to the people responsible for stability, recovery, and assembly in the field. As payload lead, I coordinated those decisions and documented how the pieces fit together.</p>
-            <p className="mt-5 leading-7 text-white/75">I take that experience to the robotics field. I built the flower retrieval mechanism, but as match coach I also had to help the drivers recognize when to change their approach.</p>
+            <h2 className="text-4xl font-medium leading-tight tracking-[-0.04em] text-paper">
+              From payload lead to match coach
+            </h2>
+            <p className="mt-6 leading-7 text-white/75">
+              On Project RANCH, moving a camera meant talking to the people responsible for stability,
+              recovery, and assembly in the field. As payload lead, I coordinated those decisions and
+              documented how the pieces fit together.
+            </p>
+            <p className="mt-5 leading-7 text-white/75">
+              In robotics, I got to stand on both sides of that conversation. I built the flower retrieval
+              mechanism. Then, as match coach, I had to help the drivers decide when to try a different angle.
+            </p>
           </div>
         </div>
       </section>
 
+      <section className="mx-auto grid max-w-6xl gap-6 px-6 pt-16 md:grid-cols-[1fr_1.5fr]">
+        <h2 className="text-4xl font-medium tracking-tight">At the workbench</h2>
+        <div className="space-y-5 text-lg leading-8 text-white/80">
+          <p>
+            I use Fusion 360 to draw parts and check the fit before printing them. For Project RANCH, I also
+            had to explain those choices in our NASA design reviews.
+          </p>
+          <p>
+            I use OpenRocket to compare flight predictions with altimeter and GPS data. At UGA, I’ve worked
+            with XFOIL for airfoils and ANSYS for stress analysis.
+          </p>
+        </div>
+      </section>
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow">Selected chronology</p>
+          <h2 className="text-4xl font-medium tracking-tight">My work by year</h2>
           <div className="mt-8 border-t border-white/10">
-            {MILESTONES.map(([year, detail]) => (
-              <div key={`${year}-${detail}`} className="grid gap-3 border-b border-white/10 py-5 sm:grid-cols-[7rem_1fr]">
-                <p className="font-mono text-sm text-accentneongreen">{year}</p>
-                <p className="max-w-3xl leading-7 text-primary-foreground/68">{detail}</p>
-              </div>
+            {MILESTONES.map(([year, title, detail, href]) => (
+              <Link
+                key={href}
+                href={href}
+                className="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-2 border-b border-white/15 py-6 md:grid-cols-[6rem_1fr_2fr_auto]"
+              >
+                <span className="text-sm tabular-nums text-accentneongreen">{year}</span>
+                <h3 className="col-start-1 text-xl font-medium group-hover:text-accentneongreen md:col-start-auto">
+                  {title}
+                </h3>
+                <p className="col-span-full leading-7 text-white/75 md:col-span-1">{detail}</p>
+                <ArrowUpRight className="col-start-2 row-start-1 size-5 self-center text-accentneongreen md:col-start-auto md:row-start-auto" />
+              </Link>
             ))}
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-5">
-            <Link href="/contact" className="inline-flex items-center gap-2 text-sm text-accentneongreen hover:text-white">Contact me <ArrowUpRight className="h-4 w-4" /></Link>
-            <Link href="/projects/civil-air-patrol" className="inline-flex items-center gap-2 text-sm text-primary-foreground/65 hover:text-white">Leadership record <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 text-sm text-accentneongreen hover:text-white"
+            >
+              Contact me <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/projects/civil-air-patrol"
+              className="inline-flex items-center gap-2 text-sm text-primary-foreground/65 hover:text-white"
+            >
+              Leadership record <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>

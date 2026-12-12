@@ -20,8 +20,8 @@ export default function GearsAndSpears() {
           <Link href="/projects" className="inline-flex items-center gap-2 text-sm hover:text-accentneongreen">
             <ArrowLeft size={16} /> All projects
           </Link>
-          <p className="eyebrow mt-10">FIRST Tech Challenge · Team 14682</p>
-          <h1 className="my-5 text-5xl font-medium leading-none tracking-[-0.055em] text-white sm:text-7xl">Gears &amp; Spears</h1>
+          <h1 className="mb-4 mt-7 text-5xl font-medium leading-none tracking-[-0.04em] text-paper sm:text-6xl">Gears &amp; Spears</h1>
+          <p className="mb-5 text-sm text-accentneongreen">FIRST Tech Challenge · Team 14682</p>
           <p className="text-lg leading-8 text-white/75">
             In BioBuzz, our robot had to reach inside a flower, collect balls called pollen and score them in a hive.
             I owned the flower retrieval mechanism and coached the drive team during matches.
@@ -85,7 +85,7 @@ export default function GearsAndSpears() {
           </div>
         </div>
       </Section>
-      <Section id="notebook" kicker="Oconee County High School" title="Inside the team notebook">
+      <Section id="notebook" kicker="Oconee County High School" title="The engineering notebook">
         <div className="grid items-center gap-8 md:grid-cols-2">
           <Image src="/images/gears-and-spears/team.webp" alt="Gears & Spears team members gathered around their competition robot" width={1143} height={857} sizes="(min-width: 768px) 50vw, 100vw" />
           <div>

@@ -1,5 +1,5 @@
 import { AssemblyViewer } from '@/components/AssemblyViewer';
-import AnimatedHero from '@/components/animated/AnimatedHero';
+import ProjectHero from '@/components/layout/ProjectHero';
 import {
   DecisionGrid,
   ProjectActions,
@@ -11,6 +11,8 @@ import {
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
+export const metadata = { title: 'Project RANCH' };
+
 const stats = [
   { label: 'Demo apogee · Table 67', value: '4,274.8 ft' },
   { label: 'Mission target', value: '4,300 ft' },
@@ -20,11 +22,12 @@ const stats = [
 export default function NasaSliPage() {
   return (
     <article className="min-h-screen bg-primary text-primary-foreground">
-      <AnimatedHero
+      <ProjectHero
         image="/images/nasa-sli/Onsite-Setup-Photo.png"
-        badge="NASA Student Launch Initiative · 2024 - 2025"
+        alt="Our team checking Project RANCH on the field table"
+        badge="NASA Student Launch · 2024–2025"
         title="Project RANCH"
-        subtitle="I led the ACORN payload team. Our job was to bring back flight data and fit a 360° camera into the same nose assembly that set the forward ballast."
+        subtitle="I led the ACORN payload team. We had to fit a 360° camera into the nose of the rocket and keep enough weight up front for stability."
       />
       <ProjectStats items={stats} />
 
@@ -73,11 +76,11 @@ export default function NasaSliPage() {
               My work centered on the forward section, where mission instrumentation had to coexist with structural couplers, nose ballast, a 360° camera, recovery operations, and rapid field access. The result depended on controlling interfaces rather than treating the payload as a separate object.
             </p>
           </div>
-          <PullQuote>The flight result belongs to the full team; my direct ownership was the payload system and the interfaces that made it operable.</PullQuote>
+          <PullQuote>We could change the weight of the nose cone without changing its shape.</PullQuote>
         </div>
       </Section>
 
-      <Section id="vehicle" title="Final configuration established the technical baseline" kicker="Vehicle architecture">
+      <Section id="vehicle" title="The flight vehicle" kicker="Vehicle architecture">
         <TechnicalList
           items={[
             { label: 'Airframe', value: '92 in long, 4 in diameter; roll-wrapped fiberglass body tubes and matching fiberglass couplers in the final configuration.' },
@@ -100,7 +103,7 @@ export default function NasaSliPage() {
         </div>
       </Section>
 
-      <Section id="payload" title="ACORN was designed as an integrated mission system" kicker="My contribution">
+      <Section id="payload" title="Inside the ACORN payload" kicker="My contribution">
         <DecisionGrid
           items={[
             {
@@ -126,7 +129,7 @@ export default function NasaSliPage() {
         </div>
       </Section>
 
-      <Section id="verification" title="Verification progressed from analysis to full-scale flights" kicker="Testing">
+      <Section id="verification" title="Ground tests and demonstration flights" kicker="Testing">
         <DecisionGrid
           columns={2}
           items={[
@@ -158,7 +161,7 @@ export default function NasaSliPage() {
         </div>
       </Section>
 
-      <Section id="outreach" title="The project also became a platform for hands-on aerospace education" kicker="STEM outreach · approximately 250 students">
+      <Section id="outreach" title="Teaching with flight hardware" kicker="STEM outreach · approximately 250 students">
         <div className="grid gap-10 lg:grid-cols-[1.15fr,0.85fr]">
           <div className="space-y-5">
             <p>
@@ -168,7 +171,7 @@ export default function NasaSliPage() {
               Hardware such as the altimeter, recovery components, and payload packaging made abstract concepts visible. Questions about why the rocket beeps, how the parachute deploys, or what a sensor measures became short lessons in instrumentation, energy, stability, and systems integration.
             </p>
           </div>
-          <PullQuote>Technical outreach is strongest when students can handle the hardware, ask what each part does, and connect the answer to the full mission.</PullQuote>
+          <PullQuote>Why does the rocket beep? That question gave us a way to introduce the altimeter.</PullQuote>
         </div>
       </Section>
 
@@ -189,7 +192,7 @@ export default function NasaSliPage() {
         </div>
       </Section>
 
-      <Section id="documentation" title="Technical documentation" kicker="Reports">
+      <Section id="documentation" title="Reports and drawings" kicker="Reports">
         <p className="max-w-3xl">
           Section 5 of the report covers the Dalzell demonstration. The drawings show how the parts fit together.
         </p>

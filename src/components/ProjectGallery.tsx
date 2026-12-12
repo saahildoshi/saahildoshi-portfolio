@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, LayoutGrid, List } from 'lucide-react';
 
 const categories = ['All', 'Rocketry', 'Robotics', 'Research', 'Leadership'] as const;
 type Category = Exclude<(typeof categories)[number], 'All'>;
@@ -28,7 +28,7 @@ const PROJECTS: Project[] = [
     title: 'Project RANCH',
     href: '/projects/nasa-sli',
     summary:
-      'I led the payload team for NASA Student Launch. Our camera mount shared space with the ballast that helped set the flight altitude.',
+      'I led the NASA Student Launch payload team. Our removable nose cone held a 360° camera and doubled as ballast.',
     timeline: '2024 - 2025',
     discipline: 'Launch systems',
     role: 'Payload Team Lead',
@@ -56,13 +56,13 @@ const PROJECTS: Project[] = [
     timeline: '2026 - present',
     discipline: 'Computational mechanics',
     role: 'Research intern',
-    result: 'Accepted 0.005% checkpoint',
+    result: '0.005% compression',
     image: '/images/young-dawgs/ansys-displacement.png',
-    imageClassName: 'object-cover transition duration-700 group-hover:scale-[1.02]',
+    imageClassName: 'object-contain pb-14 pt-3 px-3 brightness-90',
   },
   {
     category: 'Research',
-    title: 'Bio-Inspired & AI Airfoil Research',
+    title: 'Airfoils in the wind tunnel',
     href: '/projects/uga-airfoil-research',
     summary:
       'The tunnel and the model ranked three wings in the same order. For one wing, the predicted lift-to-drag ratio was seven times the measured value.',
@@ -89,7 +89,7 @@ const PROJECTS: Project[] = [
     title: 'ERAS2 Ionic-Wind Aircraft',
     href: '/projects/eras2',
     summary:
-      'A four-week residential engineering program developing an integrated electrohydrodynamic propulsion and airframe system.',
+      'When a mount broke, I documented the failure and helped redesign how the engine attached to the wing.',
     timeline: '2025',
     discipline: 'Experimental propulsion',
     role: 'Engine subteam',
@@ -101,7 +101,7 @@ const PROJECTS: Project[] = [
     title: 'Civil Air Patrol',
     href: '/projects/civil-air-patrol',
     summary:
-      'Squadron command, aerospace education, mentorship, and weekly operational planning for a cadet organization at Ben Epps Airport.',
+      'I plan weekly training with our cadet staff and lead a squadron of about 30 cadets at Ben Epps Airport.',
     timeline: 'Ongoing',
     discipline: 'Leadership',
     role: 'Cadet Colonel · Commander',
@@ -114,7 +114,7 @@ const PROJECTS: Project[] = [
     title: 'BEAMS Research Rocket',
     href: '/projects/level1',
     summary:
-      'A modular high-power research vehicle carrying a biological payload of 132 germinated bean samples, developed within an AIAA-published fleet architecture.',
+      'Our team designed a modular rocket to carry 132 germinated bean samples. My role was to lead the BEAMS mission.',
     timeline: 'Ongoing',
     discipline: 'Research rocketry',
     role: 'BEAMS mission lead',
@@ -126,7 +126,7 @@ const PROJECTS: Project[] = [
     title: 'Governor’s Honors Program',
     href: '/projects/ghp-mechanical-aero',
     summary:
-      'A four-week residential program combining calculus-based physics, thermodynamics, signal processing, and sustained applied engineering work.',
+      'I spent four weeks studying mechanical and aerospace engineering and working on the ERAS2 engine team.',
     timeline: '2025',
     discipline: 'Advanced study',
     role: 'Engineering scholar',
@@ -137,62 +137,116 @@ const PROJECTS: Project[] = [
 
 export function ProjectGallery({ selected = false }: { selected?: boolean }) {
   const [filter, setFilter] = useState<(typeof categories)[number]>('All');
+  const [compact, setCompact] = useState(false);
   const visible = selected
     ? PROJECTS.slice(1, 5)
     : PROJECTS.filter((project) => filter === 'All' || project.category === filter);
   return (
     <>
       {!selected && (
-        <div role="group" aria-label="Filter projects" className="mb-9 flex flex-wrap gap-2">
-          {categories.map((category) => (
+        <div className="mb-9 flex flex-wrap items-center justify-between gap-3 border-y border-white/15 py-3">
+          <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-x-5">
+            {categories.map((category) => (
+              <button
+                key={category}
+                onClick={() => setFilter(category)}
+                aria-pressed={filter === category}
+                className="min-h-11 border-b-2 border-transparent text-sm text-white/75 hover:text-white aria-pressed:border-accentneongreen aria-pressed:text-accentneongreen"
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-1">
+            <span className="mr-3 text-sm text-white/70" role="status">
+              {visible.length} {visible.length === 1 ? 'project' : 'projects'}
+            </span>
             <button
-              key={category}
-              onClick={() => setFilter(category)}
-              aria-pressed={filter === category}
-              className="border border-white/20 px-4 py-3 text-sm transition hover:border-accentneongreen aria-pressed:border-accentneongreen aria-pressed:bg-accentneongreen aria-pressed:text-primary"
+              className="view-switch"
+              aria-label="Gallery view"
+              aria-pressed={!compact}
+              onClick={() => setCompact(false)}
             >
-              {category}
+              <LayoutGrid size={18} />
             </button>
+            <button
+              className="view-switch"
+              aria-label="List view"
+              aria-pressed={compact}
+              onClick={() => setCompact(true)}
+            >
+              <List size={21} />
+            </button>
+          </div>
+        </div>
+      )}
+      {compact ? (
+        <ul className="divide-y divide-white/15">
+          {visible.map((project) => (
+            <li key={project.href}>
+              <Link
+                href={project.href}
+                className="group grid grid-cols-[4rem_1fr_auto] items-center gap-4 py-5 sm:grid-cols-[7rem_1fr_auto_auto] sm:gap-7"
+              >
+                <Image
+                  src={project.image}
+                  alt=""
+                  width={160}
+                  height={120}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <div>
+                  <h2 className="text-lg font-medium group-hover:text-accentneongreen sm:text-2xl">
+                    {project.title}
+                  </h2>
+                  <p className="mt-1 text-sm text-white/65">{project.role}</p>
+                </div>
+                <span className="hidden text-sm text-white/70 sm:inline">{project.timeline}</span>
+                <ArrowUpRight size={20} className="text-accentneongreen" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="grid gap-x-6 gap-y-14 md:grid-cols-12" aria-live="polite">
+          {visible.map((project, index) => (
+            <Link
+              key={project.href}
+              href={project.href}
+              id={project.href.split('/').pop()}
+              className={`group scroll-mt-24 ${visible.length === 1 || index % 4 === 0 || index % 4 === 3 ? 'md:col-span-7' : 'md:col-span-5'}`}
+            >
+              <div className="relative h-[clamp(15rem,30vw,27rem)] overflow-hidden bg-surface">
+                <Image
+                  src={project.image}
+                  alt=""
+                  fill
+                  sizes="(min-width:768px) 55vw,100vw"
+                  priority={!selected && index < 2}
+                  className={
+                    project.imageClassName ??
+                    'object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105'
+                  }
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-5 pb-5 pt-16 text-sm font-medium text-white">
+                  {project.result}
+                </div>
+              </div>
+              <div className="mt-5 flex items-center justify-between gap-2">
+                <span className="text-sm text-accentneongreen">{project.discipline}</span>
+                <ArrowUpRight className="shrink-0 text-accentneongreen" />
+              </div>
+              <h2 className="mt-2 text-3xl font-medium tracking-tight text-white group-hover:text-accentneongreen">
+                {project.title}
+              </h2>
+              <p className="mt-3 max-w-xl leading-7 text-white/70">{project.summary}</p>
+              <p className="mt-4 text-sm text-white/65">
+                {project.role} · {project.timeline}
+              </p>
+            </Link>
           ))}
         </div>
       )}
-      <div className="grid gap-x-6 gap-y-14 md:grid-cols-12" aria-live="polite">
-        {visible.map((project, index) => (
-          <Link
-            key={project.href}
-            href={project.href}
-            id={project.href.split('/').pop()}
-            className={`group scroll-mt-24 ${visible.length === 1 || index % 4 === 0 || index % 4 === 3 ? 'md:col-span-7' : 'md:col-span-5'}`}
-          >
-            <div className="relative h-[clamp(15rem,30vw,27rem)] overflow-hidden bg-surface">
-              <Image
-                src={project.image}
-                alt=""
-                fill
-                sizes="(min-width:768px) 55vw,100vw"
-                className={
-                  project.imageClassName ??
-                  'object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105'
-                }
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-5 pb-5 pt-16 text-sm font-medium text-white">
-                {project.result}
-              </div>
-            </div>
-            <div className="mt-5 flex items-center justify-between gap-2">
-              <span className="eyebrow">{project.discipline}</span>
-              <ArrowUpRight className="shrink-0 text-accentneongreen" />
-            </div>
-            <h2 className="mt-2 text-3xl font-medium tracking-tight text-white group-hover:text-accentneongreen">
-              {project.title}
-            </h2>
-            <p className="mt-3 max-w-xl leading-7 text-white/70">{project.summary}</p>
-            <p className="mt-4 font-mono text-xs text-white/65">
-              {project.role} · {project.timeline}
-            </p>
-          </Link>
-        ))}
-      </div>
     </>
   );
 }

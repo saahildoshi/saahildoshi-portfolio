@@ -1,4 +1,4 @@
-import AnimatedHero from '@/components/animated/AnimatedHero';
+import ProjectHero from '@/components/layout/ProjectHero';
 import {
   DecisionGrid,
   ProjectActions,
@@ -11,6 +11,8 @@ import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
 const base = '/images/uga-airfoil';
+
+export const metadata = { title: 'Airfoils in the wind tunnel' };
 
 const stats = [
   { label: 'Research duration', value: '8 weeks · 8 hr/day' },
@@ -28,15 +30,16 @@ const efficiencyAtEight = [
 export default function UgaAirfoilResearchPage() {
   return (
     <article className="min-h-screen bg-primary text-primary-foreground">
-      <AnimatedHero
+      <ProjectHero
         image={`${base}/Cashton&Saahil-Presenting.jpeg`}
+        alt="Saahil and his research partner presenting the wing study"
         badge="University of Georgia · Pidaparti Research Lab"
-        title="Comparing bio-inspired and AI-designed airfoils"
-        subtitle="The prediction for one wing was seven times the lift-to-drag ratio we measured. I used the tunnel results to examine what a two-dimensional model leaves out."
+        title="Airfoils in the wind tunnel"
+        subtitle="We compared three wings. The model ranked them in the right order, but for one wing it predicted seven times the lift-to-drag ratio we measured."
       />
       <ProjectStats items={stats} />
 
-      <Section id="comparison" title="Wind-tunnel measurements and 2D predictions" kicker="AIAA results">
+      <Section id="comparison" title="Measured and predicted lift-to-drag ratios" kicker="AIAA results">
         <figure className="border border-white/10 bg-surface/70 p-4 sm:p-6">
           <h3 className="font-medium text-white">Lift-to-drag ratio at 8 m/s and 0° angle of attack</h3>
           <div className="mt-4 space-y-4">
@@ -64,7 +67,7 @@ export default function UgaAirfoilResearchPage() {
         </figure>
       </Section>
 
-      <Section id="overview" title="The research question required both computation and experiment" kicker="Case study">
+      <Section id="overview" title="Which wing designs did we compare?" kicker="Case study">
         <ProjectBrief
           items={[
             {
@@ -93,11 +96,11 @@ export default function UgaAirfoilResearchPage() {
               I spent full working days in the UGA lab for approximately eight weeks. That continuity allowed the project to develop as a research loop: screen computationally, manufacture consistently, measure physically, investigate disagreement, and communicate the limits of the result.
             </p>
           </div>
-          <PullQuote>Simulation narrowed the design space; physical testing determined which conclusions were defensible.</PullQuote>
+          <PullQuote>For GOE 265 we measured 3.17. The model predicted 22.48.</PullQuote>
         </div>
       </Section>
 
-      <Section id="method" title="A controlled workflow kept geometry as the main variable" kicker="Method">
+      <Section id="method" title="How we tested the wings" kicker="Method">
         <DecisionGrid
           items={[
             {
@@ -129,7 +132,7 @@ export default function UgaAirfoilResearchPage() {
         </div>
       </Section>
 
-      <Section id="analysis" title="Computational results guided what entered the tunnel" kicker="XFOIL & CAD">
+      <Section id="analysis" title="Choosing designs for the tunnel" kicker="XFOIL & CAD">
         <TechnicalList
           items={[
             { label: 'Primary outputs', value: 'Lift coefficient, drag coefficient, and lift-to-drag ratio across angle of attack.' },
@@ -144,7 +147,7 @@ export default function UgaAirfoilResearchPage() {
         </div>
       </Section>
 
-      <Section id="results" title="The strongest designs excelled in different metrics" kicker="Findings">
+      <Section id="results" title="Lift, drag and structural performance" kicker="Findings">
         <DecisionGrid
           items={[
             {
@@ -173,7 +176,7 @@ export default function UgaAirfoilResearchPage() {
         </p>
       </Section>
 
-      <Section id="communication" title="The work had to remain understandable beyond the lab" kicker="Research communication">
+      <Section id="communication" title="Presenting the research" kicker="Research communication">
         <div className="grid gap-10 lg:grid-cols-[0.8fr,1.2fr] lg:items-start">
           <div className="space-y-5">
             <p>

@@ -1,4 +1,4 @@
-import AnimatedHero from '@/components/animated/AnimatedHero';
+import ProjectHero from '@/components/layout/ProjectHero';
 import {
   DecisionGrid,
   ProjectActions,
@@ -10,6 +10,8 @@ import {
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
+export const metadata = { title: 'ERAS2 ionic aircraft' };
+
 const stats = [
   { label: 'Program intensity', value: '4 weeks · ~65 hr/week' },
   { label: 'Measured output', value: '24 g total thrust' },
@@ -19,15 +21,16 @@ const stats = [
 export default function Eras2ProjectPage() {
   return (
     <article className="min-h-screen bg-primary text-primary-foreground">
-      <AnimatedHero
+      <ProjectHero
         image="/images/eras2/Plane-In-Workshop.jpeg"
+        alt="The ERAS2 aircraft on a workbench"
         badge="Georgia Governor’s Honors Program · 2025"
-        title="ERAS2 - electroaerodynamic aircraft"
+        title="ERAS2 ionic aircraft"
         subtitle="When an attachment failed, I documented the break and helped revise the mounts. Our four modules produced 24 g of total thrust."
       />
       <ProjectStats items={stats} />
 
-      <Section id="overview" title="A propulsion problem constrained by the aircraft" kicker="Case study">
+      <Section id="overview" title="Fitting the engine to the wing" kicker="Case study">
         <ProjectBrief
           items={[
             {
@@ -56,11 +59,11 @@ export default function Eras2ProjectPage() {
               I worked primarily on the engine system while supporting airfoil analysis and CAD integration. The work moved continuously between electrode geometry, physical tests, mass estimates, structural interfaces, and failure documentation in Jira.
             </p>
           </div>
-          <PullQuote>Maximizing isolated thrust was not enough; the engine had to become part of a viable aircraft.</PullQuote>
+          <PullQuote>The four modules had to fit a wing we were building at the same time.</PullQuote>
         </div>
       </Section>
 
-      <Section id="development" title="From a wing-length concept to four modules" kicker="Design evolution">
+      <Section id="development" title="Why we split the engine into four modules" kicker="Design evolution">
         <DecisionGrid
           items={[
             {
@@ -94,7 +97,7 @@ export default function Eras2ProjectPage() {
         </div>
       </Section>
 
-      <Section id="verification" title="Testing converted failures into interface changes" kicker="Verification">
+      <Section id="verification" title="What changed after a mount failed" kicker="Verification">
         <TechnicalList
           items={[
             { label: 'Thrust method', value: 'A rigid enclosure transferred engine force to a scale; mass change was logged and converted to thrust for geometry comparisons.' },
@@ -120,7 +123,7 @@ export default function Eras2ProjectPage() {
         </div>
       </Section>
 
-      <Section id="flight" title="The finished system reached flight testing" kicker="Outcome">
+      <Section id="flight" title="Flight testing" kicker="Outcome">
         <div className="grid gap-10 lg:grid-cols-[0.8fr,1.2fr] lg:items-start">
           <div className="space-y-5">
             <p>
@@ -145,7 +148,7 @@ export default function Eras2ProjectPage() {
         />
       </Section>
 
-      <Section id="documentation" title="Documentation and program context" kicker="Next">
+      <Section id="documentation" title="Project records" kicker="Next">
         <p className="max-w-3xl">
           The project was managed with Jira design tickets, test plans, and nonconformance reports, including ERAS2-7, ERAS2-8, ERAS2-101, and ERAS2-137. The broader GHP page explains the coursework and residential program surrounding this capstone.
         </p>

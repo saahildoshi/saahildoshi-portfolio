@@ -1,4 +1,4 @@
-import AnimatedHero from '@/components/animated/AnimatedHero';
+import ProjectHero from '@/components/layout/ProjectHero';
 import {
   DecisionGrid,
   ProjectActions,
@@ -10,6 +10,8 @@ import {
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
+export const metadata = { title: 'BEAMS research rocket' };
+
 const stats = [
   { label: 'Simulated apogee', value: '2,687 ft' },
   { label: 'Stability margin', value: '1.95 calibers' },
@@ -19,15 +21,16 @@ const stats = [
 export default function LevelOneFleetPage() {
   return (
     <article className="min-h-screen bg-primary text-primary-foreground">
-      <AnimatedHero
+      <ProjectHero
         image="/images/level1/IMG_6786.jpeg"
-        badge="Published AIAA project · NAR Level 1 in progress"
-        title="BEAMS - a biological payload inside a modular launch platform"
-        subtitle="A mission-specific rocket configuration studying how high-power flight stresses affect bean samples, developed within a reusable segmented-airframe research program."
+        alt="The research team with its project hardware"
+        badge="AIAA publication · NAR Level 1 in progress"
+        title="BEAMS research rocket"
+        subtitle="I led the BEAMS mission design for a modular rocket. Our payload carries 132 germinated bean samples. The flight and certification are still ahead."
       />
       <ProjectStats items={stats} />
 
-      <Section id="overview" title="One vehicle architecture, multiple research missions" kicker="Case study">
+      <Section id="overview" title="A shared rocket for different experiments" kicker="Case study">
         <ProjectBrief
           items={[
             {
@@ -56,11 +59,11 @@ export default function LevelOneFleetPage() {
               BEAMS applied that architecture to a layered biological payload. It required more internal volume than several other missions, making transition geometry, payload restraint, mass distribution, and simulation central to the design.
             </p>
           </div>
-          <PullQuote>BEAMS is valuable because the experiment, the payload container, and the launch vehicle were designed as one configuration.</PullQuote>
+          <PullQuote>Our simulated apogee is a prediction. The certification flight is still ahead.</PullQuote>
         </div>
       </Section>
 
-      <Section id="architecture" title="Threaded segmentation made the airframe reusable" kicker="Platform design">
+      <Section id="architecture" title="The modular airframe" kicker="Platform design">
         <DecisionGrid
           items={[
             {
@@ -86,7 +89,7 @@ export default function LevelOneFleetPage() {
         </div>
       </Section>
 
-      <Section id="beams" title="The BEAMS payload drove a distinct configuration" kicker="My contribution">
+      <Section id="beams" title="My role on BEAMS" kicker="My contribution">
         <div className="grid gap-10 lg:grid-cols-[1.05fr,0.95fr] lg:items-start">
           <div className="space-y-5">
             <p>
@@ -101,7 +104,7 @@ export default function LevelOneFleetPage() {
         <FigureCard src="/images/level1/Fig-4.png" caption="BEAMS transition-airframe geometry within the modular stack." wide />
       </Section>
 
-      <Section id="analysis" title="Simulation establishes the certification baseline" kicker="Flight analysis">
+      <Section id="analysis" title="Simulated flight" kicker="Flight analysis">
         <TechnicalList
           items={[
             { label: 'Length', value: '51.378 in in the analyzed BEAMS configuration.' },
@@ -117,7 +120,7 @@ export default function LevelOneFleetPage() {
         </div>
       </Section>
 
-      <Section id="certification" title="The flight milestone is still in progress" kicker="NAR Level 1">
+      <Section id="certification" title="What remains before certification" kicker="NAR Level 1">
         <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr]">
           <div className="space-y-5">
             <p>

@@ -3,22 +3,22 @@ import { ArrowUpRight } from 'lucide-react';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-[#0c0f10]">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 md:grid-cols-[1fr_auto] md:items-end">
-        <div>
-          <p className="eyebrow">Saahil Doshi · Class of 2027</p>
-          <p className="mt-4 max-w-xl text-lg text-primary-foreground/70">
-            Aerospace engineering, experimental research, and technical leadership documented from requirement to result.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-primary-foreground/70">
-          <Link href="/projects" className="hover:text-white">Projects</Link>
-          <Link href="/about" className="hover:text-white">About</Link>
-          <Link href="/contact" className="hover:text-white">Contact</Link>
-          <a href="/Saahil-Doshi-Resume.pdf" className="inline-flex items-center gap-1 hover:text-accentneongreen">
-            Résumé <ArrowUpRight className="h-3.5 w-3.5" />
+    <footer className="border-t border-white/10 bg-[#0c1012]">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-10">
+        <Link href="/" className="text-lg font-medium hover:text-accentneongreen">
+          Saahil Doshi
+        </Link>
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap items-center gap-x-6 gap-y-4 text-sm text-white/75 [&_a:hover]:text-accentneongreen"
+        >
+          <Link href="/projects">Projects</Link>
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
+          <a href="/Saahil-Doshi-Resume.pdf" className="inline-flex items-center gap-1">
+            Résumé <ArrowUpRight size={15} />
           </a>
-        </div>
+        </nav>
       </div>
     </footer>
   );

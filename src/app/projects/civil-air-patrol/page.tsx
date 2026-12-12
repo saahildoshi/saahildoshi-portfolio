@@ -1,4 +1,4 @@
-import AnimatedHero from '@/components/animated/AnimatedHero';
+import ProjectHero from '@/components/layout/ProjectHero';
 import {
   DecisionGrid,
   ProjectActions,
@@ -10,6 +10,8 @@ import {
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
+export const metadata = { title: 'Civil Air Patrol' };
+
 const stats = [
   { label: 'Current grade', value: 'Cadet Colonel' },
   { label: 'Capstone', value: 'Spaatz Award' },
@@ -19,11 +21,12 @@ const stats = [
 export default function CivilAirPatrolPage() {
   return (
     <article className="min-h-screen bg-primary text-primary-foreground">
-      <AnimatedHero
+      <ProjectHero
         image="/images/cap/Emcee-During-Ceremony.JPEG"
-        badge="Civil Air Patrol · Cadet Colonel · Spaatz Award"
-        title="Leading a Civil Air Patrol squadron"
-        subtitle="As a Cadet Colonel and Squadron Commander, I translate squadron objectives into weekly training, develop junior leaders, and maintain professional standards across a 30-cadet corps."
+        alt="Saahil at the microphone during a Civil Air Patrol ceremony"
+        badge="Cadet Colonel · Squadron Commander"
+        title="Civil Air Patrol"
+        subtitle="I plan weekly training for about 30 cadets at Ben Epps Airport. Part of my job is deciding when a younger cadet is ready to lead a session."
       />
       <ProjectStats items={stats} />
 
@@ -35,7 +38,7 @@ export default function CivilAirPatrolPage() {
         </ol>
       </Section>
 
-      <Section id="command" title="Command is a system for developing people" kicker="Leadership scope">
+      <Section id="command" title="Who leads the next meeting?" kicker="Leadership scope">
         <ProjectBrief
           items={[
             {
@@ -64,11 +67,11 @@ export default function CivilAirPatrolPage() {
               My leadership philosophy is deliberately structured: set clear expectations, delegate real ownership, inspect results, and use specific feedback to help cadets improve. Standards remain firm, but the objective is growth rather than compliance alone.
             </p>
           </div>
-          <PullQuote>A strong cadet program should become less dependent on its commander as new leaders learn to take ownership.</PullQuote>
+          <PullQuote>I want junior cadets to be able to run a meeting without waiting for me to make each decision.</PullQuote>
         </div>
       </Section>
 
-      <Section id="spaatz" title="The Spaatz Award marks the cadet program's capstone" kicker="Cadet Colonel · 2026">
+      <Section id="spaatz" title="Earning the Spaatz Award" kicker="Cadet Colonel · 2026">
         <div className="grid gap-10 lg:grid-cols-[0.78fr,1.22fr] lg:items-start">
           <FigureCard
             src="/images/cap/Saahil-CAP-Cadet-Colonel.jpeg"
@@ -121,7 +124,7 @@ export default function CivilAirPatrolPage() {
         </div>
       </Section>
 
-      <Section id="operations" title="Weekly meetings operate as a repeatable training cycle" kicker="Squadron operations">
+      <Section id="operations" title="A week in the squadron" kicker="Squadron operations">
         <TechnicalList
           items={[
             { label: 'Cadence', value: 'Three hours every Tuesday, supported by a staff sync that assigns instructors, objectives, resources, and accountability.' },
@@ -151,7 +154,7 @@ export default function CivilAirPatrolPage() {
         />
       </Section>
 
-      <Section id="field-leadership" title="High-tempo training tested the same system under pressure" kicker="Encampment & RCLS">
+      <Section id="field-leadership" title="Six days at encampment" kicker="Encampment & RCLS">
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="space-y-5">
             <p>
@@ -176,7 +179,7 @@ export default function CivilAirPatrolPage() {
         </div>
       </Section>
 
-      <Section id="service" title="Public events make professionalism visible" kicker="Service & initiatives">
+      <Section id="service" title="Ceremonies and community service" kicker="Service & initiatives">
         <div className="grid gap-6 md:grid-cols-2">
           <FigureCard
             src="/images/cap/Color-Guard-Photo.JPEG"
@@ -216,7 +219,7 @@ export default function CivilAirPatrolPage() {
         />
       </Section>
 
-      <Section id="impact" title="CAP complements the technical side of aerospace" kicker="Reflection">
+      <Section id="impact" title="What I take back to the engineering team" kicker="Reflection">
         <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr]">
           <div className="space-y-5">
             <p>

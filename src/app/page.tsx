@@ -12,8 +12,12 @@ export default function HomePage() {
           <div className="flight-intro">
             <h1 id="name">Saahil Doshi</h1>
             <p>
-              In 2024, our rocket carried <Link href="/projects/arc">a raw egg</Link>. A year later, I led the
-              payload team that put a 360° camera in the nose of this one.
+              <span className="block text-2xl font-medium tracking-tight text-paper">
+                Aerospace &amp; robotics
+              </span>
+              <Link href="/about">
+                Oconee County High School <span className="whitespace-nowrap">· Class of 2027</span>
+              </Link>
             </p>
           </div>
           <AssemblyViewer kind="rocket" hero />
