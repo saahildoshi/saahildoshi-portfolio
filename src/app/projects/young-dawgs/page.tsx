@@ -61,7 +61,7 @@ export default function YoungDawgsPage() {
                 I checked the full 412-pore model at 0.005% compression. Moving the plate by 0.000512 mm produced a nominal compressive stress of about 0.00590 MPa in ANSYS.
               </p>
               <p>
-                I could trace that result back through the contact model and mesh to the original geometry. With one verified loading point, I can’t establish an effective modulus, draw a stress-strain curve or rank materials.
+                I could trace that result back through the contact model and mesh to the original geometry. With one verified loading point, I cannot establish an effective modulus, draw a stress-strain curve or rank materials.
               </p>
             </div>
             <PullQuote>All 412 pores survived the change in mesh.</PullQuote>

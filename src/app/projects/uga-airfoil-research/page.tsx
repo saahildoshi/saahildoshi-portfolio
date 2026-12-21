@@ -62,7 +62,7 @@ export default function UgaAirfoilResearchPage() {
             ))}
           </div>
           <figcaption className="mt-5 border-t border-white/10 pt-4 text-sm">
-            At this shared test condition, measurements and NeuralFoil gave the same ordering. The largest gap was for GOE 265 (3.17 measured versus 22.48 predicted). The 2D model omits finite-wing effects such as induced drag. <a href="/Integrated_Aero_Structural_Optimization_of_Bio_Inspired_and_Generative_AI_Airfoils_with_Internal_Lattice_Architectures_Final.pdf#page=6" className="underline">AIAA paper, Tables 3–4</a>
+            At 8 m/s, NeuralFoil ranked the three wings in the measured order and overpredicted all three ratios. The largest gap was for GOE 265 (3.17 measured versus 22.48 predicted). The 2D model omits finite-wing effects such as induced drag. <a href="/Integrated_Aero_Structural_Optimization_of_Bio_Inspired_and_Generative_AI_Airfoils_with_Internal_Lattice_Architectures_Final.pdf#page=6" className="underline">AIAA paper, Tables 3–4</a>
           </figcaption>
         </figure>
       </Section>
@@ -163,7 +163,7 @@ export default function UgaAirfoilResearchPage() {
             {
               label: 'Computational benchmark',
               title: 'Hawk-inspired S1223',
-              detail: 'The conference paper included this profile in its 2D prediction matrix only.',
+              detail: 'NeuralFoil predicted a lift-to-drag ratio of 62.19 at a Reynolds number of 150,000. We did not test this profile in the wind tunnel.',
             },
           ]}
         />
@@ -180,10 +180,10 @@ export default function UgaAirfoilResearchPage() {
         <div className="grid gap-10 lg:grid-cols-[0.8fr,1.2fr] lg:items-start">
           <div className="space-y-5">
             <p>
-              I first translated the research into a regional science-fair presentation with a physical interchangeable-wing demonstrator, plots, methods, and a clear account of experimental limitations. That presentation earned a regional gold medal and advanced to the state competition; the original science-fair board remains available below as supporting evidence.
+              I built an interchangeable-wing demonstrator for the regional science fair. The project earned a gold medal and advanced to state competition. On the original board, the peak lift-to-drag ratio of 61.5 for the peregrine design and the 6.76 N lift for the hawk design are XFOIL predictions. The chart above uses the later paper’s wind-tunnel data and NeuralFoil estimates.
             </p>
             <p>
-              Cashton and I later presented the paper at the AIAA Region II Student Conference, where it received <strong className="text-white">High School Category First Place</strong>. Presenting the work in both settings reinforced a central research skill: technical depth only becomes useful when the assumptions, evidence, and uncertainty can be explained clearly to different audiences.
+              Cashton and I later presented the paper at the AIAA Region II Student Conference, where it received <strong className="text-white">High School Category First Place</strong>. The board and paper report different NACA 5415 readings at 8 m/s. I used the paper’s values throughout this comparison.
             </p>
           </div>
           <FigureCard

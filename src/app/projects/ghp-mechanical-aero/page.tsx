@@ -47,7 +47,7 @@ export default function GhpmAeroPage() {
             {
               label: 'Capstone',
               title: 'ERAS2 ionic aircraft',
-              detail: 'I joined the Engine subteam and helped develop the 24 g electroaerodynamic propulsion system documented in the linked case study.',
+              detail: 'I joined the Engine subteam and helped develop an electroaerodynamic propulsion system that produced about 24 gf of thrust.',
             },
           ]}
         />

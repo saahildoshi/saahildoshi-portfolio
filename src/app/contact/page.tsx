@@ -7,7 +7,7 @@ export const metadata = { title: 'Contact' };
 
 const email = 'saahil.doshi@outlook.com';
 const profiles = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/saahil-doshi-a2564a332/', icon: Linkedin },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/saahil-doshi/', icon: Linkedin },
   { name: 'GitHub', href: 'https://github.com/saahildoshi', icon: Github },
 ];
 

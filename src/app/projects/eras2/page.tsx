@@ -14,7 +14,7 @@ export const metadata = { title: 'ERAS2 ionic aircraft' };
 
 const stats = [
   { label: 'Program intensity', value: '4 weeks · ~65 hr/week' },
-  { label: 'Measured output', value: '24 g total thrust' },
+  { label: 'Measured output', value: '24 gf total thrust' },
   { label: 'Responsibility', value: 'Engine design & integration' },
 ];
 
@@ -26,7 +26,7 @@ export default function Eras2ProjectPage() {
         alt="The ERAS2 aircraft on a workbench"
         badge="Georgia Governor’s Honors Program · 2025"
         title="ERAS2 ionic aircraft"
-        subtitle="When an attachment failed, I documented the break and helped revise the mounts. Our four modules produced 24 g of total thrust."
+        subtitle="When an attachment failed, I documented the break and helped revise the mounts. Our four modules produced about 24 grams-force (0.24 N) of thrust."
       />
       <ProjectStats items={stats} />
 
@@ -45,8 +45,8 @@ export default function Eras2ProjectPage() {
             },
             {
               label: 'Outcome',
-              title: 'A functioning 24 g engine system',
-              detail: 'Four 20-inch modules produced approximately 6 g each and were integrated into the completed aircraft for launch and flight testing.',
+              title: 'Four propulsion modules',
+              detail: 'Four 20-inch modules produced approximately 6 gf of thrust each and were integrated into the completed aircraft for launch and flight testing.',
             },
           ]}
         />
@@ -100,7 +100,7 @@ export default function Eras2ProjectPage() {
       <Section id="verification" title="What changed after a mount failed" kicker="Verification">
         <TechnicalList
           items={[
-            { label: 'Thrust method', value: 'A rigid enclosure transferred engine force to a scale; mass change was logged and converted to thrust for geometry comparisons.' },
+            { label: 'Thrust method', value: 'A rigid fixture transferred the engine force to a scale. We used the change in the reading to compare thrust in grams-force (gf) across geometries.' },
             { label: 'Electrical load', value: 'Each high-voltage transformer drew approximately 0.7 A at 12 V, making power distribution and safe clearances part of the integration problem.' },
             { label: 'Flow comparison', value: 'Copper wrapping did not materially improve airflow: approximately 2.3 m/s compared with a 2.37 m/s control, so the added mass was rejected.' },
             { label: 'Corrective action', value: 'After an attachment failure, I documented the nonconformance and helped move the design toward one-piece brackets and spar-aligned hardpoints.' },
@@ -127,7 +127,7 @@ export default function Eras2ProjectPage() {
         <div className="grid gap-10 lg:grid-cols-[0.8fr,1.2fr] lg:items-start">
           <div className="space-y-5">
             <p>
-              The final engine produced approximately <strong className="text-white">24 g of total measured thrust</strong>. The rectangular WASP-derived wing simplified manufacturing while providing a broad lift-to-drag plateau, and spar-integrated hardpoints resolved the primary engine attachment risk.
+              The final engine produced approximately <strong className="text-white">24 gf of total measured thrust</strong>. The rectangular WASP-derived wing simplified manufacturing while providing a broad lift-to-drag plateau, and spar-integrated hardpoints resolved the primary engine attachment risk.
             </p>
             <p>
               The resulting aircraft progressed from a workshop assembly to launcher tests and a functioning airborne system. More importantly, the project established a disciplined loop: test, document, correct, and verify at the system level.

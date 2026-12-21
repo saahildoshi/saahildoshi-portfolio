@@ -182,7 +182,7 @@ export default function NasaSliPage() {
               On <a className="underline" href="/Final-NASA-SLI-Document.pdf#page=277">March 9 in Dalzell</a>, our team flew one demonstration for both the rocket and its payload. The altimeter data in <a className="underline" href="/Final-NASA-SLI-Document.pdf#page=286">Table 67</a> put us at <strong className="text-white">4,274.8 ft</strong>, or 25.2 ft below target.
             </p>
             <p>
-              The same report lists 4,290 ft in <a className="underline" href="/Final-NASA-SLI-Document.pdf#page=282">section 5.8.2</a>. I’ve used the table value here because it also appears in our <a className="underline" href="/Final-NASA-SLI-Document.pdf#page=288">flight analysis</a>.
+              The same report lists 4,290 ft in <a className="underline" href="/Final-NASA-SLI-Document.pdf#page=282">section 5.8.2</a>. I have used the table value here because it also appears in our <a className="underline" href="/Final-NASA-SLI-Document.pdf#page=288">flight analysis</a>.
             </p>
           </div>
           <FigureCard
