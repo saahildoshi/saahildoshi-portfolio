@@ -21,17 +21,17 @@ export const metadata: Metadata = {
     template: '%s - Saahil Doshi',
   },
   description:
-    'Aerospace engineering portfolio documenting flight-tested launch vehicles, aerodynamic research, experimental propulsion, and technical leadership.',
+    'Saahil Doshi’s aerospace and robotics portfolio, with interactive CAD, flight data, wind tunnel research and Civil Air Patrol leadership.',
   openGraph: {
     title: 'Saahil Doshi - Aerospace Engineering Portfolio',
-    description: 'Analysis, flight, research, and technical leadership documented from requirement to result.',
+    description: 'Explore Saahil Doshi’s aerospace and robotics projects, from NASA Student Launch to FIRST Tech Challenge.',
     type: 'website',
     images: [{ url: '/og.jpg', width: 1731, height: 909, alt: 'Saahil Doshi Aerospace Engineering Portfolio' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Saahil Doshi - Aerospace Engineering Portfolio',
-    description: 'Analysis, flight, research, and technical leadership documented from requirement to result.',
+    description: 'Explore Saahil Doshi’s aerospace and robotics projects, from NASA Student Launch to FIRST Tech Challenge.',
     images: ['/og.jpg'],
   },
 };
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${spaceGrotesk.variable} ${mono.variable} bg-primary text-primary-foreground`}>
+      <body id="top" className={`${spaceGrotesk.variable} ${mono.variable} bg-primary text-primary-foreground`}>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-6D1P22S7QM" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];

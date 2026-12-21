@@ -1,4 +1,4 @@
-import AnimatedHero from '@/components/animated/AnimatedHero';
+import ProjectHero from '@/components/layout/ProjectHero';
 import {
   DecisionGrid,
   ProjectActions,
@@ -10,6 +10,8 @@ import {
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
+export const metadata = { title: 'Governor’s Honors Program' };
+
 const stats = [
   { label: 'Format', value: '4-week residential program' },
   { label: 'Workload', value: '~65 hours/week' },
@@ -19,15 +21,17 @@ const stats = [
 export default function GhpmAeroPage() {
   return (
     <article className="min-h-screen bg-primary text-primary-foreground">
-      <AnimatedHero
+      <ProjectHero
+        contain
         image="/images/ghp/Full-GHP-Engineering(Including-Other-Concentrations).jpeg"
-        badge="Georgia Governor’s Honors Program · 2025"
-        title="An intensive introduction to university-level engineering"
-        subtitle="Four residential weeks connecting calculus-based analysis, computation, laboratory work, and a flight-hardware capstone."
+        alt="The engineering students at the Governor’s Honors Program"
+        badge="Mechanical and aerospace engineering · 2025"
+        title="Governor’s Honors Program"
+        subtitle="For four weeks I studied calculus, physics and signal processing. In the lab, I worked on the engine for our ionic aircraft."
       />
       <ProjectStats items={stats} />
 
-      <Section id="overview" title="The program widened the lens around my project work" kicker="Program overview">
+      <Section id="overview" title="Four weeks of engineering" kicker="Program overview">
         <ProjectBrief
           items={[
             {
@@ -43,7 +47,7 @@ export default function GhpmAeroPage() {
             {
               label: 'Capstone',
               title: 'ERAS2 ionic aircraft',
-              detail: 'I joined the Engine subteam and helped develop the 24 g electroaerodynamic propulsion system documented in the linked case study.',
+              detail: 'I joined the Engine subteam and helped develop an electroaerodynamic propulsion system that produced about 24 gf of thrust.',
             },
           ]}
         />
@@ -56,11 +60,11 @@ export default function GhpmAeroPage() {
               The format mattered as much as the subject matter: approximately 65 hours per week of lectures, labs, reviews, and project work made careful planning and sustained concentration necessary.
             </p>
           </div>
-          <PullQuote>The value of GHP was learning to move fluently between equations, code, hardware, and team decisions.</PullQuote>
+          <PullQuote>My part of the aircraft was the engine. Even a change to a mount had to work for the team building the wing.</PullQuote>
         </div>
       </Section>
 
-      <Section id="curriculum" title="Coursework built a common analytical toolkit" kicker="Technical foundation">
+      <Section id="curriculum" title="From sound waves to frequency plots" kicker="Technical foundation">
         <TechnicalList
           items={[
             { label: 'Calculus-based physics', value: 'Derivatives and integrals were used to model motion, energy, loading, and other engineering systems rather than treated as isolated mathematical exercises.' },
@@ -81,7 +85,7 @@ export default function GhpmAeroPage() {
         </div>
       </Section>
 
-      <Section id="workflow" title="The schedule rewarded disciplined engineering habits" kicker="Working method">
+      <Section id="workflow" title="How we divided up lab time" kicker="Working method">
         <DecisionGrid
           items={[
             {
@@ -103,7 +107,7 @@ export default function GhpmAeroPage() {
         />
       </Section>
 
-      <Section id="selection" title="Selection tested both preparation and collaboration" kicker="Program context">
+      <Section id="selection" title="The selection process" kicker="Program context">
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="space-y-5">
             <p>

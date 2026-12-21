@@ -3,11 +3,12 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, useGLTF } from '@react-three/drei';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
-import { Group, MathUtils, Mesh } from 'three';
+import { Group, MathUtils, Mesh, Material, Uniform, EdgesGeometry } from 'three';
 
 type Props = {
   kind: 'rocket' | 'robot';
   view: string;
+  scan?: number;
   spin: boolean;
   zoom: number;
   angle: number;
@@ -26,7 +27,9 @@ const colors: Record<string, string> = {
   payload: '#e2a562',
   avionics: '#79cfdd',
   base: '#929da9',
-  retrieval: '#ff872e',
+  descorer: '#ff872e',
+  drivetrain: '#90acc3',
+  electronics: '#acd5a6',
   intake: '#63bdce',
   shooter: '#ebcb82',
   chassis: '#a3afba',
@@ -41,11 +44,30 @@ const offsets: Record<string, number> = {
   nose: 0.51,
 };
 
-function Assembly({ kind, view, spin, zoom, angle, onReady }: Props) {
-  const { scene } = useGLTF('/models/' + kind + '.glb');
+// Split in screen space so the cut stays under the handle even after a camera drag.
+function splitMaterial(edge: Uniform<number>, wire: boolean): Material['onBeforeCompile'] {
+  return (shader) => {
+    shader.uniforms.cut = edge;
+    shader.fragmentShader =
+      'uniform float cut;\n' +
+      shader.fragmentShader.replace(
+        '#include <clipping_planes_fragment>',
+        `#include <clipping_planes_fragment>
+       if (gl_FragCoord.x ${wire ? '>=' : '<'} cut) discard;`,
+      );
+  };
+}
+
+function Assembly({ kind, view, spin, zoom, angle, onReady, scan }: Props) {
+  const { scene } = useGLTF(kind === 'robot' ? '/models/robot.glb?v=2' : '/models/rocket.glb');
   const group = useRef<Group>(null);
   const invalidate = useThree((state) => state.invalidate);
   const rocket = kind === 'rocket';
+  const wide = scan !== undefined;
+  const aspect = useThree((state) => state.size.width / state.size.height);
+  const cut = useMemo(() => new Uniform(0), []);
+  const solid = useMemo(() => splitMaterial(cut, false), [cut]);
+  const wire = useMemo(() => splitMaterial(cut, true), [cut]);
   const focus = view === 'payload';
   const exploded = view === 'exploded';
   const meshes = useMemo(() => {
@@ -58,36 +80,61 @@ function Assembly({ kind, view, spin, zoom, angle, onReady }: Props) {
     });
     return parts;
   }, [scene]);
+  const outlines = useMemo(
+    () => (wide ? meshes.map(({ geometry }) => new EdgesGeometry(geometry, 12)) : []),
+    [meshes, wide],
+  );
+  useEffect(() => () => outlines.forEach((outline) => outline.dispose()), [outlines]);
   useEffect(() => {
     onReady();
   }, [onReady]);
-  useFrame((_, delta) => {
+  useEffect(() => invalidate(), [invalidate, scan]);
+  const fit = wide ? Math.min(3.4, 1.01 * aspect) : 1;
+  const pitch = aspect < 1.4 ? 0.73 : 0.43 / aspect;
+  useFrame(({ gl }, delta) => {
+    cut.value = (gl.domElement.width * (scan ?? 0)) / 100;
     if (!group.current) return;
     if (spin) group.current.rotation.y += Math.min(delta, 0.05) * 0.22;
-    const scale = zoom * (focus ? 4.6 : exploded ? 0.63 : 1);
+    const scale = zoom * fit * (focus ? (wide ? 3 : 4.6) : exploded ? 0.61 : 1);
     const next = MathUtils.damp(group.current.scale.x, scale, 8, Math.min(delta, 0.05));
     group.current.scale.setScalar(Math.abs(scale - next) < 0.001 ? scale : next);
     if (group.current.scale.x !== scale || spin) invalidate();
   });
   return (
-    <group rotation={rocket ? [0, 0, -0.63] : [0.35, -0.5, 0]}>
+    <group rotation={wide ? [0, 0, -Math.PI / 2 + pitch] : rocket ? [0, 0, -0.63] : [0.35, -0.5, 0]}>
       <group rotation={[0, angle, 0]}>
-        <group ref={group}>
-          {meshes.map(({ name, geometry }) => {
+        <group ref={group} scale={fit}>
+          {meshes.map(({ name, geometry }, index) => {
             const selected = focus ? ['camera', 'payload', 'nose'].includes(name) : view === name;
             const dim = !rocket && view !== 'assembled' && !selected;
             const y = exploded ? (offsets[name] ?? 0) : focus ? -0.83 : 0;
             return (
-              <mesh key={name} geometry={geometry} position={[0, y, 0]} visible={!focus || selected}>
-                <meshStandardMaterial
-                  color={dim ? '#52616c' : (colors[name] ?? '#ccd4d8')}
-                  metalness={0.38}
-                  roughness={0.36}
-                  transparent={dim || name === 'camera'}
-                  opacity={dim ? 0.16 : name === 'camera' ? 0.62 : 1}
-                  depthWrite={!dim}
-                />
-              </mesh>
+              <group key={name} position={[0, y, 0]} visible={!focus || selected}>
+                <mesh geometry={geometry}>
+                  <meshStandardMaterial
+                    color={dim ? '#52616c' : (colors[name] ?? '#ccd4d8')}
+                    onBeforeCompile={solid}
+                    customProgramCacheKey={() => 'solid'}
+                    metalness={0.38}
+                    roughness={0.36}
+                    transparent={dim || name === 'camera'}
+                    opacity={dim ? 0.16 : name === 'camera' ? 0.62 : 1}
+                    depthWrite={!dim}
+                  />
+                </mesh>
+                {wide && (
+                  <lineSegments geometry={outlines[index]}>
+                    <lineBasicMaterial
+                      color={['avionics', 'payload', 'camera', 'base'].includes(name) ? '#ffc385' : '#a3dbe5'}
+                      transparent
+                      opacity={0.72}
+                      depthWrite={false}
+                      onBeforeCompile={wire}
+                      customProgramCacheKey={() => 'wire'}
+                    />
+                  </lineSegments>
+                )}
+              </group>
             );
           })}
         </group>

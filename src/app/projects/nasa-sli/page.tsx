@@ -1,5 +1,5 @@
 import { AssemblyViewer } from '@/components/AssemblyViewer';
-import AnimatedHero from '@/components/animated/AnimatedHero';
+import ProjectHero from '@/components/layout/ProjectHero';
 import {
   DecisionGrid,
   ProjectActions,
@@ -11,20 +11,23 @@ import {
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
+export const metadata = { title: 'Project RANCH' };
+
 const stats = [
-  { label: 'Final apogee', value: '4,274.8 ft' },
-  { label: 'Mission target', value: '≈4,300 ft' },
+  { label: 'Demo apogee · Table 67', value: '4,274.8 ft' },
+  { label: 'Mission target', value: '4,300 ft' },
   { label: 'My role', value: 'Payload Team Lead' },
 ];
 
 export default function NasaSliPage() {
   return (
     <article className="min-h-screen bg-primary text-primary-foreground">
-      <AnimatedHero
+      <ProjectHero
         image="/images/nasa-sli/Onsite-Setup-Photo.png"
-        badge="NASA Student Launch Initiative · 2024 - 2025"
+        alt="Our team checking Project RANCH on the field table"
+        badge="NASA Student Launch · 2024–2025"
         title="Project RANCH"
-        subtitle="I led the ACORN payload team. Our job was to bring back flight data and fit a 360° camera into the same nose assembly that set the forward ballast."
+        subtitle="I led the ACORN payload team. We had to fit a 360° camera into the nose of the rocket and keep enough weight up front for stability."
       />
       <ProjectStats items={stats} />
 
@@ -33,13 +36,13 @@ export default function NasaSliPage() {
           <AssemblyViewer kind="rocket" />
           <div className="space-y-5">
             <p>Select the exploded view to separate the major sections, or choose My payload to see the camera housing and its supports. Drag to rotate.</p>
-            <p>The model shows our design review assembly with simplified hardware and illustrative colors. The flight photos and altimeter plots document the team’s final configuration.</p>
+            <p>The model shows our design review assembly with simplified hardware and illustrative colors. The altimeter plots below come from our demonstration flight in South Carolina.</p>
             <a className="text-accentneongreen underline" href="#payload">Explore my payload decisions</a>
           </div>
         </div>
       </Section>
 
-      <Section id="overview" title="The mission demanded accuracy at the vehicle level" kicker="Case study">
+      <Section id="overview" title="Where the camera had to fit" kicker="Case study">
         <ProjectBrief
           items={[
             {
@@ -49,13 +52,13 @@ export default function NasaSliPage() {
             },
             {
               label: 'System challenge',
-              title: 'Couple payload and launch vehicle decisions',
-              detail: 'Packaging, instrumentation, ballast, recovery loads, access, and field assembly all competed for the same forward-airframe volume and interfaces.',
+              title: 'Making room in the nose',
+              detail: 'We needed room for the camera and sensors, enough mass up front for stability and a way to reach the hardware in the field.',
             },
             {
               label: 'Team outcome',
-              title: 'Within about 25 ft of the target',
-              detail: 'After two full-scale tests, the final Huntsville flight reached 4,274.8 ft against the nominal 4,300 ft mission target.',
+              title: 'The Dalzell demonstration',
+              detail: 'On March 9, 2025, we flew the vehicle and payload together in Dalzell, South Carolina. Our GPS kept transmitting after landing.',
             },
           ]}
         />
@@ -73,11 +76,11 @@ export default function NasaSliPage() {
               My work centered on the forward section, where mission instrumentation had to coexist with structural couplers, nose ballast, a 360° camera, recovery operations, and rapid field access. The result depended on controlling interfaces rather than treating the payload as a separate object.
             </p>
           </div>
-          <PullQuote>The flight result belongs to the full team; my direct ownership was the payload system and the interfaces that made it operable.</PullQuote>
+          <PullQuote>We could change the weight of the nose cone without changing its shape.</PullQuote>
         </div>
       </Section>
 
-      <Section id="vehicle" title="Final configuration established the technical baseline" kicker="Vehicle architecture">
+      <Section id="vehicle" title="The flight vehicle" kicker="Vehicle architecture">
         <TechnicalList
           items={[
             { label: 'Airframe', value: '92 in long, 4 in diameter; roll-wrapped fiberglass body tubes and matching fiberglass couplers in the final configuration.' },
@@ -100,7 +103,7 @@ export default function NasaSliPage() {
         </div>
       </Section>
 
-      <Section id="payload" title="ACORN was designed as an integrated mission system" kicker="My contribution">
+      <Section id="payload" title="Inside the ACORN payload" kicker="My contribution">
         <DecisionGrid
           items={[
             {
@@ -126,7 +129,7 @@ export default function NasaSliPage() {
         </div>
       </Section>
 
-      <Section id="verification" title="Verification progressed from analysis to full-scale flights" kicker="Testing">
+      <Section id="verification" title="Ground tests and demonstration flights" kicker="Testing">
         <DecisionGrid
           columns={2}
           items={[
@@ -158,7 +161,7 @@ export default function NasaSliPage() {
         </div>
       </Section>
 
-      <Section id="outreach" title="The project also became a platform for hands-on aerospace education" kicker="STEM outreach · approximately 250 students">
+      <Section id="outreach" title="Teaching with flight hardware" kicker="STEM outreach · approximately 250 students">
         <div className="grid gap-10 lg:grid-cols-[1.15fr,0.85fr]">
           <div className="space-y-5">
             <p>
@@ -168,31 +171,30 @@ export default function NasaSliPage() {
               Hardware such as the altimeter, recovery components, and payload packaging made abstract concepts visible. Questions about why the rocket beeps, how the parachute deploys, or what a sensor measures became short lessons in instrumentation, energy, stability, and systems integration.
             </p>
           </div>
-          <PullQuote>Technical outreach is strongest when students can handle the hardware, ask what each part does, and connect the answer to the full mission.</PullQuote>
+          <PullQuote>Why does the rocket beep? That question gave us a way to introduce the altimeter.</PullQuote>
         </div>
       </Section>
 
-      <Section id="outcome" title="The final flight validated the system-level work" kicker="Huntsville">
+      <Section id="outcome" title="How close did we get to 4,300 feet?" kicker="Demonstration flight · Dalzell, SC">
         <div className="grid gap-10 lg:grid-cols-[0.8fr,1.2fr] lg:items-start">
           <div className="space-y-5">
             <p>
-              In Huntsville, Project RANCH reached <strong className="text-white">4,274.8 ft</strong>, approximately 25 ft below the nominal 4,300 ft target. The vehicle returned altimeter and GPS data and completed the recovery sequence with the payload interfaces intact.
+              On <a className="underline" href="/Final-NASA-SLI-Document.pdf#page=277">March 9 in Dalzell</a>, our team flew one demonstration for both the rocket and its payload. The altimeter data in <a className="underline" href="/Final-NASA-SLI-Document.pdf#page=286">Table 67</a> put us at <strong className="text-white">4,274.8 ft</strong>, or 25.2 ft below target.
             </p>
             <p>
-              Beyond the number, the project demonstrated the full engineering cycle: requirements, reviews, component tests, interface control, full-scale flights, field operations, and technical communication.
+              The same report lists 4,290 ft in <a className="underline" href="/Final-NASA-SLI-Document.pdf#page=282">section 5.8.2</a>. I have used the table value here because it also appears in our <a className="underline" href="/Final-NASA-SLI-Document.pdf#page=288">flight analysis</a>.
             </p>
           </div>
           <FigureCard
-            src="/images/nasa-sli/Final-Team-Photo-At-Hunstville-With-FinalPaintedRocket.png"
-            caption="OCRA in Huntsville with the completed Project RANCH vehicle."
-            fit="cover"
+            src="/images/nasa-sli/Flight-Altimeter-Graph.png"
+            caption="The altimeter trace from the demonstration flight. Team report, figure 101."
           />
         </div>
       </Section>
 
-      <Section id="documentation" title="Technical documentation" kicker="Reports">
+      <Section id="documentation" title="Reports and drawings" kicker="Reports">
         <p className="max-w-3xl">
-          The full report records the project’s requirements, reviews, verification evidence, and final flight results; the drawing package contains the principal mechanical definition used for fabrication and integration.
+          Section 5 of the report covers the Dalzell demonstration. The drawings show how the parts fit together.
         </p>
         <ProjectActions
           primary={{ href: '/Final-NASA-SLI-Document.pdf', label: 'Download full report' }}

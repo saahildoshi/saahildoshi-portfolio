@@ -1,0 +1,101 @@
+'use client';
+
+import Link from 'next/link';
+import { List, ChevronDown, ArrowUp } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+
+type Chapter = { id: string; title: string };
+
+export function ChapterNav() {
+  const nav = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLDetailsElement>(null);
+  const [chapters, setChapters] = useState<Chapter[]>([]);
+  const [current, setCurrent] = useState('');
+
+  useEffect(() => {
+    const root = nav.current?.closest('article');
+    if (!root) return;
+    const sections = Array.from(root.querySelectorAll<HTMLElement>('section[id]'));
+    setChapters(
+      sections.map((section) => ({
+        id: section.id,
+        title: section.querySelector('h2')?.textContent || section.id,
+      })),
+    );
+    function sync() {
+      const visible = sections.filter((section) => section.getBoundingClientRect().top <= 164);
+      setCurrent(visible.at(-1)?.id || '');
+    }
+    function outside(event: Event) {
+      if (menu.current && !menu.current.contains(event.target as Node)) menu.current.open = false;
+    }
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    return () => {
+      window.removeEventListener('scroll', sync);
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+    };
+  }, []);
+  return (
+    <nav
+      ref={nav}
+      aria-label="Project sections"
+      className="project-nav sticky top-[73px] z-30 border-y border-white/15 bg-[#141b1e]"
+    >
+      <div className="relative mx-auto flex h-12 max-w-6xl items-center gap-6 px-6 text-sm">
+        <details
+          ref={menu}
+          onToggle={() => {
+            if (
+              menu.current?.open &&
+              nav.current &&
+              nav.current.getBoundingClientRect().top > window.innerHeight * 0.4
+            ) {
+              nav.current.scrollIntoView({ block: 'start' });
+            }
+          }}
+          className="group"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && menu.current) {
+              menu.current.open = false;
+              menu.current.querySelector('summary')?.focus();
+            }
+          }}
+        >
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-accentneongreen [&::-webkit-details-marker]:hidden">
+            <List size={17} />
+            On this page
+            <ChevronDown size={16} className="group-open:rotate-180" />
+          </summary>
+          <div className="absolute left-0 top-full max-h-[60svh] w-full overflow-y-auto border border-line bg-surface p-2 shadow-xl md:left-6 md:max-w-md">
+            {chapters.map(({ id, title }) => (
+              <a
+                key={id}
+                href={'#' + id}
+                aria-current={current === id ? 'location' : undefined}
+                className="block px-4 py-3 hover:bg-white/5 aria-[current]:text-accentneongreen"
+                onClick={() => {
+                  if (menu.current) menu.current.open = false;
+                }}
+              >
+                {title}
+              </a>
+            ))}
+          </div>
+        </details>
+        <span className="hidden truncate text-white/65 md:block">
+          {chapters.find((ch) => ch.id === current)?.title}
+        </span>
+        <Link
+          href="#top"
+          className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 text-white/75 hover:text-white"
+        >
+          Top <ArrowUp size={15} />
+        </Link>
+      </div>
+    </nav>
+  );
+}

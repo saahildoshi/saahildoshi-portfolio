@@ -1,4 +1,4 @@
-import AnimatedHero from '@/components/animated/AnimatedHero';
+import ProjectHero from '@/components/layout/ProjectHero';
 import {
   DecisionGrid,
   ProjectActions,
@@ -10,6 +10,8 @@ import {
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
+export const metadata = { title: 'American Rocketry Challenge' };
+
 const stats = [
   { label: 'National finals overall', value: '23rd' },
   { label: 'First finals flight', value: '11 points' },
@@ -19,15 +21,16 @@ const stats = [
 export default function ArcProjectPage() {
   return (
     <article className="min-h-screen bg-primary text-primary-foreground">
-      <AnimatedHero
+      <ProjectHero
         image="/images/arc/Capitol-Hill-Rocket-Team-Picture-350x260.png"
-        badge="American Rocketry Challenge · 2024"
+        alt="Our team with the competition rocket at the Capitol"
+        badge="National finals · 2024"
         title="American Rocketry Challenge"
-        subtitle="A 605 g competition rocket designed around the qualifying target of 820 ft, a 43 - 46 second flight, and the safe recovery of a raw egg payload."
+        subtitle="We had to fly a raw egg and bring it back intact. As co-captain, I designed adjustable ballast so we could change our target altitude between rounds."
       />
       <ProjectStats items={stats} />
 
-      <Section id="rounds" title="Three targets, one national final" kicker="2024 competition">
+      <Section id="rounds" title="Three targets, two finals flights" kicker="2024 competition">
         <ol className="grid gap-px bg-white/15 sm:grid-cols-3">
           {[
             ['Qualifying','820 ft','We earned a place in the national finals.'],
@@ -39,7 +42,7 @@ export default function ArcProjectPage() {
         </ol>
       </Section>
 
-      <Section id="overview" title="Small score differences came from system-level discipline" kicker="Case study">
+      <Section id="overview" title="My role as co-captain" kicker="Case study">
         <ProjectBrief
           items={[
             {
@@ -68,11 +71,11 @@ export default function ArcProjectPage() {
               That scoring model made every subsystem adjustable. We treated ballast, drag, parachute behavior, and motor choice as controllable variables and recorded each flight closely enough to make the next change intentional.
             </p>
           </div>
-          <PullQuote>The objective was not to build the highest-flying rocket; it was to build a vehicle we could tune predictably.</PullQuote>
+          <PullQuote>The second round gave us a new target, 50 feet lower than the first.</PullQuote>
         </div>
       </Section>
 
-      <Section id="constraints" title="The rules became an engineering specification" kicker="Mission definition">
+      <Section id="constraints" title="What counted toward our score" kicker="Mission definition">
         <TechnicalList
           items={[
             { label: 'Qualifying target', value: '820 ft.' },
@@ -91,7 +94,7 @@ export default function ArcProjectPage() {
         />
       </Section>
 
-      <Section id="design" title="Adjustability made the vehicle useful across changing conditions" kicker="Design decisions">
+      <Section id="design" title="Adjusting the rocket between flights" kicker="Design decisions">
         <DecisionGrid
           items={[
             {
@@ -117,7 +120,7 @@ export default function ArcProjectPage() {
         </div>
       </Section>
 
-      <Section id="testing" title="Approximately fifteen flights turned variation into data" kicker="Iteration">
+      <Section id="testing" title="What we learned from test flights" kicker="Iteration">
         <div className="grid gap-10 lg:grid-cols-[0.85fr,1.15fr] lg:items-start">
           <div className="space-y-5">
             <p>
@@ -139,7 +142,7 @@ export default function ArcProjectPage() {
         </div>
       </Section>
 
-      <Section id="result" title="From qualifying to the national finals" kicker="Outcome">
+      <Section id="result" title="How we placed 23rd" kicker="Outcome">
         <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr]">
           <div className="space-y-5">
             <p>
@@ -160,7 +163,7 @@ export default function ArcProjectPage() {
         </div>
       </Section>
 
-      <Section id="airbrake" title="Current development: reducing the final altitude uncertainty" kicker="2026 airbrake system">
+      <Section id="airbrake" title="The 2026 airbrake project" kicker="2026 airbrake system">
         <div className="grid gap-10 lg:grid-cols-[0.8fr,1.2fr] lg:items-start">
           <div className="space-y-5">
             <p>
