@@ -13,10 +13,20 @@ const views = {
     ['payload', 'My payload', 'Camera housing, nose cone and ACORN support structure'],
   ],
   robot: [
-    ['assembled', 'Robot', 'PEKKA · Team 14682 · Final design'],
-    ['retrieval', 'Retrieval', 'My flower retrieval mechanism frees pollen for the intake.'],
+    ['assembled', 'Robot', 'PEKKA · December 2026 team CAD'],
+    [
+      'descorer',
+      'Flower-descorer',
+      'My 7.5 in printed contact piece joins two Delrin arms driven by purchased servos.',
+    ],
     ['intake', 'Intake', 'The rollers carry pollen into the robot.'],
-    ['shooter', 'Shooter', 'The shooter sends the pollen toward the hive.'],
+    [
+      'shooter',
+      'Shooter',
+      'Two 4-inch compliant wheels guide pollen along the ramp. The experimental weights are absent.',
+    ],
+    ['drivetrain', 'Drivetrain', 'Four drive modules sit at the corners of the chassis.'],
+    ['electronics', 'Electronics', 'The mounting plate supports the control hub, expansion hub and battery.'],
   ],
 };
 
@@ -54,7 +64,7 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const desktop = window.matchMedia('(min-width: 1024px) and (pointer: fine)');
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && desktop.matches) setActive(true);
+      if (entry.isIntersecting && desktop.matches && kind !== 'robot') setActive(true);
       if (!entry.isIntersecting || reduce.matches) setSpin(false);
       else if (!paused.current) setSpin(true);
     });
@@ -67,7 +77,7 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
       observer.disconnect();
       reduce.removeEventListener('change', update);
     };
-  }, []);
+  }, [kind]);
   useEffect(() => {
     if (!active) return;
     const context = document.createElement('canvas').getContext('webgl2');
@@ -186,6 +196,9 @@ export function AssemblyViewer({ kind, hero = false }: { kind: keyof typeof view
                 onClick={() => {
                   restore();
                   setView(id);
+                  if (id === 'shooter') setAngle(Math.PI);
+                  if (id === 'electronics') setAngle(Math.PI / 3);
+                  if (id === 'descorer') setZoom(1.24);
                   if (id === 'payload') setScan(12);
                 }}
               >

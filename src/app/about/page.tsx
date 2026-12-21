@@ -10,7 +10,7 @@ const MILESTONES = [
   [
     '2026',
     'Gears & Spears',
-    'I redesigned the flower retrieval mechanism and coached Team 14682 through three meets.',
+    'I redesigned the flower-descorer, built the original shooter and coached Team 14682 in FIRST Tech Challenge BIOBUZZ.',
     '/projects/gears-and-spears',
   ],
   [
@@ -34,7 +34,7 @@ const MILESTONES = [
   [
     '2025',
     'Governor’s Honors Program',
-    'I joined the ERAS2 engine team. Together our four modules produced 24 g of thrust.',
+    'I joined the ERAS2 engine team. Together our four modules produced about 0.24 N of thrust.',
     '/projects/ghp-mechanical-aero',
   ],
   [
@@ -67,7 +67,7 @@ export default function AboutPage() {
               About me
             </h1>
             <p className="mt-7 text-lg leading-8 text-primary-foreground/80">
-              I’m Saahil, a senior at Oconee County High School. I split my time between our rocketry team,
+              I am Saahil, a senior at Oconee County High School. I split my time between our rocketry team,
               the robotics field and the Civil Air Patrol squadron at Ben Epps Airport.
             </p>
             <p className="mt-5 text-lg leading-8 text-primary-foreground/80">
@@ -130,8 +130,7 @@ export default function AboutPage() {
               documented how the pieces fit together.
             </p>
             <p className="mt-5 leading-7 text-white/75">
-              In robotics, I got to stand on both sides of that conversation. I built the flower retrieval
-              mechanism. Then, as match coach, I had to help the drivers decide when to try a different angle.
+              On the robotics field, I redesigned and built the flower-descorer. As drive-team coach, I helped our drivers choose an approach when defenders blocked the direct route to the hive.
             </p>
           </div>
         </div>
@@ -145,7 +144,7 @@ export default function AboutPage() {
             had to explain those choices in our NASA design reviews.
           </p>
           <p>
-            I use OpenRocket to compare flight predictions with altimeter and GPS data. At UGA, I’ve worked
+            I use OpenRocket to compare flight predictions with altimeter and GPS data. At UGA, I have worked
             with XFOIL for airfoils and ANSYS for stress analysis.
           </p>
         </div>

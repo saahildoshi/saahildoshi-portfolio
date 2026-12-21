@@ -27,7 +27,9 @@ const colors: Record<string, string> = {
   payload: '#e2a562',
   avionics: '#79cfdd',
   base: '#929da9',
-  retrieval: '#ff872e',
+  descorer: '#ff872e',
+  drivetrain: '#90acc3',
+  electronics: '#acd5a6',
   intake: '#63bdce',
   shooter: '#ebcb82',
   chassis: '#a3afba',
@@ -57,7 +59,7 @@ function splitMaterial(edge: Uniform<number>, wire: boolean): Material['onBefore
 }
 
 function Assembly({ kind, view, spin, zoom, angle, onReady, scan }: Props) {
-  const { scene } = useGLTF('/models/' + kind + '.glb');
+  const { scene } = useGLTF(kind === 'robot' ? '/models/robot.glb?v=2' : '/models/rocket.glb');
   const group = useRef<Group>(null);
   const invalidate = useThree((state) => state.invalidate);
   const rocket = kind === 'rocket';

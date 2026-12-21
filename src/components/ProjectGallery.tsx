@@ -40,12 +40,12 @@ const PROJECTS: Project[] = [
     title: 'Gears & Spears',
     href: '/projects/gears-and-spears',
     summary:
-      'I redesigned the flower retrieval mechanism on our BioBuzz robot and coached Team 14682 through three meets. The notebook follows the build from early sketches to field trials.',
-    timeline: 'Aug – Dec 2026',
+      'I redesigned the flower-descorer for Team 14682. It cleared all four pollen balls in 19 of 20 trials, with no further twisting or buckling observed.',
+    timeline: 'BIOBUZZ 2026–2027',
     discipline: 'Competition robotics',
-    role: 'Flower retrieval · Match coach',
-    result: '2nd of 8 at Meet 2',
-    image: '/images/gears-and-spears/robot.webp',
+    role: 'Flower-descorer · Shooter · Drive-team coach',
+    result: '95% observed retrieval success',
+    image: '/images/gears-and-spears/01-robot-overview.webp',
   },
   {
     category: 'Research',
@@ -93,7 +93,7 @@ const PROJECTS: Project[] = [
     timeline: '2025',
     discipline: 'Experimental propulsion',
     role: 'Engine subteam',
-    result: '24 g total thrust',
+    result: '24 gf total thrust',
     image: '/images/eras2/Full-Team-Photo-With-Plane.PNG',
   },
   {
