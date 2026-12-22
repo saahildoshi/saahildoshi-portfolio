@@ -35,29 +35,6 @@ export function ProjectStats({ items }: { items: ProjectStat[] }) {
   );
 }
 
-type BriefItem = {
-  label: string;
-  title: string;
-  detail: ReactNode;
-};
-
-export function ProjectBrief({ items }: { items: BriefItem[] }) {
-  return (
-    <div className="grid border-y border-white/10 lg:grid-cols-3 lg:divide-x lg:divide-white/10">
-      {items.map((item) => (
-        <article
-          key={item.label}
-          className="border-b border-white/10 py-7 last:border-b-0 lg:border-b-0 lg:px-7 lg:first:pl-0 lg:last:pr-0"
-        >
-          <p className="text-sm text-accentneongreen">{item.label}</p>
-          <h3 className="mt-3 text-xl font-medium tracking-[-0.025em] text-white">{item.title}</h3>
-          <div className="mt-3 text-base leading-7 text-primary-foreground/75">{item.detail}</div>
-        </article>
-      ))}
-    </div>
-  );
-}
-
 type Decision = {
   label?: string;
   title: string;

@@ -1,140 +1,9 @@
 'use client';
-
 import { useState } from 'react';
-import type { Route } from 'next';
+import { categories, PROJECTS } from '@/lib/projects';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight, LayoutGrid, List } from 'lucide-react';
-
-const categories = ['All', 'Rocketry', 'Robotics', 'Research', 'Leadership'] as const;
-type Category = Exclude<(typeof categories)[number], 'All'>;
-
-type Project = {
-  category: Category;
-  title: string;
-  href: Route;
-  summary: string;
-  timeline: string;
-  discipline: string;
-  role: string;
-  result: string;
-  image: string;
-  imageClassName?: string;
-};
-
-const PROJECTS: Project[] = [
-  {
-    category: 'Rocketry',
-    title: 'Project RANCH',
-    href: '/projects/nasa-sli',
-    summary:
-      'I led the NASA Student Launch payload team. Our removable nose cone held a 360° camera and doubled as ballast.',
-    timeline: '2024 - 2025',
-    discipline: 'Launch systems',
-    role: 'Payload Team Lead',
-    result: 'Demonstration flight · Dalzell, SC',
-    image: '/images/nasa-sli/Onsite-Setup-Photo.png',
-  },
-  {
-    category: 'Robotics',
-    title: 'Gears & Spears',
-    href: '/projects/gears-and-spears',
-    summary:
-      'I redesigned the flower-descorer for Team 14682. It cleared all four pollen balls in 19 of 20 trials, with no further twisting or buckling observed.',
-    timeline: 'BIOBUZZ 2026–2027',
-    discipline: 'Competition robotics',
-    role: 'Flower-descorer · Shooter · Drive-team coach',
-    result: '95% observed retrieval success',
-    image: '/images/gears-and-spears/01-robot-overview.webp',
-  },
-  {
-    category: 'Research',
-    title: 'Inside a porous material',
-    href: '/projects/young-dawgs',
-    summary:
-      'I rebuilt a failed mesh while preserving all 412 pores, then verified a single loading point in ANSYS.',
-    timeline: '2026 - present',
-    discipline: 'Computational mechanics',
-    role: 'Research intern',
-    result: '0.005% compression',
-    image: '/images/young-dawgs/ansys-displacement.png',
-    imageClassName: 'object-contain pb-14 pt-3 px-3 brightness-90',
-  },
-  {
-    category: 'Research',
-    title: 'Airfoils in the wind tunnel',
-    href: '/projects/uga-airfoil-research',
-    summary:
-      'The tunnel and the model ranked three wings in the same order. For one wing, the predicted lift-to-drag ratio was seven times the measured value.',
-    timeline: 'Summer 2024',
-    discipline: 'Aerodynamics research',
-    role: 'Research intern',
-    result: 'AIAA Region II · 1st in high school',
-    image: '/images/uga-airfoil/Cashton&Saahil-Presenting.jpeg',
-  },
-  {
-    category: 'Rocketry',
-    title: 'American Rocketry Challenge',
-    href: '/projects/arc',
-    summary:
-      'We had to bring a raw egg back intact. At nationals, the target altitude changed between rounds.',
-    timeline: '2023 - 2024',
-    discipline: 'Flight optimization',
-    role: 'Co-Captain',
-    result: '23rd overall at the 2024 national finals',
-    image: '/images/arc/Capitol-Hill-Rocket-Team-Picture-350x260.png',
-  },
-  {
-    category: 'Research',
-    title: 'ERAS2 Ionic-Wind Aircraft',
-    href: '/projects/eras2',
-    summary:
-      'When a mount broke, I documented the failure and helped redesign how the engine attached to the wing.',
-    timeline: '2025',
-    discipline: 'Experimental propulsion',
-    role: 'Engine subteam',
-    result: '24 gf total thrust',
-    image: '/images/eras2/Full-Team-Photo-With-Plane.PNG',
-  },
-  {
-    category: 'Leadership',
-    title: 'Civil Air Patrol',
-    href: '/projects/civil-air-patrol',
-    summary:
-      'I plan weekly training with our cadet staff and lead a squadron of about 30 cadets at Ben Epps Airport.',
-    timeline: 'Ongoing',
-    discipline: 'Leadership',
-    role: 'Cadet Colonel · Commander',
-    result: 'Spaatz Award',
-    image: '/images/cap/Saahil-CAP-Cadet-Colonel.jpeg',
-    imageClassName: 'object-cover object-top transition duration-700 group-hover:scale-[1.02]',
-  },
-  {
-    category: 'Rocketry',
-    title: 'BEAMS Research Rocket',
-    href: '/projects/level1',
-    summary:
-      'Our team designed a modular rocket to carry 132 germinated bean samples. My role was to lead the BEAMS mission.',
-    timeline: 'Ongoing',
-    discipline: 'Research rocketry',
-    role: 'BEAMS mission lead',
-    result: 'NAR Level 1 in progress',
-    image: '/images/level1/IMG_6786.jpeg',
-  },
-  {
-    category: 'Leadership',
-    title: 'Governor’s Honors Program',
-    href: '/projects/ghp-mechanical-aero',
-    summary:
-      'I spent four weeks studying mechanical and aerospace engineering and working on the ERAS2 engine team.',
-    timeline: '2025',
-    discipline: 'Advanced study',
-    role: 'Engineering scholar',
-    result: '~260 residential hours',
-    image: '/images/ghp/Full-GHP-Engineering(Including-Other-Concentrations).jpeg',
-  },
-];
-
 export function ProjectGallery({ selected = false }: { selected?: boolean }) {
   const [filter, setFilter] = useState<(typeof categories)[number]>('All');
   const [compact, setCompact] = useState(false);
@@ -225,7 +94,7 @@ export function ProjectGallery({ selected = false }: { selected?: boolean }) {
                   priority={!selected && index < 2}
                   className={
                     project.imageClassName ??
-                    'object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105'
+                    'object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105'
                   }
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-5 pb-5 pt-16 text-sm font-medium text-white">

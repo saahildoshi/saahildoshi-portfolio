@@ -21,17 +21,21 @@ export const metadata: Metadata = {
     template: '%s - Saahil Doshi',
   },
   description:
-    'Saahil Doshi’s aerospace and robotics portfolio, with interactive CAD, flight data, wind tunnel research and Civil Air Patrol leadership.',
+    'Saahil Doshi’s aerospace engineering portfolio. Explore the rockets, wind tunnel experiments and competition robots I have worked on in Georgia.',
   openGraph: {
     title: 'Saahil Doshi - Aerospace Engineering Portfolio',
-    description: 'Explore Saahil Doshi’s aerospace and robotics projects, from NASA Student Launch to FIRST Tech Challenge.',
+    description:
+      'Saahil Doshi’s aerospace engineering portfolio, with flight logs, interactive CAD and photos from the field.',
     type: 'website',
-    images: [{ url: '/og.jpg', width: 1731, height: 909, alt: 'Saahil Doshi Aerospace Engineering Portfolio' }],
+    images: [
+      { url: '/og.jpg', width: 1731, height: 909, alt: 'Saahil Doshi Aerospace Engineering Portfolio' },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Saahil Doshi - Aerospace Engineering Portfolio',
-    description: 'Explore Saahil Doshi’s aerospace and robotics projects, from NASA Student Launch to FIRST Tech Challenge.',
+    description:
+      'Saahil Doshi’s aerospace engineering portfolio, with flight logs, interactive CAD and photos from the field.',
     images: ['/og.jpg'],
   },
 };
@@ -39,7 +43,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body id="top" className={`${spaceGrotesk.variable} ${mono.variable} bg-primary text-primary-foreground`}>
+      <body
+        id="top"
+        className={`${spaceGrotesk.variable} ${mono.variable} bg-primary text-primary-foreground`}
+      >
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-6D1P22S7QM" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];

@@ -1,3 +1,4 @@
+import { NextProject } from '@/components/NextProject';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react';
@@ -394,6 +395,7 @@ export default function GearsAndSpears() {
           ))}
         </div>
       </Section>
+      <NextProject href="/projects/arc" />
     </article>
   );
 }
