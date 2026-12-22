@@ -58,13 +58,13 @@ export default function GearsAndSpears() {
             Team 14682 · FIRST Tech Challenge BIOBUZZ · 2026–2027
           </p>
           <p className="text-lg leading-8 text-white/80">
-            At a meet, the leading edge of our flower-descorer caught on the base of a flower. Our robot
-            missed the four-ball reload it needed for its next shots. I redesigned the joint that let the
-            contact piece twist, built the replacement and tested it on the field.
+            At a meet, our flower-descorer twisted down and caught on the base of the flower. That cost us the
+            four balls we needed for our next shots. I redesigned the joint, built a replacement and took it
+            back to the field.
           </p>
           <p className="mt-4 text-white/75">
-            I also designed and built our original pollen shooter, helped redesign it and coached the drive
-            team.
+            I also designed and built our first pollen shooter, worked with Kamer Kazanci on the final version
+            and coached the drive team.
           </p>
           <a
             href={notebook}
@@ -94,19 +94,16 @@ export default function GearsAndSpears() {
         <div className="grid items-center gap-7 lg:grid-cols-[1fr_1.65fr]">
           <div className="space-y-5">
             <p>
-              In BIOBUZZ, flowers hold small balls called pollen. Our flower-descorer reaches into the lower
-              opening to free them. Rollers draw them into storage, and the shooter sends them into a cell of
-              the tilting target, the hive.
+              In BIOBUZZ, each flower holds four small balls called pollen. Our robot, PEKKA, reaches into the
+              bottom of the flower to knock them loose. Rollers pull them into the robot, and the shooter
+              fires them into a tilting target called the hive.
             </p>
             <p>
-              Benjamin Sayers developed the original flower-descorer concept. I took over the redesign, drew
-              my parts in CAD and handled fabrication, installation and field testing. The rest of the robot
-              was a team build.
+              Benjamin Sayers came up with the original flower-descorer. I took over the redesign and handled
+              the CAD, fabrication, installation and field tests for that mechanism.
             </p>
             <p className="text-sm leading-6 text-white/65">
-              Select a subsystem to highlight it. The simplified team model shows the one-piece contact
-              geometry and two-wheel shooter. Colors identify assemblies. The photos below show the installed
-              parts.
+              Select a subsystem to see how it fits inside PEKKA. The photos below show the parts we built.
             </p>
           </div>
           <AssemblyViewer kind="robot" />
@@ -122,29 +119,28 @@ export default function GearsAndSpears() {
           <Photo id="entry" />
           <div className="space-y-4">
             <p>
-              The mechanism had to enter the flower low, clear four balls and fold back above the intake.
-              During TeleOp, the driver-controlled period, we could adjust a poor approach. During autonomous
-              operation the robot had to complete the same movement on its own.
+              During TeleOp, our drivers could correct the approach if PEKKA came in at an angle. In
+              autonomous, there was no driver to make that correction. The flower-descorer had to slide in
+              low, clear all four balls and fold back above the intake.
             </p>
             <p>
-              On entry, the support buckled and the contact piece twisted downward. Once the leading edge hit
-              the base, advancing the robot could no longer clear the pollen. I investigated both the angle of
-              contact and the stiffness of the attachment.
+              When the support buckled, the leading edge dug into the base. I started by changing the entry
+              angle and stiffening the support.
             </p>
           </div>
         </div>
         <div className="grid items-center gap-8 md:grid-cols-2">
           <div className="space-y-4">
-            <h3 className="text-2xl font-medium text-paper">A stiffer support still left a loose joint</h3>
+            <h3 className="text-2xl font-medium text-paper">The joint still slipped</h3>
             <p>
-              I tried different entry angles at the flower and chose the one that cleared pollen most
-              consistently by observation. I printed reinforcements and added rollers outside the Delrin rods
-              so the mechanism could roll along the flower during contact.
+              I tried several angles on the field and kept the one that cleared the balls most consistently. I
+              printed braces to stiffen the support and added rollers to the outside of the Delrin rods where
+              they touched the flower.
             </p>
             <p>
-              Entry improved, but the contact piece still rotated and came loose during competition. I found
-              it difficult to drill the rod accurately and secure the attachment. Another brace would have
-              left that joint in place.
+              The mechanism slid in more easily, but the contact piece still turned on the rod. At a meet it
+              came loose. I had trouble drilling the hole in the rod accurately enough to get a secure fit. I
+              decided to get rid of the drilled joint altogether.
             </p>
           </div>
           <Photo id="rod" />
@@ -166,9 +162,9 @@ export default function GearsAndSpears() {
           <Photo id="final" />
           <div className="space-y-5">
             <p>
-              I designed and printed a single contact piece that spans two Delrin arms. I fastened it directly
-              to the arms with two spaced screws on each side. The spacing constrains rotation and keeps the
-              leading edge at the angle I selected during testing.
+              I printed one piece that spanned both Delrin arms and fastened it with two screws per side.
+              Spacing the screws apart kept the piece from pivoting and held the leading edge at the angle I
+              had picked on the field.
             </p>
             <TechnicalList
               items={[
@@ -183,8 +179,8 @@ export default function GearsAndSpears() {
               ]}
             />
             <p>
-              I installed the assembly on PEKKA and tested it with the team’s autonomous routine. I saw no
-              further twisting or buckling during those tests.
+              I installed the new assembly on PEKKA and tested it with our autonomous routine. I saw no
+              further twisting or buckling.
             </p>
             <a className="underline" href={notebook + '#page=147'}>
               Contact piece and arm drawings · pp. 147–148
@@ -202,16 +198,16 @@ export default function GearsAndSpears() {
           <Trials />
           <div className="space-y-4">
             <p>
-              I counted a success only when the flower-descorer completely cleared all four pollen balls. A
-              partial clearance counted as a failed attempt.
+              I counted a retrieval only if all four balls came out. Even one left in the flower counted as a
+              miss.
             </p>
             <p>
-              All 15 driver-controlled attempts succeeded. Four of five autonomous attempts succeeded. The
-              cause of the single miss is unknown.
+              All 15 TeleOp attempts succeeded. In autonomous, we cleared four out of five. I could not tell
+              what caused the miss.
             </p>
             <p>
-              These results describe this set of 20 trials. Five autonomous attempts leave considerable
-              uncertainty about repeatability across matches.
+              The 95% figure covers all 20 attempts. Five autonomous runs were too few to tell me how often we
+              could count on that reload in a match.
             </p>
           </div>
         </div>
@@ -220,9 +216,8 @@ export default function GearsAndSpears() {
 
       <Section id="autonomous" title="A second load in 30 seconds" kicker="Autonomous · Two-team alliance">
         <p className="max-w-3xl">
-          A hive tip scores when the hive changes stable positions and the opposite damper contacts the frame.
-          Each qualifying tip earns the alliance 20 points. This was our two-tip sequence with a partner who
-          could deliver the opening load.
+          We had 30 seconds to shoot, reload and shoot again. Each time the hive tipped from one stable
+          position to the other and the opposite damper touched the frame, our alliance earned 20 points.
         </p>
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -241,9 +236,10 @@ export default function GearsAndSpears() {
           ))}
         </ol>
         <p className="max-w-3xl">
-          Our alliance achieved two tips in practice and competition, worth{' '}
-          <strong className="text-paper">40 alliance points from tips alone</strong>. We needed our partner’s
-          opening shots, a complete reload and successful shooting. We did not achieve this every match.
+          Our alliance managed two tips in those 30 seconds, both in practice and at meets. That earned us{' '}
+          <strong className="text-paper">40 alliance points from tips alone</strong>. It took our partner’s
+          opening shots, a full reload and a second set of accurate shots from PEKKA. We did not get both tips
+          every match.
         </p>
         <p className="text-sm">
           <a className="underline" href="https://ftc-resources.firstinspires.org/ftc/game/manual-10">
@@ -260,18 +256,17 @@ export default function GearsAndSpears() {
         <div className="grid items-center gap-8 md:grid-cols-2">
           <div className="space-y-4">
             <p>
-              I compared three wheel and ramp arrangements, looking at how each guided the ball, how much it
-              squeezed the ball and how the exit angle and wheel speed would affect launch.
+              I compared three wheel and ramp arrangements. I looked at how each guided and compressed the
+              ball and how the ramp angle and wheel speed would affect the shot.
             </p>
             <p>
               I laser-cut the side plates from ⅛-inch wood and made a cardboard ramp 3.175 inches wide and
-              10.719 inches long. With a drill turning the wheel, the prototype launched a ball about two feet
-              upward. That showed the wheel could grip and release the ball. We moved to a motor for scoring
-              tests.
+              10.719 inches long. When I spun the wheel with a drill, the ball popped about two feet into the
+              air. Once I knew the wheel could grip and launch it, we switched to a motor for scoring tests.
             </p>
             <p>
-              Benjamin Sayers and I adjusted proportional feedback and feedforward toward about 1,800 encoder
-              ticks per second in September. The target changed as the shooter evolved.
+              In September, Benjamin Sayers and I tuned the proportional and feedforward terms for a target of
+              about 1,800 encoder ticks per second. We changed that target on later versions.
             </p>
           </div>
           <Photo id="wood" />
@@ -281,23 +276,22 @@ export default function GearsAndSpears() {
             <h3 className="text-2xl font-medium text-paper">Keeping speed between shots</h3>
             <Photo id="gears" />
             <p>
-              We added metal gears to the axle as weights. At a given speed, more rotational inertia stores
-              more energy, which can limit the speed drop as a ball passes. With the same motor torque, the
-              heavier assembly takes longer to accelerate. Matching the old spin-up time would require more
-              torque and motor current. We tested whether the extra inertia was worth the delay.
+              We tried using metal gears as weights on the axle. The extra inertia let the wheel store more
+              energy at the same speed, so we expected it to slow down less between shots. The tradeoff was a
+              longer spin-up at the same torque. Getting back to the original spin-up time would take more
+              motor current.
             </p>
           </div>
           <div className="space-y-4">
             <h3 className="text-2xl font-medium text-paper">Feeding four balls</h3>
             <Photo id="feed" />
             <p>
-              I handed mount design to Kamer Kazanci. During installation I trimmed printed supports on the
-              band saw, adjusted the height so the motor cleared the frame and helped reshape the entrance to
-              reduce rubbing as balls left the accumulator.
+              I asked Kamer Kazanci to design the mounts. When we installed the shooter, I trimmed the printed
+              supports on a band saw and adjusted the height until the motor cleared the frame.
             </p>
             <p>
-              We had to align the feed path and keep the mount rigid through a four-ball load. Kamer revised
-              the mounts as we tested the fit.
+              The balls rubbed as they left the accumulator, so I helped reshape the shooter entrance. Kamer
+              revised the mounts to keep the two openings lined up as we fed four balls through.
             </p>
           </div>
         </div>
@@ -307,14 +301,14 @@ export default function GearsAndSpears() {
         <div className="grid items-center gap-9 md:grid-cols-[1.15fr_.85fr]">
           <div className="space-y-5">
             <p>
-              Kamer proposed reducing ball compression. I proposed removing the extra flywheel masses. We
-              chose the new geometry together and tested it on the robot.
+              Kamer suggested widening the gap between the wheels and the ramp to squeeze the ball less. I
+              suggested taking the extra flywheel weights off the axle. We settled on the new gap together and
+              tested both setups on PEKKA.
             </p>
             <Compression />
             <p>
-              After widening the gap and tuning feedforward, we tried the shooter with and without the
-              weights. It reached operating speed sooner without them, and the tuned velocity control
-              recovered well enough for successive shots. We left the weights off.
+              After we widened the gap and tuned feedforward, the shooter spun up faster without the weights
+              and still recovered speed between shots. We left them off.
             </p>
             <a className="underline" href={notebook + '#page=94'}>
               Ramp geometry · p. 94
@@ -323,9 +317,9 @@ export default function GearsAndSpears() {
           <Photo id="shooter" />
         </div>
         <p className="max-w-3xl">
-          The final assembly uses two 4-inch AndyMark compliant wheels, a goBILDA Yellow Jacket gearmotor,
-          revised mounts and velocity feedback with feedforward. The wheels grip the pollen. The separate
-          experimental weights are absent.
+          The two 4-inch AndyMark compliant wheels grip the ball and drive it along the ramp. The final
+          shooter uses a goBILDA Yellow Jacket gearmotor, Kamer’s revised mounts and velocity feedback with
+          feedforward.
         </p>
         <Demonstration id="shooter" />
       </Section>
@@ -335,17 +329,17 @@ export default function GearsAndSpears() {
           <PracticeChart />
           <div className="space-y-4">
             <p>
-              We made 78.9% of our shots with the reduced-compression shooter and no additional flywheel
-              masses. A single visit to the hive could include one to four shots. Across 35 visits we recorded
-              11 hive tips.
+              We used the wider gap and no extra weights for all five practice matches. We took one to four
+              shots per visit to the hive, made 78.9% of our shots and recorded 11 tips in 35 visits.
             </p>
             <p>
-              We timed 24 scoring cycles, averaging 20.69 seconds per cycle. Times ranged from 11.40 to 38.47
-              seconds. In match 3 the shooter stuck, so the two timed cycles do not capture the full delay.
+              Our 24 timed scoring cycles averaged 20.69 seconds and ranged from 11.40 to 38.47 seconds. In
+              match 3, the shooter stuck. We timed just two cycles that match, so the average misses much of
+              the time we lost.
             </p>
             <p>
-              These are team practice results. We did not run a matched baseline that would isolate the
-              redesign’s effect on accuracy.
+              We did not test the earlier shooter under the same conditions, so we cannot tell how much the
+              redesign changed our accuracy.
             </p>
           </div>
         </div>
@@ -362,14 +356,14 @@ export default function GearsAndSpears() {
           />
           <div className="space-y-4">
             <p>
-              With guidance from our engineering mentor, Bradley Sayers, we discussed whether to build a
-              mechanism for the larger nectar balls. We chose pollen. That gave us more time for the
-              flower-descorer, intake, storage, transfer and shooter, at the cost of independent nectar
-              collection and scoring.
+              Our engineering mentor, Bradley Sayers, helped us weigh whether to build a second mechanism for
+              the larger nectar balls. We gave up the ability to collect and score nectar on our own so we
+              could spend more time getting pollen from the flower through the intake, storage and shooter.
             </p>
             <p>
-              As drive-team coach, I helped the drivers adapt when defenders blocked the direct lane. We used
-              floor tiles to line up diagonal approaches and fired smaller batches when a lane opened briefly.
+              As drive-team coach, I helped our drivers find a shot when defenders blocked the direct route to
+              the hive. We used the floor tiles to line up diagonal approaches. When a lane opened for only a
+              moment, we fired fewer balls.
             </p>
             <p className="text-paper">
               Team standings · Meet 1, 5th of 7 · Meet 2, 2nd of 8 · Meet 3, 3rd of 8
@@ -377,19 +371,10 @@ export default function GearsAndSpears() {
           </div>
         </div>
       </Section>
-      <Section id="future" title="Could we shoot while moving?" kicker="Future work">
-        <p className="max-w-3xl">
-          PEKKA has a fixed shooter. I would like to test a turret that can aim independently of the chassis.
-          I would first measure the delay between feeding and release, then account for robot velocity and
-          ball flight time when aiming at the hive. Backlash and the turret’s rotational inertia would limit
-          how quickly it could track the target.
-        </p>
-      </Section>
       <Section id="notebook" title="Engineering notebook and drawings" kicker="August–December 2026">
         <p className="max-w-3xl">
-          The original notebook preserves the design as it developed. Page 123 records the loose joint and the
-          proposed fix. The installed part, the 20 clearance trials and the later two-tip routine above
-          document what followed that entry.
+          On page 123, the new joint is still a proposal. I installed it and ran the 20 retrieval tests after
+          that entry. Page 127 shows our earlier autonomous routes, before we ran the two-tip sequence.
         </p>
         <a className="inline-flex items-center gap-2 text-accentneongreen hover:underline" href={notebook}>
           <FileText size={18} />

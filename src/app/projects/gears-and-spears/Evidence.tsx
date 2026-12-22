@@ -11,7 +11,7 @@ const images = {
     'Early assembly. The gray contact piece relied on drilled connections to the Delrin rods.',
   ],
   brace: ['04-reinforcement-prototypes', 'Two of my printed reinforcements for the earlier assembly.'],
-  rollers: ['05-outer-rollers', 'The blue outer rollers gave the mechanism rolling contact at the flower.'],
+  rollers: ['05-outer-rollers', 'I added the blue rollers where the Delrin rods met the flower.'],
   fit: [
     '06-flower-descorer-fit-check',
     'Checking clearance between the printed part and the flower at the field.',
@@ -91,8 +91,8 @@ export function Trials() {
         </div>
       ))}
       <p className="text-sm leading-6 text-white/70">
-        Checks show all four balls cleared. The cross marks an incomplete clearance. Symbols are grouped by
-        outcome, independent of trial order.
+        A check means all four balls came out. The × marks the one miss. The marks show totals for each mode,
+        regardless of trial order.
       </p>
     </figure>
   );
@@ -130,9 +130,9 @@ export function Compression() {
         </tbody>
       </table>
       <p className="mt-4 text-sm leading-6">
-        Nominal compression is ball diameter minus gap. The 0.171 in decrease divided by 0.321 in gives{' '}
-        <strong className="text-paper">53.3%</strong>. This describes geometry alone. We did not measure a
-        corresponding change in force or electrical power.
+        Nominal compression is ball diameter minus gap. Widening the gap by 0.171 in reduced nominal
+        compression by <strong className="text-paper">53.3%</strong>. The dimensions alone cannot tell us how
+        much force the wheels applied or how much power the motor drew.
       </p>
     </div>
   );
