@@ -1,11 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Download } from 'lucide-react';
-
 import { Button } from '@/components/ui/button';
-
 export const metadata = { title: 'About' };
-
 const MILESTONES = [
   [
     '2026',
@@ -16,7 +13,7 @@ const MILESTONES = [
   [
     '2026',
     'UGA Young Dawgs',
-    'In Dr. Xianqiao Wang’s lab, I worked on generating porous structures and testing them in ANSYS.',
+    'I work with Dr. Xianqiao Wang’s lab at UGA on models of porous materials in ANSYS.',
     '/projects/young-dawgs',
   ],
   [
@@ -28,13 +25,13 @@ const MILESTONES = [
   [
     '2026',
     'BEAMS',
-    'I led the BEAMS mission for a modular research rocket documented in an AIAA publication. My Level 1 certification is in progress.',
+    'I led the sample layout for the BEAMS research rocket. We published the design in an AIAA paper.',
     '/projects/level1',
   ],
   [
     '2025',
     'Governor’s Honors Program',
-    'I joined the ERAS2 engine team. Together our four modules produced about 0.24 N of thrust.',
+    'I worked on the engine for ERAS2, an airplane powered by ionic wind.',
     '/projects/ghp-mechanical-aero',
   ],
   [
@@ -52,11 +49,10 @@ const MILESTONES = [
   [
     '2024',
     'American Rocketry Challenge',
-    'I co-led our school team to 23rd overall at the national finals.',
+    'I was co-captain of Oconee County High School’s team when we placed 23rd at the national finals.',
     '/projects/arc',
   ],
 ] as const;
-
 export default function AboutPage() {
   return (
     <div>
@@ -67,13 +63,12 @@ export default function AboutPage() {
               About me
             </h1>
             <p className="mt-7 text-lg leading-8 text-primary-foreground/80">
-              I am Saahil, a senior at Oconee County High School. I split my time between our rocketry team,
-              the robotics field and the Civil Air Patrol squadron at Ben Epps Airport.
+              I am Saahil Doshi, a senior at Oconee County High School in Georgia. Most Tuesdays, you can find
+              me at Ben Epps Airport with my Civil Air Patrol squadron.
             </p>
             <p className="mt-5 text-lg leading-8 text-primary-foreground/80">
-              At UGA, I tested three wing designs in a wind tunnel. The simulations got the order right, but
-              for one wing they predicted seven times the lift-to-drag ratio we measured. That gap became one
-              of the most interesting parts of our research.
+              I spent a summer at UGA testing wings in a wind tunnel. One wing gave us a lift-to-drag ratio of
+              3.17. The model predicted 22.48. How could it pick the best wing and still be off by that much?
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild>
@@ -98,12 +93,11 @@ export default function AboutPage() {
               />
             </div>
             <figcaption className="mt-3 text-sm text-white/70">
-              With my research partner after presenting our airfoil study.
+              With Cashton after we presented our wing study at the AIAA Region II Student Conference.
             </figcaption>
           </figure>
         </div>
       </section>
-
       <section className="border-b border-white/10 bg-[#151a1c] py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <figure>
@@ -116,36 +110,38 @@ export default function AboutPage() {
                 sizes="(min-width: 1024px) 55vw, 100vw"
               />
             </div>
-            <figcaption className="border-t border-white/10 px-5 py-4 font-mono text-xs text-primary-foreground/55">
-              Project RANCH · NASA Student Launch · Huntsville
+            <figcaption className="mt-3 text-sm text-white/70">
+              Our NASA Student Launch team in Huntsville. We flew the payload demonstration in Dalzell, South
+              Carolina.
             </figcaption>
           </figure>
           <div>
             <h2 className="text-4xl font-medium leading-tight tracking-[-0.04em] text-paper">
-              From payload lead to match coach
+              At the launch pad and on the field
             </h2>
             <p className="mt-6 leading-7 text-white/75">
-              On Project RANCH, moving a camera meant talking to the people responsible for stability,
-              recovery, and assembly in the field. As payload lead, I coordinated those decisions and
-              documented how the pieces fit together.
+              As payload lead on Project RANCH, I led the work on the camera mount. If I moved the camera, the
+              team needed to know how that changed the balance of the whole rocket.
             </p>
             <p className="mt-5 leading-7 text-white/75">
-              On the robotics field, I redesigned and built the flower-descorer. As drive-team coach, I helped our drivers choose an approach when defenders blocked the direct route to the hive.
+              As a robotics coach, I have seconds to help our drivers choose a shot. If another robot blocks
+              the lane, we use the lines between floor tiles to find a new angle.
             </p>
           </div>
         </div>
       </section>
-
       <section className="mx-auto grid max-w-6xl gap-6 px-6 pt-16 md:grid-cols-[1fr_1.5fr]">
         <h2 className="text-4xl font-medium tracking-tight">At the workbench</h2>
         <div className="space-y-5 text-lg leading-8 text-white/80">
           <p>
-            I use Fusion 360 to draw parts and check the fit before printing them. For Project RANCH, I also
-            had to explain those choices in our NASA design reviews.
+            I draw parts in Fusion 360, then print them to see how they fit. On the robot, the fit that
+            mattered most was where a printed part met a pair of Delrin arms. When the part twisted, it caught
+            on the base of a scoring fixture called a flower.
           </p>
           <p>
-            I use OpenRocket to compare flight predictions with altimeter and GPS data. At UGA, I have worked
-            with XFOIL for airfoils and ANSYS for stress analysis.
+            For a rocket, I start with an OpenRocket prediction. After the flight, I compare it with the
+            altimeter trace and GPS data. At UGA I use XFOIL to study airfoils and ANSYS to model stress in
+            porous materials.
           </p>
         </div>
       </section>
@@ -179,7 +175,7 @@ export default function AboutPage() {
               href="/projects/civil-air-patrol"
               className="inline-flex items-center gap-2 text-sm text-primary-foreground/65 hover:text-white"
             >
-              Leadership record <ArrowUpRight className="h-4 w-4" />
+              Civil Air Patrol <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

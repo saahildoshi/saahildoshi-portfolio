@@ -1,12 +1,6 @@
+import { NextProject } from '@/components/NextProject';
 import ProjectHero from '@/components/layout/ProjectHero';
-import {
-  DecisionGrid,
-  ProjectActions,
-  ProjectBrief,
-  ProjectStats,
-  PullQuote,
-  TechnicalList,
-} from '@/components/layout/CaseStudy';
+import { DecisionGrid, ProjectStats, TechnicalList } from '@/components/layout/CaseStudy';
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
@@ -26,64 +20,50 @@ export default function ArcProjectPage() {
         alt="Our team with the competition rocket at the Capitol"
         badge="National finals · 2024"
         title="American Rocketry Challenge"
-        subtitle="We had to fly a raw egg and bring it back intact. As co-captain, I designed adjustable ballast so we could change our target altitude between rounds."
+        subtitle="At nationals the target dropped 50 feet between rounds. We had to adjust the rocket, fly it again and bring a raw egg back intact."
       />
       <ProjectStats items={stats} />
-
-      <Section id="rounds" title="Three targets, two finals flights" kicker="2024 competition">
+      <Section id="rounds" title="Three targets in one season" kicker="2024 competition">
         <ol className="grid gap-px bg-white/15 sm:grid-cols-3">
           {[
-            ['Qualifying','820 ft','We earned a place in the national finals.'],
-            ['Finals · Round 1','850 ft','11 points moved us into the top 24.'],
-            ['Finals · Round 2','800 ft','72.52 points brought our total to 83.52, placing us 23rd overall.'],
-          ].map(([stage,target,result])=><li key={stage} className="bg-surface p-6">
-            <p className="eyebrow">{stage}</p><p className="my-4 text-3xl text-cyan-200">{target} target</p>{result}
-          </li>)}
+            ['Qualifying', '820 ft', 'We earned a place in the national finals.'],
+            ['Finals · Round 1', '850 ft', '11 points moved us into the top 24.'],
+            [
+              'Finals · Round 2',
+              '800 ft',
+              '72.52 points brought our total to 83.52, placing us 23rd overall.',
+            ],
+          ].map(([stage, target, result]) => (
+            <li key={stage} className="bg-surface p-6">
+              <p className="eyebrow">{stage}</p>
+              <p className="my-4 text-3xl text-cyan-200">{target} target</p>
+              {result}
+            </li>
+          ))}
         </ol>
       </Section>
 
-      <Section id="overview" title="My role as co-captain" kicker="Case study">
-        <ProjectBrief
-          items={[
-            {
-              label: 'My role',
-              title: 'Co-Captain · Adjustable nose ballast',
-              detail: 'I led vehicle design and custom-component CAD. I used a printed nose cone with adjustable ballast so we could tune apogee and check stability between test flights without rebuilding the airframe.',
-            },
-            {
-              label: 'Mission challenge',
-              title: 'Hit altitude and time simultaneously',
-              detail: 'Mass, stability, drag, motor performance, parachute descent, wind, and egg protection all influenced the same composite score.',
-            },
-            {
-              label: 'Outcome',
-              title: '23rd overall at the national finals',
-              detail: 'Oconee County High School (team 24-1423) advanced from qualifying and flew both rounds at the national finals.',
-            },
-          ]}
-        />
-        <div className="grid gap-10 pt-4 lg:grid-cols-[1.25fr,0.75fr]">
-          <div className="space-y-5">
-            <p>
-              ARC rewards precision rather than maximum performance. The rocket had to carry and recover an uncracked egg while approaching a fixed altitude and remaining aloft inside a narrow timing window.
-            </p>
-            <p>
-              That scoring model made every subsystem adjustable. We treated ballast, drag, parachute behavior, and motor choice as controllable variables and recorded each flight closely enough to make the next change intentional.
-            </p>
-          </div>
-          <PullQuote>The second round gave us a new target, 50 feet lower than the first.</PullQuote>
+      <Section id="overview" title="Changing altitude without rebuilding the rocket">
+        <div className="max-w-[65ch] space-y-5 text-lg leading-8">
+          <p>
+            As co-captain, I led the vehicle design and drew our custom parts in Fusion 360. I left room for
+            adjustable ballast inside the printed nose cone so we could change the rocket’s mass between
+            flights.
+          </p>
+          <p>
+            We had a three-second window to land. Adding weight to lower the peak altitude also changed how
+            fast the rocket came down under the parachute.
+          </p>
         </div>
       </Section>
 
-      <Section id="constraints" title="What counted toward our score" kicker="Mission definition">
+      <Section id="constraints" title="What we flew" kicker="Oconee County High School · Team 24-1423">
         <TechnicalList
           items={[
-            { label: 'Qualifying target', value: '820 ft.' },
-            { label: 'Finals targets', value: '850 ft in round one and 800 ft in round two.' },
-            { label: 'Flight duration', value: '43 - 46 seconds from launch to landing.' },
-            { label: 'Mass', value: '605 g flight-ready with egg payload, below the 650 g maximum.' },
+            { label: 'Time target', value: '43–46 seconds from launch to landing.' },
+            { label: 'Launch mass', value: '605 g with the egg on board. The limit was 650 g.' },
             { label: 'Propulsion', value: 'AeroTech F32-6T motor.' },
-            { label: 'Recovery', value: '24 in parachute and Kevlar shock cord in a single-deployment architecture.' },
+            { label: 'Recovery', value: 'One 24 in parachute and a Kevlar shock cord.' },
             { label: 'Vehicle', value: '60 in long BT-80 airframe with a Jolly Logic AltimeterTwo.' },
           ]}
         />
@@ -94,40 +74,51 @@ export default function ArcProjectPage() {
         />
       </Section>
 
-      <Section id="design" title="Adjusting the rocket between flights" kicker="Design decisions">
+      <Section id="design" title="What we adjusted between flights">
         <DecisionGrid
           items={[
             {
-              label: 'Mass properties',
-              title: 'Tune ballast without rebuilding',
-              detail: 'A custom Fusion 360 nose cone used adjustable infill and ballast volume to move the center of gravity and control apogee between tests.',
+              title: 'Nose weight',
+              detail:
+                'I could change the infill when printing a nose cone and adjust the ballast once it was built. We checked the balance point after each change.',
             },
             {
-              label: 'Aft geometry',
-              title: 'Integrate motor and fin interfaces',
-              detail: 'The reinforced tail cone located the AeroTech motor and Delrin fin interfaces while keeping the aft section serviceable after field damage.',
+              title: 'Motor and fins',
+              detail:
+                'The reinforced tail cone held the motor and Delrin fins in alignment. We could still get to both to repair damage after landing.',
             },
             {
-              label: 'Recovery',
-              title: 'Treat descent time as a design variable',
-              detail: 'Parachute sizing, packing, and shock-cord configuration were iterated to protect the egg while keeping total time inside the scoring window.',
+              title: 'Time under canopy',
+              detail:
+                'We tried different parachute sizes, packing methods and shock cord arrangements to slow the landing enough to protect the egg without staying up too long.',
             },
           ]}
         />
         <div className="grid gap-6 md:grid-cols-2">
-          <FigureCard src="/images/arc/NoseCone-230x300.png" caption="Custom printed nose cone used to tune forward mass." portrait />
-          <FigureCard src="/images/arc/Engine-Bay-With-Motor.png" caption="Motor bay, tail cone, and fin interfaces in the flight configuration." />
+          <FigureCard
+            src="/images/arc/NoseCone-230x300.png"
+            caption="I left space for ballast inside the printed nose cone."
+            ratio="4/3"
+          />
+          <FigureCard
+            src="/images/arc/Engine-Bay-With-Motor.png"
+            caption="The motor installed between the fins."
+            ratio="4/3"
+          />
         </div>
       </Section>
 
-      <Section id="testing" title="What we learned from test flights" kicker="Iteration">
+      <Section id="testing" title="Logging flights and repairing the rocket">
         <div className="grid gap-10 lg:grid-cols-[0.85fr,1.15fr] lg:items-start">
           <div className="space-y-5">
             <p>
-              OpenRocket established the initial stability and altitude model, but real flights exposed motor variation, wind drift, recovery packing effects, and rebuild differences. We logged configuration, ballast, weather, altitude, and time so those effects could be separated.
+              Our field was small enough that we had to retrieve the rocket from trees more than once. After
+              each repair, we checked the weight, balance and fin alignment before flying again.
             </p>
             <p>
-              A small launch field and repeated tree recoveries also made durability part of performance. Each repair was followed by a mass-property and alignment check before the next flight.
+              OpenRocket gave us a starting estimate. We logged ballast, weather, altitude and time on each
+              flight. Even with the same setup, the motor and the way we packed the parachute could change the
+              result.
             </p>
           </div>
           <FigureCard
@@ -137,73 +128,82 @@ export default function ArcProjectPage() {
           />
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          <FigureCard src="/images/arc/Rocket-Configurations-Spreadsheet-330x230.png" caption="Configuration matrix for mass, ballast, and predicted behavior." />
-          <FigureCard src="/images/arc/Rocket-Configs-Spreadsheet2-330x230.png" caption="Additional test configurations and stability values." />
+          <FigureCard
+            src="/images/arc/Rocket-Configurations-Spreadsheet-330x230.png"
+            caption="How the predicted flight changed as we varied the ballast."
+          />
+          <FigureCard
+            src="/images/arc/Rocket-Configs-Spreadsheet2-330x230.png"
+            caption="Our stability checks at different launch weights."
+          />
         </div>
       </Section>
 
-      <Section id="result" title="How we placed 23rd" kicker="Outcome">
+      <Section id="result" title="23rd at the national finals" kicker="2024">
         <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr]">
           <div className="space-y-5">
             <p>
-              The <a className="underline" href="https://www.rocketrychallenge.org/result/2024-finalists/">official qualifier list</a> confirms our invitation. The <a className="underline" href="https://www.rocketrychallenge.org/news/alabama-students-crowned-national-champion-in-worlds-largest-rocketry-challenge/">organizer’s flight recap</a> sets out the targets for each round and the 24-team cutoff for the second finals flight.
+              We made the{' '}
+              <a className="underline" href="https://www.rocketrychallenge.org/result/2024-finalists/">
+                official qualifier list
+              </a>{' '}
+              as Oconee County High School. The{' '}
+              <a
+                className="underline"
+                href="https://www.rocketrychallenge.org/news/alabama-students-crowned-national-champion-in-worlds-largest-rocketry-challenge/"
+              >
+                organizer’s flight recap
+              </a>{' '}
+              sets out the targets for each round and the 24-team cutoff for the second finals flight.
             </p>
             <p>
-              Our first finals flight scored 11 points and advanced us to round two. We scored 72.52 on that flight for a combined 83.52 points and <strong className="text-white">23rd overall</strong> in the <a className="underline" href="https://www.rocketrychallenge.org/result/2024/">official finals standings</a>.
+              Our first finals flight scored 11 points and advanced us to round two. We scored 72.52 on that
+              flight for a combined 83.52 points and <strong className="text-white">23rd overall</strong> in
+              the{' '}
+              <a className="underline" href="https://www.rocketrychallenge.org/result/2024/">
+                official finals standings
+              </a>
+              .
             </p>
             <p>
-              ARC also established the team’s foundation for NASA Student Launch: documented testing, custom fabrication, disciplined field operations, and confidence working across an integrated launch vehicle.
+              The following year we used the same approach on Project RANCH, this time with a target of 4,300
+              feet.
             </p>
           </div>
           <FigureCard
             src="/images/arc/Capitol-Hill-Rocket-Team-Picture-350x260.png"
-            caption="The national-finalist team during Capitol Hill recognition."
+            caption="Our team on Capitol Hill with the competition rocket."
             fit="cover"
           />
         </div>
       </Section>
 
-      <Section id="airbrake" title="The 2026 airbrake project" kicker="2026 airbrake system">
+      <Section id="airbrake" title="Adjusting drag during ascent" kicker="2026 · In development">
         <div className="grid gap-10 lg:grid-cols-[0.8fr,1.2fr] lg:items-start">
           <div className="space-y-5">
             <p>
-              This year, I am extending the ARC work by designing and manufacturing an active airbrake system. The objective is to reduce sensitivity to motor impulse variation, flight mass, atmospheric conditions, and small assembly differences so the vehicle can approach the target altitude with a smaller and more repeatable error.
+              Once our 2024 rocket left the rail, we had no way to correct an overshoot. For the 2026 design,
+              I am working on an airbrake that could slow the rocket down if it looks likely to fly too high.
             </p>
             <p>
-              The current design uses a compact servo-driven mechanism to deploy three drag panels around the airframe. Controlled deployment adds an adjustable source of aerodynamic drag during ascent, creating a way to correct a predicted overshoot instead of relying entirely on passive configuration changes made before launch.
+              A servo moves three panels out into the airflow. They need to open together without binding,
+              even as the air pushes back on them.
             </p>
-            <div className="border-l border-accentneongreen py-2 pl-5">
-              <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-primary-foreground/50">Current status</p>
-              <p className="mt-2 text-lg font-medium text-white">Mechanical design and manufacturing in progress</p>
-            </div>
           </div>
           <FigureCard
             src="/images/arc/Airbrake-Design-ARC.png"
-            caption="Current airbrake CAD showing the central servo, synchronized linkage arms, and three deployable drag panels."
+            caption="The servo at the center drives all three panels through linked arms."
           />
         </div>
-
-        <DecisionGrid
-          items={[
-            {
-              label: 'Control objective',
-              title: 'Drive altitude error toward zero',
-              detail: 'The airbrake is intended to trim excess predicted apogee while preserving a stable ascent and the rest of the competition vehicle’s flight requirements.',
-            },
-            {
-              label: 'Mechanical focus',
-              title: 'Deploy three panels repeatably',
-              detail: 'The mechanism must package inside the airframe, move each panel consistently, limit backlash, and tolerate aerodynamic loading without binding.',
-            },
-            {
-              label: 'Verification focus',
-              title: 'Connect deployment to measured drag',
-              detail: 'Ground testing and flight data will be used to characterize deployment behavior, refine the drag model, and determine how much correction the system can reliably provide.',
-            },
-          ]}
-        />
-        <ProjectActions primary={{ href: '/projects/nasa-sli', label: 'Continue to NASA SLI' }} />
+        <div className="max-w-[65ch] space-y-5 text-lg leading-8">
+          <p>
+            I still need to check how consistently the linkage moves under load. Ground tests and flight data
+            will tell me how much extra drag the panels actually produce.
+          </p>
+        </div>
       </Section>
+
+      <NextProject href="/projects/nasa-sli" />
     </article>
   );
 }

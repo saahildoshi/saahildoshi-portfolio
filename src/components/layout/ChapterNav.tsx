@@ -24,7 +24,8 @@ export function ChapterNav() {
     );
     function sync() {
       const visible = sections.filter((section) => section.getBoundingClientRect().top <= 164);
-      setCurrent(visible.at(-1)?.id || '');
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      setCurrent((atEnd ? sections.at(-1) : visible.at(-1))?.id || '');
     }
     function outside(event: Event) {
       if (menu.current && !menu.current.contains(event.target as Node)) menu.current.open = false;
@@ -39,13 +40,14 @@ export function ChapterNav() {
       document.removeEventListener('focusin', outside);
     };
   }, []);
+  const position = chapters.findIndex(({ id }) => id === current);
   return (
     <nav
       ref={nav}
       aria-label="Project sections"
       className="project-nav sticky top-[73px] z-30 border-y border-white/15 bg-[#141b1e]"
     >
-      <div className="relative mx-auto flex h-12 max-w-6xl items-center gap-6 px-6 text-sm">
+      <div className="relative mx-auto flex h-12 max-w-6xl items-center gap-3 px-6 text-sm sm:gap-6">
         <details
           ref={menu}
           onToggle={() => {
@@ -57,7 +59,7 @@ export function ChapterNav() {
               nav.current.scrollIntoView({ block: 'start' });
             }
           }}
-          className="group"
+          className="group shrink-0"
           onKeyDown={(event) => {
             if (event.key === 'Escape' && menu.current) {
               menu.current.open = false;
@@ -71,24 +73,35 @@ export function ChapterNav() {
             <ChevronDown size={16} className="group-open:rotate-180" />
           </summary>
           <div className="absolute left-0 top-full max-h-[60svh] w-full overflow-y-auto border border-line bg-surface p-2 shadow-xl md:left-6 md:max-w-md">
-            {chapters.map(({ id, title }) => (
+            {chapters.map(({ id, title }, i) => (
               <a
                 key={id}
                 href={'#' + id}
                 aria-current={current === id ? 'location' : undefined}
-                className="block px-4 py-3 hover:bg-white/5 aria-[current]:text-accentneongreen"
+                className="flex items-baseline gap-4 px-4 py-3 hover:bg-white/5 aria-[current]:text-accentneongreen"
                 onClick={() => {
                   if (menu.current) menu.current.open = false;
                 }}
               >
+                <span aria-hidden="true" className="font-mono text-xs opacity-75">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 {title}
               </a>
             ))}
           </div>
         </details>
-        <span className="hidden truncate text-white/65 md:block">
-          {chapters.find((ch) => ch.id === current)?.title}
-        </span>
+        {position >= 0 && (
+          <span className="flex min-w-0 items-center gap-4 text-white/75">
+            <span
+              className="whitespace-nowrap font-mono text-xs tabular-nums"
+              aria-label={`Section ${position + 1} of ${chapters.length}`}
+            >
+              {position + 1} / {chapters.length}
+            </span>
+            <span className="hidden truncate sm:block">{chapters[position].title}</span>
+          </span>
+        )}
         <Link
           href="#top"
           className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 text-white/75 hover:text-white"

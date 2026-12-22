@@ -1,12 +1,6 @@
+import { NextProject } from '@/components/NextProject';
 import ProjectHero from '@/components/layout/ProjectHero';
-import {
-  DecisionGrid,
-  ProjectActions,
-  ProjectBrief,
-  ProjectStats,
-  PullQuote,
-  TechnicalList,
-} from '@/components/layout/CaseStudy';
+import { DecisionGrid, ProjectActions, ProjectStats, TechnicalList } from '@/components/layout/CaseStudy';
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
@@ -24,119 +18,134 @@ export default function LevelOneFleetPage() {
       <ProjectHero
         image="/images/level1/IMG_6786.jpeg"
         alt="The research team with its project hardware"
-        badge="AIAA publication · NAR Level 1 in progress"
+        badge="Oconee County Rocketry Association · BEAMS"
         title="BEAMS research rocket"
-        subtitle="I led the BEAMS mission design for a modular rocket. Our payload carries 132 germinated bean samples. The flight and certification are still ahead."
+        subtitle="I led the BEAMS mission design. I had to fit 132 germinated beans into a rocket designed to carry several different experiments, one flight at a time."
       />
       <ProjectStats items={stats} />
-
-      <Section id="overview" title="A shared rocket for different experiments" kicker="Case study">
-        <ProjectBrief
-          items={[
-            {
-              label: 'My focus',
-              title: 'BEAMS mission architecture',
-              detail: 'I developed the BEAMS sample layout and integrated it into the shared vehicle. A transition between body diameters gave the experiment more room while retaining the common booster and avionics.',
-            },
-            {
-              label: 'Platform challenge',
-              title: 'Make reconfiguration structural',
-              detail: 'Mission sections needed repeatable threaded interfaces, useful internal volume, low-cost manufacturing, and stable flight across different payload geometries.',
-            },
-            {
-              label: 'Current outcome',
-              title: 'Published method; certification pending',
-              detail: 'The larger architecture and mission set were documented in an AIAA paper. My NAR Level 1 flight remains in progress.',
-            },
-          ]}
-        />
-        <div className="grid gap-10 pt-4 lg:grid-cols-[1.25fr,0.75fr]">
-          <div className="space-y-5">
-            <p>
-              The OCRA modular rocket project asked whether student teams could retain a common booster and avionics approach while swapping mission-specific sections. Structural segmentation and threaded joints let the airframe adapt without restarting every experiment from a blank sheet.
-            </p>
-            <p>
-              BEAMS applied that architecture to a layered biological payload. It required more internal volume than several other missions, making transition geometry, payload restraint, mass distribution, and simulation central to the design.
-            </p>
-          </div>
-          <PullQuote>Our simulated apogee is a prediction. The certification flight is still ahead.</PullQuote>
+      <Section id="overview" title="A wider bay on a shared booster">
+        <div className="max-w-[65ch] space-y-5 text-lg leading-8">
+          <p>
+            Our rocketry team wanted to fly several experiments with the same booster and avionics. The BEAMS
+            payload needed more space than several of the others, so I worked on the transition between two
+            body diameters.
+          </p>
+          <p>
+            I used OpenRocket to check where the rocket would balance with the wider bay and all the samples
+            on board.
+          </p>
         </div>
       </Section>
 
-      <Section id="architecture" title="The modular airframe" kicker="Platform design">
+      <Section id="architecture" title="How the sections fit together">
         <DecisionGrid
           items={[
             {
-              label: 'Structure',
-              title: 'Segment the airframe',
-              detail: 'Sections of roughly 10 inches fit common additive-manufacturing equipment and could be replaced individually after damage or design changes.',
+              title: 'Short sections',
+              detail:
+                'We split the airframe into roughly 10-inch lengths that fit our printers. If one section broke, we could reprint just that piece.',
             },
             {
-              label: 'Interface',
-              title: 'Standardize threaded joints',
-              detail: 'Repeatable connections let mission modules share a base vehicle while maintaining alignment and transferring flight and recovery loads.',
+              title: 'Threaded joints',
+              detail:
+                'Each payload had to screw onto the same base, stay aligned on the way up and hold together when the parachute opened.',
             },
             {
-              label: 'Materials',
-              title: 'Match material to failure mode',
-              detail: 'ABS supported economical printed airframe iteration; G12 fiberglass fins were selected for landing-load durability and continued reuse.',
+              title: 'Replaceable parts',
+              detail:
+                'We used ABS for the printed body sections to keep costs down. We chose G12 fiberglass for the fins because they take the impact on landing.',
             },
           ]}
         />
         <div className="grid gap-6 md:grid-cols-2">
-          <FigureCard src="/images/level1/Fig-1.png" caption="Modeled launch vehicle and exploded structural segmentation." />
-          <FigureCard src="/images/level1/Fig-2.png" caption="Threaded interface CAD and section integration." />
+          <FigureCard
+            src="/images/level1/Fig-1.png"
+            caption="The rocket assembled and separated into printable sections."
+          />
+          <FigureCard
+            src="/images/level1/Fig-2.png"
+            caption="A close look at the threads between sections."
+          />
         </div>
       </Section>
 
-      <Section id="beams" title="My role on BEAMS" kicker="My contribution">
+      <Section id="beams" title="Keeping the samples in place" kicker="BEAMS mission lead">
         <div className="grid gap-10 lg:grid-cols-[1.05fr,0.95fr] lg:items-start">
           <div className="space-y-5">
             <p>
-              BEAMS uses a layered internal payload to retain bean samples before and after exposure to launch acceleration, vibration, recovery deployment, and landing loads. The experiment turned biological sample protection into an aerospace packaging problem.
+              I laid out the samples in layers inside the payload bay. They need to stay in position through
+              acceleration, vibration, parachute deployment and landing.
             </p>
             <p>
-              I worked on the mission concept, internal arrangement, and its compatibility with the shared platform. The larger payload volume required a transition between body diameters without abandoning common booster and avionics elements.
+              The wider bay gave me space for the layers. The transition below it brought the body back to the
+              diameter of the shared airframe.
             </p>
           </div>
-          <FigureCard src="/images/level1/BEAMS-Payload-CAD.png" caption="Layered BEAMS sample payload and internal packaging concept." />
+          <FigureCard src="/images/level1/BEAMS-Payload-CAD.png" caption="My layout for the 132 samples." />
         </div>
-        <FigureCard src="/images/level1/Fig-4.png" caption="BEAMS transition-airframe geometry within the modular stack." wide />
+        <FigureCard
+          src="/images/level1/Fig-4.png"
+          caption="The transition between the sample bay and the rest of the rocket."
+          wide
+        />
       </Section>
 
-      <Section id="analysis" title="Simulated flight" kicker="Flight analysis">
+      <Section id="analysis" title="Where the rocket balances" kicker="OpenRocket simulation">
         <TechnicalList
           items={[
-            { label: 'Length', value: '51.378 in in the analyzed BEAMS configuration.' },
+            { label: 'Length', value: '51.378 in with the BEAMS payload installed.' },
             { label: 'Center of gravity', value: '27.096 in from the reference datum.' },
             { label: 'Center of pressure', value: '34.117 in from the reference datum.' },
-            { label: 'Stability', value: '1.95 calibers, reported as 13.7% of vehicle length.' },
-            { label: 'Predicted apogee', value: '2,687 ft in the cited OpenRocket configuration.' },
+            {
+              label: 'Stability',
+              value:
+                'The center of gravity sits 7.021 in ahead of the center of pressure. That is 1.95 calibers, or 13.7% of the rocket’s length.',
+            },
+            { label: 'Predicted apogee', value: '2,687 ft.' },
           ]}
         />
         <div className="grid gap-6 md:grid-cols-2">
-          <FigureCard src="/images/level1/Fig-6.png" caption="OpenRocket model and simulated flight configuration." />
-          <FigureCard src="/images/level1/Fig-7.png" caption="Comparison of mission configurations supported by the platform." />
+          <FigureCard
+            src="/images/level1/Fig-6.png"
+            caption="OpenRocket model and simulated flight configuration."
+          />
+          <FigureCard
+            src="/images/level1/Fig-7.png"
+            caption="Comparison of mission configurations supported by the platform."
+          />
         </div>
       </Section>
 
-      <Section id="certification" title="What remains before certification" kicker="NAR Level 1">
+      <Section id="certification" title="Before my certification flight" kicker="NAR Level 1 · In progress">
         <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr]">
           <div className="space-y-5">
             <p>
-              Level 1 certification provides the operational benchmark for this configuration: stable ascent on an H- or I-class motor, reliable recovery deployment, and a structurally intact vehicle after landing.
+              Our AIAA paper describes the design. I still need to fly the rocket on an H- or I-class motor,
+              deploy the recovery system and bring it back intact for certification.
             </p>
             <p>
-              Preflight work includes measured center-of-gravity verification, inspection of every threaded interface, positive motor retention, and recovery packing checks. The certification is accurately listed as <strong className="text-white">in progress</strong> until that flight is completed.
+              Before I fly, I will measure the balance point of the loaded rocket and compare it with the
+              simulation. I also need to check every threaded joint, the motor retention and the parachute
+              packing.
             </p>
           </div>
-          <FigureCard src="/images/level1/Fig-8.png" caption="Manufactured modular components and assembled test hardware." fit="cover" />
+          <FigureCard
+            src="/images/level1/Fig-8.png"
+            caption="Printed sections and the assembled test hardware."
+            fit="cover"
+          />
         </div>
         <ProjectActions
-          primary={{ href: 'https://doi.org/10.2514/6.2026-112524', label: 'Read the AIAA paper', external: true }}
-          secondary={{ href: '/contact', label: 'Discuss the project' }}
+          primary={{
+            href: 'https://doi.org/10.2514/6.2026-112524',
+            label: 'Read the AIAA paper',
+            external: true,
+          }}
+          secondary={{ href: '/contact', label: 'Ask me about BEAMS' }}
         />
       </Section>
+
+      <NextProject href="/projects/young-dawgs" />
     </article>
   );
 }

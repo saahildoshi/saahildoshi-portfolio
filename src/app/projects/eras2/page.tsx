@@ -1,90 +1,67 @@
+import { NextProject } from '@/components/NextProject';
 import ProjectHero from '@/components/layout/ProjectHero';
-import {
-  DecisionGrid,
-  ProjectActions,
-  ProjectBrief,
-  ProjectStats,
-  PullQuote,
-  TechnicalList,
-} from '@/components/layout/CaseStudy';
+import { DecisionGrid, ProjectActions, ProjectStats, TechnicalList } from '@/components/layout/CaseStudy';
 import { FigureCard } from '@/components/layout/FigureCard';
 import { Section } from '@/components/layout/Section';
 
 export const metadata = { title: 'ERAS2 ionic aircraft' };
 
 const stats = [
-  { label: 'Program intensity', value: '4 weeks · ~65 hr/week' },
-  { label: 'Measured output', value: '24 gf total thrust' },
-  { label: 'Responsibility', value: 'Engine design & integration' },
+  { label: 'Engine', value: 'Four 20-inch modules' },
+  { label: 'Measured thrust', value: '24 gf total · about 0.24 N' },
+  { label: 'My team', value: 'Propulsion' },
 ];
 
 export default function Eras2ProjectPage() {
   return (
     <article className="min-h-screen bg-primary text-primary-foreground">
       <ProjectHero
-        image="/images/eras2/Plane-In-Workshop.jpeg"
-        alt="The ERAS2 aircraft on a workbench"
+        image="/images/eras2/Prepping-Plane-For-Test.jpeg"
+        alt="Our team preparing the ERAS2 wing for testing"
         badge="Georgia Governor’s Honors Program · 2025"
         title="ERAS2 ionic aircraft"
-        subtitle="When an attachment failed, I documented the break and helped revise the mounts. Our four modules produced about 24 grams-force (0.24 N) of thrust."
+        subtitle="We built an airplane that pushed air without a propeller. I worked on the electrodes and the thrust tests, then helped change the way we attached the engine after a mount broke."
       />
       <ProjectStats items={stats} />
-
-      <Section id="overview" title="Fitting the engine to the wing" kicker="Case study">
-        <ProjectBrief
-          items={[
-            {
-              label: 'My role',
-              title: 'Engine subteam',
-              detail: 'I developed electrode concepts and test procedures. After an attachment failed, I documented it and helped move the design toward one-piece brackets and spar-aligned mounting points.',
-            },
-            {
-              label: 'Design challenge',
-              title: 'Thrust, mass, and corona stability',
-              detail: 'The propulsion system needed repeatable discharge, adequate airflow, safe high-voltage operation, and attachment geometry that the lightweight airframe could actually carry.',
-            },
-            {
-              label: 'Outcome',
-              title: 'Four propulsion modules',
-              detail: 'Four 20-inch modules produced approximately 6 gf of thrust each and were integrated into the completed aircraft for launch and flight testing.',
-            },
-          ]}
-        />
-        <div className="grid gap-10 pt-4 lg:grid-cols-[1.25fr,0.75fr]">
-          <div className="space-y-5">
-            <p>
-              ERAS2 was the capstone for GHP’s Mechanical & Aerospace Engineering major. Our cohort developed a remote aircraft propelled by electrohydrodynamic thrust: a high-voltage field ionizes and accelerates air without a propeller or other moving propulsion components.
-            </p>
-            <p>
-              I worked primarily on the engine system while supporting airfoil analysis and CAD integration. The work moved continuously between electrode geometry, physical tests, mass estimates, structural interfaces, and failure documentation in Jira.
-            </p>
-          </div>
-          <PullQuote>The four modules had to fit a wing we were building at the same time.</PullQuote>
+      <Section id="overview" title="How the engine moved air">
+        <div className="max-w-[65ch] space-y-5 text-lg leading-8">
+          <p>
+            A high voltage between the electrodes ionizes the air. As the ions move across the gap, they
+            collide with neutral air molecules and push them along. That moving air produces thrust.
+          </p>
+          <p>
+            I worked on the electrode shapes and how we would test them. Our wing and engine teams were
+            building at the same time, so every change to the size or weight of the engine affected where we
+            could mount it.
+          </p>
         </div>
       </Section>
 
-      <Section id="development" title="Why we split the engine into four modules" kicker="Design evolution">
+      <Section id="development" title="Why we split the engine into four modules">
         <DecisionGrid
           items={[
             {
-              label: 'V1 · Discharge',
-              title: 'Reject weak electrode concepts',
-              detail: 'Wire cathodes and copper-plated anodes did not provide the conductivity, corona stability, or mass efficiency we needed. Serrated sheet metal produced a stronger, more visible discharge.',
+              title: 'The electrodes',
+              detail:
+                'We tried wire cathodes and copper-plated anodes. Serrated sheet metal gave us a stronger, more visible discharge.',
             },
             {
-              label: 'V2 · Modularity',
-              title: 'Break the span into testable units',
-              detail: 'We replaced heavy wing-length concepts with modular units aligned to structural ribs. This made electrode spacing repeatable and allowed damaged sections to be swapped quickly.',
+              title: 'The span',
+              detail:
+                'Our first design ran the length of the wing and was too heavy. Shorter sections lined up with the wing ribs, made it easier to keep the electrode spacing consistent and let us replace one damaged unit.',
             },
             {
-              label: 'V3 · Integration',
-              title: 'Stack four flight-ready modules',
-              detail: 'The final system used four 20-inch units, acrylic brackets, dual sheet-metal anodes, one serrated cathode per unit, and a dedicated transformer for each module.',
+              title: 'The final assembly',
+              detail:
+                'Each 20-inch module had two sheet-metal anodes, a serrated cathode, acrylic brackets and its own transformer.',
             },
           ]}
         />
         <div className="grid gap-6 md:grid-cols-3">
-          <FigureCard src="/images/eras2/Engine-Initial-Design.png" caption="Early engine concept before the team split the span into replaceable modules." />
+          <FigureCard
+            src="/images/eras2/Engine-Initial-Design.png"
+            caption="Early engine concept before the team split the span into replaceable modules."
+          />
           <FigureCard
             src="/images/eras2/Engine-Thrust-Test-Rig.jpeg"
             caption="Final electrode modules in the rigid thrust-test fixture."
@@ -92,71 +69,90 @@ export default function Eras2ProjectPage() {
           />
           <FigureCard
             src="/images/eras2/FEA-Final-Engine-Design.png"
-            caption="Structural analysis used to evaluate the final engine support geometry."
+            caption="Our structural model of the engine supports."
           />
         </div>
       </Section>
 
-      <Section id="verification" title="What changed after a mount failed" kicker="Verification">
+      <Section id="verification" title="What we kept after testing">
         <TechnicalList
           items={[
-            { label: 'Thrust method', value: 'A rigid fixture transferred the engine force to a scale. We used the change in the reading to compare thrust in grams-force (gf) across geometries.' },
-            { label: 'Electrical load', value: 'Each high-voltage transformer drew approximately 0.7 A at 12 V, making power distribution and safe clearances part of the integration problem.' },
-            { label: 'Flow comparison', value: 'Copper wrapping did not materially improve airflow: approximately 2.3 m/s compared with a 2.37 m/s control, so the added mass was rejected.' },
-            { label: 'Corrective action', value: 'After an attachment failure, I documented the nonconformance and helped move the design toward one-piece brackets and spar-aligned hardpoints.' },
+            {
+              label: 'Thrust',
+              value:
+                'A rigid fixture transferred the force to a scale. We compared the change in the scale reading in grams-force (gf) for each design.',
+            },
+            { label: 'Electrical load', value: 'Each transformer drew about 0.7 A at 12 V.' },
+            {
+              label: 'Copper wrapping',
+              value:
+                'Air speed was about 2.3 m/s with the wrap and 2.37 m/s without it. We left off the extra copper.',
+            },
+            {
+              label: 'Broken mount',
+              value:
+                'I documented the failure and helped redesign the mounts around one-piece brackets attached along the wing spar.',
+            },
           ]}
         />
-        <div className="grid gap-6 md:grid-cols-[0.8fr,1.2fr]">
+        <div className="grid gap-6 md:grid-cols-[0.85fr,1.15fr]">
           <FigureCard
             src="/images/eras2/Anode-Fabrication.jpg"
-            caption="Fabricating a lightweight electrode support with repeatable spacing."
-            portrait
-            fit="cover"
+            caption="Making the support that keeps the electrodes spaced apart."
+            ratio="4/5"
+            fit="contain"
           />
           <FigureCard
             src="/images/eras2/Plane-In-Workshop.jpeg"
-            caption="Integrated airframe in the lab, showing the spanwise engine installation and central electronics bay."
-            portrait
-            fit="cover"
+            caption="The engine runs along the wing, with the electronics in the center."
+            ratio="1/1"
+            fit="contain"
             position="object-center"
           />
         </div>
       </Section>
 
-      <Section id="flight" title="Flight testing" kicker="Outcome">
+      <Section id="flight" title="From the bench to the launcher">
         <div className="grid gap-10 lg:grid-cols-[0.8fr,1.2fr] lg:items-start">
           <div className="space-y-5">
             <p>
-              The final engine produced approximately <strong className="text-white">24 gf of total measured thrust</strong>. The rectangular WASP-derived wing simplified manufacturing while providing a broad lift-to-drag plateau, and spar-integrated hardpoints resolved the primary engine attachment risk.
+              Each module produced about 6 gf of thrust on the bench. Together the four modules produced{' '}
+              <strong className="text-white">about 24 gf</strong>. We mounted them along the spar of a
+              rectangular wing based on the WASP design.
             </p>
             <p>
-              The resulting aircraft progressed from a workshop assembly to launcher tests and a functioning airborne system. More importantly, the project established a disciplined loop: test, document, correct, and verify at the system level.
+              The rectangular wing was easier to build and had a broad range of angles with similar
+              lift-to-drag ratios. Once the engine was in place, we took the plane out for launcher and flight
+              tests.
             </p>
           </div>
           <FigureCard
             src="/images/eras2/ERAS2-Plane-Flying.jpeg"
-            caption="ERAS2 airborne during the final test campaign."
+            caption="ERAS2 in the air during a flight test."
             fit="cover"
           />
         </div>
         <FigureCard
           src="/images/eras2/Full-Team-Photo-With-Plane.PNG"
-          caption="The ERAS2 cohort with the completed electroaerodynamic aircraft."
+          caption="Our team with the finished aircraft."
           wide
           fit="cover"
           position="object-center"
         />
       </Section>
 
-      <Section id="documentation" title="Project records" kicker="Next">
+      <Section id="documentation" title="Engine drawings and test records">
         <p className="max-w-3xl">
-          The project was managed with Jira design tickets, test plans, and nonconformance reports, including ERAS2-7, ERAS2-8, ERAS2-101, and ERAS2-137. The broader GHP page explains the coursework and residential program surrounding this capstone.
+          We tracked the designs, tests and broken mount in Jira. Our records include ERAS2-7, ERAS2-8,
+          ERAS2-101 and ERAS2-137.
         </p>
         <ProjectActions
-          primary={{ href: '/projects/ghp-mechanical-aero', label: 'View GHP program' }}
+          primary={{ href: '/projects/ghp-mechanical-aero', label: 'My summer at GHP' }}
           secondary={{ href: '/images/eras2/Anode%20Blades.pdf', label: 'Open anode drawing' }}
         />
       </Section>
+
+      <NextProject href="/projects/civil-air-patrol" />
     </article>
   );
 }
