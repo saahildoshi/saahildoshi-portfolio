@@ -59,7 +59,7 @@ function splitMaterial(edge: Uniform<number>, wire: boolean): Material['onBefore
 }
 
 function Assembly({ kind, view, spin, zoom, angle, onReady, scan }: Props) {
-  const { scene } = useGLTF(kind === 'robot' ? '/models/robot.glb?v=2' : '/models/rocket.glb');
+  const { scene } = useGLTF(kind === 'robot' ? '/models/robot.glb?v=3' : '/models/rocket.glb?v=3');
   const group = useRef<Group>(null);
   const invalidate = useThree((state) => state.invalidate);
   const rocket = kind === 'rocket';
@@ -104,15 +104,21 @@ function Assembly({ kind, view, spin, zoom, angle, onReady, scan }: Props) {
     <group rotation={wide ? [0, 0, -Math.PI / 2 + pitch] : rocket ? [0, 0, -0.63] : [0.35, -0.5, 0]}>
       <group rotation={[0, angle, 0]}>
         <group ref={group} scale={fit}>
-          {meshes.map(({ name, geometry }, index) => {
+          {meshes.map(({ name, geometry, position, scale }, index) => {
             const selected = focus ? ['camera', 'payload', 'nose'].includes(name) : view === name;
             const dim = !rocket && view !== 'assembled' && !selected;
             const y = exploded ? (offsets[name] ?? 0) : focus ? -0.83 : 0;
             return (
-              <group key={name} position={[0, y, 0]} visible={!focus || selected}>
+              <group
+                key={name}
+                position={[position.x, position.y + y, position.z]}
+                scale={scale}
+                visible={!focus || selected}
+              >
                 <mesh geometry={geometry}>
                   <meshStandardMaterial
                     color={dim ? '#52616c' : (colors[name] ?? '#ccd4d8')}
+                    vertexColors={!!geometry.attributes.color}
                     onBeforeCompile={solid}
                     customProgramCacheKey={() => 'solid'}
                     metalness={0.38}
@@ -125,7 +131,9 @@ function Assembly({ kind, view, spin, zoom, angle, onReady, scan }: Props) {
                 {wide && (
                   <lineSegments geometry={outlines[index]}>
                     <lineBasicMaterial
-                      color={['avionics', 'payload', 'camera', 'base'].includes(name) ? '#ffc385' : '#a3dbe5'}
+                      color={
+                        ['avionics', 'payload', 'camera', 'base'].includes(name) ? '#ffc385' : '#a3dbe5'
+                      }
                       transparent
                       opacity={0.72}
                       depthWrite={false}
@@ -157,7 +165,7 @@ export default function AssemblyScene(props: Props) {
     <Canvas
       frameloop="demand"
       camera={{ position: [0, 0, 3.3], fov: 36 }}
-      dpr={[1, 1.75]}
+      dpr={[1, 2.5]}
       gl={{ alpha: true, antialias: true }}
       onCreated={({ gl }) =>
         gl.domElement.addEventListener('webglcontextlost', props.onFailure, { once: true })

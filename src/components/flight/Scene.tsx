@@ -17,7 +17,25 @@ function Stage({ motion, robot, fail }: Props) {
   const move = useMemo(() => director(aspect, portrait), [aspect, portrait]);
   const dots = useRef<T.Points>(null!);
   const previous = useRef(-1);
-  const samples = useRef({ last: 0, total: 0, count: 0, degraded: false });
+  const hover = useRef(0);
+  // Only evaluate sustained animation. Time between isolated scroll events is
+  // not frame time. Restore full detail when the camera has settled.
+  const samples = useRef({ last: 0, total: 0, count: 0 });
+  const fullDpr = Math.max(
+    1,
+    Math.min(
+      window.devicePixelRatio,
+      portrait ? 2.75 : 2,
+      Math.sqrt(4700000 / (size.width * size.height)),
+    ),
+  );
+  const restore = useRef<ReturnType<typeof setTimeout>>();
+  const reduced = useRef(false);
+  useEffect(() => {
+    reduced.current = false;
+    setDpr(fullDpr);
+    return () => clearTimeout(restore.current);
+  }, [setDpr, fullDpr]);
   const [loaded, load] = useState(false);
   const [robotLoaded, loadRobot] = useState(false);
   const rocketReady = useCallback(() => load(true), []);
@@ -48,17 +66,22 @@ function Stage({ motion, robot, fail }: Props) {
     };
   }, [gl, scene, fail, motion, invalidate]);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
+    const diff = motion.pointer - hover.current;
+    if (Math.abs(diff) > 0.001) {
+      hover.current = T.MathUtils.damp(hover.current, motion.pointer, 12, Math.min(delta, 0.05));
+      invalidate();
+    }
     const canvas = gl.domElement;
     const p = motion.progress;
     const ready = loaded && (p < 38 || p >= 60 || robotLoaded);
     canvas.classList.toggle('scene-ready', ready);
     canvas.classList.toggle('wind-shot', p >= 60 && p < 76);
-    if (p < 60) move(p, camera as T.PerspectiveCamera, motion.pointer);
+    if (p < 60) move(p, camera as T.PerspectiveCamera, hover.current);
     else {
       const height =
         (portrait ? Math.max(4.4, 2.55 / aspect) : Math.max(2.5, 3.9 / aspect)) *
-        (p < 76 ? 0.12 + 0.88 * ease(p, 60, 65) : 1 - 0.55 * ease(p, 77, 82));
+        (p < 76 ? 0.12 + 0.88 * ease(p, 60, 65) : 1.22 - 0.21 * ease(p, 76, 86) - 0.78 * ease(p, 88, 92));
       const view = camera as T.PerspectiveCamera;
       view.fov = 36;
       view.updateProjectionMatrix();
@@ -67,24 +90,17 @@ function Stage({ motion, robot, fail }: Props) {
         portrait ? -0.24 * height : 0,
         height / (2 * Math.tan(Math.PI / 10)),
       );
-      view.rotation.set(0, motion.pointer * 0.012, 0);
+      view.rotation.set(0, hover.current * 0.012, 0);
     }
-    const replace =
-      ease(p, 23, 24.6) -
-      ease(p, 30, 31) +
-      ease(p, 53, 55) -
-      ease(p, 57, 59) +
-      ease(p, 71, 73) -
-      ease(p, 74, 76) +
-      ease(p, 80, 82);
     const curtain =
       ease(p, 37, 38) -
       ease(p, 38, 39.3) +
       ease(p, 58, 59) -
       ease(p, 60, 61.5) +
       ease(p, 74, 76) -
-      ease(p, 76, 78);
-    canvas.style.opacity = String(ready ? Math.max(0, 1 - replace - curtain) : 0);
+      ease(p, 76, 78) +
+      ease(p, 89, 92);
+    canvas.style.opacity = String(ready ? Math.max(0, 1 - curtain) : 0);
     dots.current.visible = p < 59;
     dots.current.rotation.y = p * 0.013;
 
@@ -94,23 +110,25 @@ function Stage({ motion, robot, fail }: Props) {
       now = performance.now(),
       dt = now - s.last;
     s.last = now;
-    if (dt > 0 && dt < 85 && !document.hidden) {
-      s.total += dt;
-      s.count++;
-      if (s.count >= 50) {
-        if (s.total / s.count > 1000 / 30) {
-          if (s.degraded) fail();
-          else {
-            s.degraded = true;
-            setDpr(0.8);
-            dots.current.geometry.setDrawRange(0, 70);
-          }
-        }
+    if (!reduced.current) {
+      if (dt <= 0 || dt > 80 || document.hidden) {
         s.total = s.count = 0;
+        return;
       }
-    } else {
+      s.total += dt;
+      if (++s.count < 32) return;
+      const slow = s.total / s.count > 1000 / 34;
       s.total = s.count = 0;
+      if (!slow || fullDpr <= 1.25) return;
+      reduced.current = true;
+      setDpr(Math.max(1.25, fullDpr * 0.76));
     }
+    clearTimeout(restore.current);
+    restore.current = setTimeout(() => {
+      reduced.current = false;
+      setDpr(fullDpr);
+      invalidate();
+    }, 220);
   });
   return (
     <>
@@ -133,8 +151,6 @@ function Stage({ motion, robot, fail }: Props) {
       </points>
       <Suspense fallback={null}>
         <Hardware motion={motion} ready={rocketReady} />
-      </Suspense>
-      <Suspense fallback={null}>
         <Cone motion={motion} />
       </Suspense>
       {robot && (
@@ -157,7 +173,7 @@ export default function Scene(props: Props) {
     <Canvas
       frameloop="demand"
       camera={{ fov: 36, near: 0.001, far: 20 }}
-      dpr={[1, window.innerWidth <= 850 ? 1.25 : 1.75]}
+      dpr={[1, 2]}
       gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
     >
       <Stage {...props} />
