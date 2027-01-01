@@ -317,7 +317,9 @@
   position: absolute;
   bottom: 0;
   background: var(--gold);
-  width: var(--line, 0%);
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
   height: 2px;
 }
 .flight:not(.cinema) .flight-tools {
@@ -599,7 +601,8 @@
   transform: translate(-50%, -50%);
 }
 .flight-iris {
-  width: var(--radius);
+  width: 62vmin;
+  transform: translate(-50%, -50%) scale(var(--iris-scale, 1));
   aspect-ratio: 1;
   border-radius: 50%;
   opacity: var(--iris, 0);

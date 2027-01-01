@@ -92,6 +92,7 @@ export function Flight() {
   const root = useRef<HTMLDivElement>(null);
   const motion = useRef<Motion>({ progress: 0, pointer: 0 });
   const [mode, setMode] = useState<'starting' | 'play' | 'still' | 'failed'>('starting');
+  const syncScroll = useRef<(() => void) | null>(null);
   const [active, setActive] = useState(0);
   const [robot, setRobot] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -120,6 +121,7 @@ export function Flight() {
         ((el.offsetHeight - stage.offsetHeight) * chapters[i].stop) / 100,
       behavior: 'instant',
     });
+    syncScroll.current?.();
   }, []);
 
   useEffect(() => {
@@ -173,19 +175,24 @@ export function Flight() {
     if (!playing) return;
     const el = root.current!;
     const stage = el.querySelector<HTMLElement>('.flight-stage')!;
+    const progress = stage.querySelector<HTMLElement>('.flight-progress')!;
     const beats = Array.from(el.querySelectorAll<HTMLElement>('.beat'));
     const state = motion.current;
     let disposed = false,
       kill = () => {};
-    let current = -1;
+    let current = -1,
+      requested = false;
     function paint(p: number) {
       state.progress = p;
+      if (p > 3 && !requested) {
+        requested = true;
+        setRobot(true);
+      }
       let i = 0;
       for (let j = 1; j < chapters.length; j++) if (p >= chapters[j].start) i = j;
       if (i !== current) {
         current = i;
         setActive(i);
-        if (i >= 1) setRobot(true);
         beats.forEach((node, j) => {
           node.toggleAttribute('inert', i !== j);
           node.setAttribute('aria-hidden', String(i !== j));
@@ -196,9 +203,12 @@ export function Flight() {
       const alpha = (i === 0 ? 1 : ease(p, start, start + 1.6)) * (1 - ease(p, end - 2, end));
       stage.style.setProperty('--visible', String(alpha));
       beats[i].toggleAttribute('inert', alpha < 0.1);
-      stage.style.setProperty('--line', p + '%');
+      progress.style.transform = 'scaleX(' + p / 100 + ')';
       stage.style.setProperty('--iris', String(ease(p, 35.8, 37.7) - ease(p, 38.3, 40.5)));
-      stage.style.setProperty('--radius', 62 + 22 * (ease(p, 35.8, 38) - ease(p, 38, 40.5)) + 'vmin');
+      stage.style.setProperty(
+        '--iris-scale',
+        String(1 + (22 / 62) * (ease(p, 35.8, 38) - ease(p, 38, 40.5))),
+      );
       stage.style.setProperty(
         '--streak',
         String(ease(p, 57, 59) - ease(p, 60, 63) + ease(p, 74, 76) - ease(p, 76, 78)),
@@ -251,14 +261,39 @@ export function Flight() {
       .then(([{ gsap }, { ScrollTrigger }]) => {
         if (disposed) return;
         gsap.registerPlugin(ScrollTrigger);
+        // One playhead drives both HTML and WebGL. Smooth wheel ticks without
+        // hijacking native scrolling, and bypass the lag for explicit jumps.
+        const playhead = { position: state.progress };
+        const animation = gsap.fromTo(
+          playhead,
+          { position: 0 },
+          {
+            position: 100,
+            paused: true,
+            immediateRender: false,
+            ease: 'none',
+            onUpdate: () => paint(playhead.position),
+          },
+        );
         const trigger = ScrollTrigger.create({
+          animation,
+          scrub: matchMedia('(pointer: coarse)').matches ? 0.28 : 0.46,
           trigger: el,
           start: 'top 73px',
           end: () => '+=' + (el.offsetHeight - stage.offsetHeight),
-          onUpdate: (self) => paint(self.progress * 100),
           onRefresh: measure,
         });
-        kill = () => trigger.kill();
+        syncScroll.current = () => {
+          trigger.update();
+          trigger.getTween()?.progress(1);
+          animation.progress(trigger.progress);
+          measure();
+        };
+        kill = () => {
+          syncScroll.current = null;
+          trigger.kill();
+          animation.kill();
+        };
         measure();
       })
       .catch(fail);
@@ -326,6 +361,7 @@ export function Flight() {
               const el = document.getElementById('work')!;
               el.focus({ preventScroll: true });
               el.scrollIntoView({ behavior: 'instant' });
+              syncScroll.current?.();
               setMenu(false);
             }}
           >
