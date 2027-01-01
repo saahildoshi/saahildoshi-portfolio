@@ -63,10 +63,7 @@ export function Hardware({ motion, robot = false, ready }: Props) {
   }, [ready, invalidate]);
   useFrame(() => {
     const p = motion.progress;
-    // Do not submit the assemblies while the photo fills the shot.
-    group.current.visible = robot
-      ? p >= 38 && p < 59 && (p < 55 || p > 57)
-      : p < 24.6 || (p > 30 && p < 32.5);
+    group.current.visible = robot ? p >= 38 && p < 59 : p < 31;
     if (!group.current.visible) return;
     const expand = robot ? ease(p, 42, 47) - ease(p, 47, 51) : ease(p, 7, 18);
     const reveal = ease(p, 4, 8) - ease(p, 13, 17);
@@ -89,8 +86,8 @@ export function Hardware({ motion, robot = false, ready }: Props) {
           .set(paint[name])
           .multiplyScalar(name === 'descorer' ? 1 : 1 - 0.71 * highlight);
       } else {
-        item.position.y = (shifts[name] || 0) * expand - (name === 'nose' ? 0 : ease(p, 29, 32) * 0.9);
-        if (name === 'nose') mesh.visible = p < 30;
+        // Slide the rest of the rocket clear before looking back into the threads.
+        item.position.y = (shifts[name] || 0) * expand - ease(p, 24, 30.8) * 0.82;
         if (name === 'airframe' || name === 'upper') mesh.material.wireframe = p > 7.2 && p < 13.5;
         if (name === 'airframe' || name === 'upper') {
           mesh.material.opacity = 1 - 0.83 * reveal;
@@ -101,21 +98,23 @@ export function Hardware({ motion, robot = false, ready }: Props) {
   });
   return (
     <group ref={group} dispose={null}>
-      {parts.map(({ name, geometry, position, scale }) => (
-        <group key={name}>
-          <mesh geometry={geometry} name={name} position={position} scale={scale}>
-            <meshStandardMaterial
-              color={paint[name]}
-              vertexColors={!!geometry.attributes.color}
-              metalness={name === 'descorer' ? 0.12 : 0.46}
-              roughness={name === 'upper' ? 0.41 : 0.35}
-              transparent={['camera', 'upper', 'airframe'].includes(name)}
-              opacity={name === 'camera' ? 0.56 : 1}
-              side={robot ? T.FrontSide : T.DoubleSide}
-            />
-          </mesh>
-        </group>
-      ))}
+      {parts
+        .filter(({ name }) => name !== 'nose')
+        .map(({ name, geometry, position, scale }) => (
+          <group key={name}>
+            <mesh geometry={geometry} name={name} position={position} scale={scale}>
+              <meshStandardMaterial
+                color={paint[name]}
+                vertexColors={!!geometry.attributes.color}
+                metalness={name === 'descorer' ? 0.12 : 0.46}
+                roughness={name === 'upper' ? 0.41 : 0.35}
+                transparent={['camera', 'upper', 'airframe'].includes(name)}
+                opacity={name === 'camera' ? 0.56 : 1}
+                side={robot ? T.FrontSide : T.DoubleSide}
+              />
+            </mesh>
+          </group>
+        ))}
     </group>
   );
 }
@@ -127,11 +126,13 @@ export function Cone({ motion }: { motion: Motion }) {
   useEffect(() => invalidate(), [invalidate]);
   useFrame(() => {
     const p = motion.progress;
-    mesh.current.visible = p >= 30 && p < 38;
-    mesh.current.rotation.y = ease(p, 30, 36) * 2.7;
+    // Carry the threaded model all the way from the pad to the close-up.
+    mesh.current.visible = p < 38;
+    mesh.current.position.y = shifts.nose * ease(p, 7, 18);
+    mesh.current.rotation.y = ease(p, 24, 34) * 2.7;
   });
   return (
-    <mesh ref={mesh} geometry={part.geometry} position-y={0.23} dispose={null}>
+    <mesh ref={mesh} geometry={part.geometry} dispose={null}>
       <meshStandardMaterial color="#c16b38" roughness={0.31} metalness={0.48} side={T.DoubleSide} />
     </mesh>
   );

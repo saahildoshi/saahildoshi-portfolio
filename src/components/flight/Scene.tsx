@@ -81,7 +81,7 @@ function Stage({ motion, robot, fail }: Props) {
     else {
       const height =
         (portrait ? Math.max(4.4, 2.55 / aspect) : Math.max(2.5, 3.9 / aspect)) *
-        (p < 76 ? 0.12 + 0.88 * ease(p, 60, 65) : 1 - 0.55 * ease(p, 77, 82));
+        (p < 76 ? 0.12 + 0.88 * ease(p, 60, 65) : 1.22 - 0.21 * ease(p, 76, 86) - 0.78 * ease(p, 88, 92));
       const view = camera as T.PerspectiveCamera;
       view.fov = 36;
       view.updateProjectionMatrix();
@@ -92,22 +92,15 @@ function Stage({ motion, robot, fail }: Props) {
       );
       view.rotation.set(0, hover.current * 0.012, 0);
     }
-    const replace =
-      ease(p, 23, 24.6) -
-      ease(p, 30, 31) +
-      ease(p, 53, 55) -
-      ease(p, 57, 59) +
-      ease(p, 71, 73) -
-      ease(p, 74, 76) +
-      ease(p, 80, 82);
     const curtain =
       ease(p, 37, 38) -
       ease(p, 38, 39.3) +
       ease(p, 58, 59) -
       ease(p, 60, 61.5) +
       ease(p, 74, 76) -
-      ease(p, 76, 78);
-    canvas.style.opacity = String(ready ? Math.max(0, 1 - replace - curtain) : 0);
+      ease(p, 76, 78) +
+      ease(p, 89, 92);
+    canvas.style.opacity = String(ready ? Math.max(0, 1 - curtain) : 0);
     dots.current.visible = p < 59;
     dots.current.rotation.y = p * 0.013;
 
@@ -158,8 +151,6 @@ function Stage({ motion, robot, fail }: Props) {
       </points>
       <Suspense fallback={null}>
         <Hardware motion={motion} ready={rocketReady} />
-      </Suspense>
-      <Suspense fallback={null}>
         <Cone motion={motion} />
       </Suspense>
       {robot && (

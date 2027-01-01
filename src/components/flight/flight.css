@@ -128,22 +128,18 @@
   font-size: clamp(0.8rem, 1.05vw, 1rem);
   color: #b6bfc4;
 }
-.still,
-.flight-mesh {
+.still {
   position: relative;
 }
-.still img,
-.flight-mesh img {
+.still img {
   object-fit: contain;
 }
-.cinema .still,
-.flight-mesh {
+.cinema .still {
   position: absolute;
   left: 51%;
   width: 40%;
   height: 60%;
   top: 20%;
-  opacity: var(--photo, 0);
 }
 .cinema .beat-intro .still {
   width: 89%;
@@ -156,17 +152,6 @@
 .cinema:has(.scene-ready) .beat-intro .still {
   opacity: 0;
 }
-.cinema .beat-mount .still {
-  opacity: 0;
-}
-.cinema .beat-pores .still {
-  opacity: var(--stress, 0);
-}
-.flight-mesh {
-  opacity: var(--mesh, 0);
-  pointer-events: none;
-}
-.flight-mesh img,
 .beat-pores img {
   filter: brightness(0.82);
 }
@@ -373,8 +358,7 @@
     font-size: 0.78rem;
   }
   .cinema .still,
-  .cinema .beat-saahil .still,
-  .flight-mesh {
+  .cinema .beat-saahil .still {
     width: 88%;
     left: 6%;
     top: 9%;
@@ -503,36 +487,15 @@
     margin-top: 0;
   }
   .cinema .still,
-  .cinema .beat-saahil .still,
-  .flight-mesh {
+  .cinema .beat-saahil .still {
     height: 24%;
   }
 }
 
-.flight-assembly {
-  position: absolute;
-  inset: 20% 9% 20% 51%;
-  opacity: var(--assembly, 0);
-  pointer-events: none;
-}
-.flight-assembly img {
-  object-fit: contain;
-  filter: brightness(0.84);
-}
 .flight-surface canvas.wind-shot {
   mask-image: linear-gradient(90deg, transparent 29%, black 57%);
 }
-.cinema:not(:has(.scene-ready)) .beat:not(:first-child) .still {
-  opacity: 1;
-}
-.cinema:not(:has(.scene-ready)) .flight-mesh,
-.cinema:not(:has(.scene-ready)) .flight-assembly {
-  opacity: 0;
-}
 @media (max-width: 850px), (max-aspect-ratio: 1/1) {
-  .flight-assembly {
-    inset: 9% 6% 59%;
-  }
   .flight-surface canvas.wind-shot {
     mask-image: linear-gradient(transparent 4%, black 16%, black 32%, transparent 47%);
   }
@@ -578,9 +541,7 @@
     transform: none;
   }
   .cinema .still,
-  .cinema .beat-saahil .still,
-  .flight-mesh,
-  .flight-assembly {
+  .cinema .beat-saahil .still {
     width: 40%;
     left: 52%;
     top: 20%;
@@ -592,8 +553,7 @@
 }
 
 .flight-iris,
-.flight-streak,
-.flight-field {
+.flight-streak {
   pointer-events: none;
   position: absolute;
   left: 50%;
@@ -627,18 +587,6 @@
   opacity: var(--streak, 0);
   filter: drop-shadow(0 0 13px #a1eaff);
 }
-.flight-field {
-  width: 75%;
-  height: 75%;
-  opacity: var(--farewell, 0);
-}
-.flight-field img {
-  object-fit: contain;
-}
-.flight-stage:has(.beat-saahil[aria-hidden='false']) .flight-field {
-  z-index: -1;
-}
-
 .flight.still .flight-stage,
 .flight.failed .flight-stage {
   overflow: visible;
@@ -695,7 +643,4 @@
 .beat-wind .script h2,
 .beat-pekka .script h2 {
   letter-spacing: -0.05em;
-}
-.flight-assembly img {
-  filter: brightness(0.7);
 }

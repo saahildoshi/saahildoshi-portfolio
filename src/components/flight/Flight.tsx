@@ -40,19 +40,21 @@ function Ratios() {
   );
 }
 
-function Story({ index }: { index: number }) {
+function Story({ index, playing }: { index: number; playing: boolean }) {
   const c = chapters[index];
   return (
     <article className={'beat beat-' + c.id} id={c.id} aria-label={c.label}>
-      <div className="still">
-        <Image
-          src={c.photo}
-          alt={c.alt}
-          fill
-          priority={!index}
-          sizes={index ? '(max-width: 800px) 95vw, 48vw' : '100vw'}
-        />
-      </div>
+      {(!playing || c.id === 'intro' || c.id === 'saahil') && (
+        <div className="still">
+          <Image
+            src={c.photo}
+            alt={c.alt}
+            fill
+            priority={!index}
+            sizes={index ? '(max-width: 800px) 95vw, 48vw' : '100vw'}
+          />
+        </div>
+      )}
       {c.id === 'intro' ? (
         <div className="byline">
           <h1>Saahil Doshi</h1>
@@ -213,15 +215,6 @@ export function Flight() {
         '--streak',
         String(ease(p, 57, 59) - ease(p, 60, 63) + ease(p, 74, 76) - ease(p, 76, 78)),
       );
-      stage.style.setProperty('--farewell', String(ease(p, 89.6, 92.9) * (1 - ease(p, 93, 95))));
-      const photo =
-        ease(p, 23, 24.6) * (1 - ease(p, 26.8, 27.9)) +
-        ease(p, 53, 55) * (1 - ease(p, 57, 59)) +
-        ease(p, 71, 73) * (1 - ease(p, 74, 76));
-      stage.style.setProperty('--photo', String(photo));
-      stage.style.setProperty('--assembly', String(ease(p, 26.8, 27.9) * (1 - ease(p, 30, 31))));
-      stage.style.setProperty('--stress', String(ease(p, 85, 87)));
-      stage.style.setProperty('--mesh', String(ease(p, 80, 82) * (1 - ease(p, 85, 87))));
       state.draw?.();
     }
     const measure = () =>
@@ -370,27 +363,13 @@ export function Flight() {
         </div>
         <div className="flight-content">
           {chapters.map((c, i) => (
-            <Story key={c.id} index={i} />
+            <Story key={c.id} index={i} playing={playing} />
           ))}
         </div>
         {playing && (
           <>
             <div className="flight-iris" aria-hidden />
             <div className="flight-streak" aria-hidden />
-            <div className="flight-field" aria-hidden>
-              <Image
-                alt=""
-                src="/images/nasa-sli/Rocket-Being-Carried-To-Pad-Picture.png"
-                fill
-                sizes="75vw"
-              />
-            </div>
-            <div className="flight-assembly" aria-hidden>
-              <Image alt="" src="/images/nasa-sli/NoseCone-and-Camera-Assembly.png" fill sizes="42vw" />
-            </div>
-            <div className="flight-mesh" aria-hidden>
-              <Image fill sizes="42vw" alt="" src="/images/young-dawgs/mesh-before-after.png" />
-            </div>
             <div className="track-note" aria-hidden>
               {
                 [

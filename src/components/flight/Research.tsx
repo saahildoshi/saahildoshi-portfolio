@@ -89,8 +89,8 @@ export function Wind({ motion }: { motion: Motion }) {
     ref.current.visible = p >= 59 && p < 76;
     ref.current.rotation.set(
       0.38 * (1 - ease(p, 61, 69)),
-      0.78 * (1 - ease(p, 60, 70)),
-      0.08 * (1 - ease(p, 61, 68)),
+      0.78 * (1 - ease(p, 60, 70)) - 0.48 * ease(p, 70, 76),
+      0.08 * (1 - ease(p, 61, 68)) - 0.16 * ease(p, 70, 76),
     );
     uniforms.progress.value = (p - 59) * 0.24;
   });
@@ -117,12 +117,15 @@ export function Wind({ motion }: { motion: Motion }) {
 export function Specimen({ motion }: { motion: Motion }) {
   const map = useTexture('/images/young-dawgs/geometry-and-deformation.png');
   const ref = useRef<T.Group>(null!);
+  const scan = useMemo(() => new T.Uniform(0), []);
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => invalidate(), [invalidate]);
   useFrame(() => {
     const p = motion.progress;
     ref.current.visible = p >= 76 && p < 92;
-    ref.current.rotation.set(-0.25 * (1 - ease(p, 76, 82)), 0.52 * (1 - ease(p, 76, 83)), 0);
+    const turn = ease(p, 76, 91);
+    ref.current.rotation.set(-0.26 + 0.38 * turn, 0.6 - 1.02 * turn, 0.08 - 0.16 * turn);
+    scan.value = 1.22 - 1.44 * ease(p, 78, 89);
   });
   // The left panel is the undeformed outline. Offset copies give the lines
   // depth without inventing a volume or changing the reported deformation.
@@ -134,9 +137,22 @@ export function Specimen({ motion }: { motion: Motion }) {
           <shaderMaterial
             transparent
             depthWrite={false}
-            uniforms={{ outline: { value: map }, layer: { value: i } }}
+            uniforms={{ outline: { value: map }, layer: { value: i }, scan }}
             vertexShader="varying vec2 v; void main(){v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}"
-            fragmentShader="uniform sampler2D outline; uniform float layer; varying vec2 v; void main(){float ink=1.-texture2D(outline,vec2(.066,.118)+v*vec2(.397,.785)).r; gl_FragColor=vec4(.53,.86,1.,min(1.,ink*3.)/(1.+layer));}"
+            fragmentShader={`
+              uniform sampler2D outline;
+              uniform float layer;
+              uniform float scan;
+              varying vec2 v;
+              void main(){
+                // Sample only the original specimen boundary, clear of the plot title.
+                vec2 uv=(vec2(111.,68.) + v*728.) / vec2(1800.,900.);
+                float ink=1.-texture2D(outline,uv).r;
+                float light=1.-smoothstep(0.,.12,abs(v.y-scan));
+                vec3 tint=mix(vec3(.46,.76,.93),vec3(.96,.99,1.),light);
+                gl_FragColor=vec4(tint,min(1.,ink*3.)/(1.+layer));
+              }
+            `}
           />
         </mesh>
       ))}
