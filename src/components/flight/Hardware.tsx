@@ -1,0 +1,126 @@
+import { useGLTF } from '@react-three/drei';
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
+import * as T from 'three';
+import { Motion, ease } from './story';
+
+// Isolate the wheel face in the team CAD until the camera clears its side plate.
+const wheelCut = [new T.Plane(new T.Vector3(-1, 0, 0), 0.071)];
+const paint: Record<string, string> = {
+  fins: '#d25328',
+  base: '#b7b8b2',
+  airframe: '#a13322',
+  upper: '#d0c7b5',
+  avionics: '#e5aa67',
+  payload: '#d89a59',
+  camera: '#5b7180',
+  nose: '#d26b32',
+  chassis: '#798994',
+  drivetrain: '#405468',
+  descorer: '#ffb52c',
+  intake: '#72b5bf',
+  electronics: '#7a988e',
+  shooter: '#e79247',
+};
+const shifts: Record<string, number> = {
+  base: -0.48,
+  fins: -0.32,
+  airframe: -0.25,
+  upper: 0.095,
+  payload: 0.138,
+  camera: 0.18,
+  nose: 0.23,
+};
+const robotOffsets: Record<string, number[]> = {
+  descorer: [0, 0.15, 0.34],
+  intake: [0, 0.08, 0.16],
+  electronics: [0, 0.41, 0],
+  drivetrain: [0, -0.25, 0],
+  shooter: [0, 0.16, -0.36],
+};
+type Props = { motion: Motion; robot?: boolean; ready: () => void };
+
+function useParts(url: string) {
+  const { scene } = useGLTF(url);
+  return useMemo(() => {
+    const parts: T.Mesh[] = [];
+    scene.traverse((mesh) => {
+      if (!(mesh instanceof T.Mesh)) return;
+      if (!mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals();
+      parts.push(mesh);
+    });
+    return parts;
+  }, [scene]);
+}
+
+export function Hardware({ motion, robot = false, ready }: Props) {
+  const parts = useParts(robot ? '/models/robot.glb?v=2' : '/models/rocket.glb');
+  const group = useRef<T.Group>(null!);
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    ready();
+    invalidate();
+  }, [ready, invalidate]);
+  useFrame(() => {
+    const p = motion.progress;
+    group.current.visible = robot ? p >= 38 && p < 60 : p < 32.5;
+    if (!group.current.visible) return;
+    const expand = robot ? ease(p, 42, 47) - ease(p, 47, 51) : ease(p, 7, 18);
+    const reveal = ease(p, 4, 8) - ease(p, 13, 17);
+    for (const item of group.current.children) {
+      const mesh = item as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
+      const name = mesh.name;
+      if (robot) {
+        const [x, y, z] = robotOffsets[name] || [0, 0, 0];
+        mesh.position.set(x * expand, y * expand, z * expand);
+        mesh.visible = name === 'shooter' || p >= 41;
+        if (name === 'shooter') mesh.material.clippingPlanes = p < 42 ? wheelCut : null;
+        const highlight = ease(p, 50, 53);
+        mesh.material.color
+          .set(paint[name])
+          .multiplyScalar(name === 'descorer' ? 1 : 1 - 0.71 * highlight);
+      } else {
+        mesh.position.y = (shifts[name] || 0) * expand - (name === 'nose' ? 0 : ease(p, 29, 32) * 0.9);
+        if (name === 'nose') mesh.visible = p < 30;
+        if (name === 'airframe' || name === 'upper') mesh.material.wireframe = p > 7.2 && p < 13.5;
+        if (name === 'airframe' || name === 'upper') {
+          mesh.material.opacity = 1 - 0.83 * reveal;
+          mesh.material.depthWrite = reveal < 0.01;
+        }
+      }
+    }
+  });
+  return (
+    <group ref={group} dispose={null}>
+      {parts.map(({ name, geometry }) => (
+        <mesh key={name} geometry={geometry} name={name}>
+          <meshStandardMaterial
+            color={paint[name]}
+            metalness={name === 'descorer' ? 0.12 : 0.46}
+            roughness={name === 'upper' ? 0.39 : 0.32}
+            transparent={['camera', 'upper', 'airframe'].includes(name)}
+            opacity={name === 'camera' ? 0.56 : 1}
+            side={T.DoubleSide}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+export function Cone({ motion }: { motion: Motion }) {
+  const [part] = useParts('/models/ranch-nose.glb');
+  const mesh = useRef<T.Mesh>(null!);
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => invalidate(), [invalidate]);
+  useFrame(() => {
+    const p = motion.progress;
+    mesh.current.visible = p >= 30 && p < 38;
+    mesh.current.rotation.y = ease(p, 30, 36) * 2.7;
+  });
+  return (
+    <mesh ref={mesh} geometry={part.geometry} position-y={0.23} dispose={null}>
+      <meshStandardMaterial color="#c16b38" roughness={0.31} metalness={0.48} side={T.DoubleSide} />
+    </mesh>
+  );
+}
