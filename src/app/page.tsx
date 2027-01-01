@@ -4,7 +4,10 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { AssemblyViewer } from '@/components/AssemblyViewer';
 import { ProjectGallery } from '@/components/ProjectGallery';
 import { RanchPhotos } from '@/components/RanchPhotos';
-export default function HomePage() {
+import { Flight } from '@/components/flight/Flight';
+import '@/components/flight/flight.css';
+
+function ClassicHero() {
   return (
     <>
       <section className="flight-hero" aria-labelledby="name">
@@ -63,7 +66,15 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section id="work" className="mx-auto max-w-7xl px-6 py-16">
+    </>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <>
+      {process.env.NEXT_PUBLIC_CLASSIC_HOME === '1' ? <ClassicHero /> : <Flight />}
+      <section tabIndex={-1} id="work" className="mx-auto max-w-7xl px-6 py-16">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <h2 className="text-5xl font-medium tracking-[-0.04em] sm:text-6xl">Selected projects</h2>
           <Link href="/projects" className="inline-flex items-center gap-2 text-accentneongreen">
