@@ -22,19 +22,41 @@ export function ChapterNav() {
         title: section.querySelector('h2')?.textContent || section.id,
       })),
     );
+    // Cache document positions. Scrolling only needs a lookup, even in long reports.
+    let starts: number[] = [];
+    let end = 0;
+    let active = '';
     function sync() {
-      const visible = sections.filter((section) => section.getBoundingClientRect().top <= 164);
-      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      setCurrent((atEnd ? sections.at(-1) : visible.at(-1))?.id || '');
+      const y = window.scrollY;
+      let index = sections.length - 1;
+      if (y < end) while (index >= 0 && starts[index] > y + 164) index--;
+      const id = sections[index]?.id || '';
+      if (id !== active) {
+        active = id;
+        setCurrent(id);
+      }
     }
+    function measure() {
+      const y = window.scrollY;
+      starts = sections.map((section) => section.getBoundingClientRect().top + y);
+      end = document.documentElement.scrollHeight - window.innerHeight - 2;
+      sync();
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    observer.observe(root);
+    sections.forEach((section) => observer.observe(section));
     function outside(event: Event) {
       if (menu.current && !menu.current.contains(event.target as Node)) menu.current.open = false;
     }
-    sync();
+    measure();
+    window.addEventListener('resize', measure);
     window.addEventListener('scroll', sync, { passive: true });
     document.addEventListener('pointerdown', outside);
     document.addEventListener('focusin', outside);
     return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', sync);
       document.removeEventListener('pointerdown', outside);
       document.removeEventListener('focusin', outside);

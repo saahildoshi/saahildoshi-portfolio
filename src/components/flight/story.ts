@@ -92,6 +92,8 @@ export type Motion = {
   progress: number;
   pointer: number;
   draw?: () => void;
+  advance?: (dt: number) => boolean;
+  callout?: HTMLElement;
 };
 export const ramp = (x: number, a: number, b: number) => Math.max(0, Math.min(1, (x - a) / (b - a)));
 export function ease(x: number, a: number, b: number) {

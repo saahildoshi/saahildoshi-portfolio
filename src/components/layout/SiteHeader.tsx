@@ -35,7 +35,7 @@ export function SiteHeader() {
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
       }}
-      className="sticky top-0 z-40 border-b border-white/10 bg-primary/90 backdrop-blur-xl"
+      className="sticky top-0 z-40 border-b border-white/10 bg-primary"
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
         <Link href="/" className="group flex items-center gap-3" onClick={() => setMenuOpen(false)}>

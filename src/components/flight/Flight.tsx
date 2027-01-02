@@ -180,13 +180,18 @@ export function Flight() {
     const progress = stage.querySelector<HTMLElement>('.flight-progress')!;
     const beats = Array.from(el.querySelectorAll<HTMLElement>('.beat'));
     const state = motion.current;
-    let disposed = false,
-      kill = () => {};
+    const iris = stage.querySelector<HTMLElement>('.flight-iris')!;
+    const streak = stage.querySelector<HTMLElement>('.flight-streak')!;
+    const prompt = stage.querySelector<HTMLElement>('.begin')!;
+    state.callout = stage.querySelector<HTMLElement>('.mount-label')!;
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    let target = 0,
+      velocity = 0;
     let current = -1,
       requested = false;
     function paint(p: number) {
       state.progress = p;
-      if (p > 3 && !requested) {
+      if (p > 3 && p < 60 && !requested) {
         requested = true;
         setRobot(true);
       }
@@ -203,46 +208,78 @@ export function Flight() {
       const start = [0, 14, 31, 43, 61, 77, 92][i],
         end = [9, 31, 37, 59, 76, 91, 104][i];
       const alpha = (i === 0 ? 1 : ease(p, start, start + 1.6)) * (1 - ease(p, end - 2, end));
-      stage.style.setProperty('--visible', String(alpha));
+      beats[i].style.opacity = String(alpha);
+      if (i === 0) {
+        prompt.style.opacity = String(1 - ease(p, 0.3, 2.4));
+        prompt.toggleAttribute('inert', p >= 2);
+      }
+      if (i === 4) beats[i].style.setProperty('--visible', String(alpha));
       beats[i].toggleAttribute('inert', alpha < 0.1);
       progress.style.transform = 'scaleX(' + p / 100 + ')';
-      stage.style.setProperty('--iris', String(ease(p, 35.8, 37.7) - ease(p, 38.3, 40.5)));
-      stage.style.setProperty(
-        '--iris-scale',
-        String(1 + (22 / 62) * (ease(p, 35.8, 38) - ease(p, 38, 40.5))),
+      iris.style.opacity = String(ease(p, 35.8, 37.7) - ease(p, 38.3, 40.5));
+      iris.style.transform =
+        'translate(-50%, -50%) scale(' + (1 + (22 / 62) * (ease(p, 35.8, 38) - ease(p, 38, 40.5))) + ')';
+      streak.style.opacity = String(
+        ease(p, 57, 59.9) - ease(p, 60, 63) + ease(p, 74, 76) - ease(p, 76, 78),
       );
-      stage.style.setProperty(
-        '--streak',
-        String(ease(p, 57, 59) - ease(p, 60, 63) + ease(p, 74, 76) - ease(p, 76, 78)),
-      );
-      state.draw?.();
     }
-    const measure = () =>
-      paint(
-        Math.max(
-          0,
-          Math.min(
-            100,
-            (100 * (73 - el.getBoundingClientRect().top)) /
-              Math.max(1, el.offsetHeight - stage.offsetHeight),
-          ),
-        ),
-      );
-    measure();
-    // Preserve the physical shot when the height of a viewport changes.
-    let span = el.offsetHeight - stage.offsetHeight;
+
+    // Scroll only sets a destination. Advance the DOM and WebGL together once per
+    // rendered frame, with the exact solution of a critically damped spring.
+    let span = Math.max(1, el.offsetHeight - stage.offsetHeight);
+    let origin = el.getBoundingClientRect().top + window.scrollY - 73;
+    const position = () => Math.max(0, Math.min(100, ((window.scrollY - origin) * 100) / span));
+    const sync = () => {
+      target = position();
+      velocity = 0;
+      paint(target);
+      state.draw?.();
+    };
+    const scroll = () => {
+      const next = position();
+      if (target === next) return;
+      target = next;
+      if (state.draw) state.draw();
+      else sync();
+    };
+    state.advance = (delta) => {
+      const offset = state.progress - target;
+      if (!offset && !velocity) return false;
+      // Ignore idle time on the first demand frame and avoid overshoot on reversal.
+      const dt = delta > 0.08 ? 1 / 60 : Math.min(delta, 0.04);
+      const rate = coarse ? 72 : 56;
+      if (velocity * offset > 0) velocity = 0;
+      const v = velocity + rate * offset;
+      const decay = Math.exp(-rate * dt);
+      const remaining = (offset + v * dt) * decay;
+      if (remaining * offset <= 0 || Math.abs(remaining) * span < 5) {
+        velocity = 0;
+        paint(target);
+        return false;
+      }
+      velocity = (velocity - rate * v * dt) * decay;
+      paint(target + remaining);
+      return true;
+    };
+    syncScroll.current = sync;
+    sync();
+    window.addEventListener('scroll', scroll, { passive: true });
     const resize = () => {
-      const nextSpan = el.offsetHeight - stage.offsetHeight;
-      if (nextSpan === span) return;
-      const start = el.getBoundingClientRect().top + window.scrollY - 73;
-      const distance = window.scrollY - start;
+      const nextSpan = Math.max(1, el.offsetHeight - stage.offsetHeight);
+      const distance = window.scrollY - origin;
+      origin = el.getBoundingClientRect().top + window.scrollY - 73;
+      if (nextSpan === span) {
+        scroll();
+        return;
+      }
       if (distance > 0 && distance < span) {
-        window.scrollTo({ top: start + (distance * nextSpan) / span, behavior: 'instant' });
+        window.scrollTo({ top: origin + (distance * nextSpan) / span, behavior: 'instant' });
       }
       span = nextSpan;
-      measure();
+      sync();
     };
     window.addEventListener('resize', resize);
+    window.addEventListener('pageshow', sync);
     const hover = (e: PointerEvent) => {
       if (e.pointerType === 'mouse' && state.progress < 92) {
         state.pointer = e.clientX / window.innerWidth - 0.5;
@@ -250,57 +287,22 @@ export function Flight() {
       }
     };
     stage.addEventListener('pointermove', hover);
-    Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
-      .then(([{ gsap }, { ScrollTrigger }]) => {
-        if (disposed) return;
-        gsap.registerPlugin(ScrollTrigger);
-        // One playhead drives both HTML and WebGL. Smooth wheel ticks without
-        // hijacking native scrolling, and bypass the lag for explicit jumps.
-        const playhead = { position: state.progress };
-        const animation = gsap.fromTo(
-          playhead,
-          { position: 0 },
-          {
-            position: 100,
-            paused: true,
-            immediateRender: false,
-            ease: 'none',
-            onUpdate: () => paint(playhead.position),
-          },
-        );
-        const trigger = ScrollTrigger.create({
-          animation,
-          scrub: matchMedia('(pointer: coarse)').matches ? 0.28 : 0.46,
-          trigger: el,
-          start: 'top 73px',
-          end: () => '+=' + (el.offsetHeight - stage.offsetHeight),
-          onRefresh: measure,
-        });
-        syncScroll.current = () => {
-          trigger.update();
-          trigger.getTween()?.progress(1);
-          animation.progress(trigger.progress);
-          measure();
-        };
-        kill = () => {
-          syncScroll.current = null;
-          trigger.kill();
-          animation.kill();
-        };
-        measure();
-      })
-      .catch(fail);
     return () => {
-      disposed = true;
-      kill();
+      syncScroll.current = null;
+      state.advance = undefined;
+      state.callout = undefined;
+      window.removeEventListener('scroll', scroll);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pageshow', sync);
       stage.removeEventListener('pointermove', hover);
       beats.forEach((b) => {
+        b.style.removeProperty('opacity');
+        b.style.removeProperty('--visible');
         b.removeAttribute('inert');
         b.removeAttribute('aria-hidden');
       });
     };
-  }, [playing, fail]);
+  }, [playing]);
 
   function switchMode() {
     const i = playing
@@ -335,7 +337,7 @@ export function Flight() {
         {playing && (
           <div className="flight-surface" aria-hidden>
             <Boundary fail={fail}>
-              <Scene motion={motion.current} robot={robot} fail={fail} />
+              <Scene motion={motion.current} robot={robot} specimen={robot || active === 5} fail={fail} />
             </Boundary>
           </div>
         )}
@@ -405,18 +407,26 @@ export function Flight() {
                 ))}
               </div>
             </nav>
-            {active === 0 && (
-              <a
-                className="begin"
-                href="#ranch"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate(1);
-                }}
-              >
-                <ArrowDown size={17} /> Scroll to explore
-              </a>
-            )}
+            <div className="mount-label" aria-hidden>
+              <svg width="126" height="100" viewBox="0 0 126 100" fill="none">
+                <path d="M116 9V50L74 92H0" />
+                <path d="M116 9V104L87 133H44" />
+                <circle cx="116" cy="9" r="7" />
+                <circle cx="116" cy="9" r="2.5" />
+              </svg>
+              <span>360° camera mount</span>
+            </div>
+            <a
+              className="begin"
+              hidden={active !== 0}
+              href="#ranch"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate(1);
+              }}
+            >
+              <ArrowDown size={17} /> Scroll to explore
+            </a>
             <div className="flight-progress" aria-hidden />
           </>
         )}
