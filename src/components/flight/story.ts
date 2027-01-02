@@ -92,11 +92,46 @@ export type Motion = {
   progress: number;
   pointer: number;
   draw?: () => void;
-  advance?: (dt: number) => boolean;
+  advance?: (dt: number, ready: boolean) => boolean;
   callout?: HTMLElement;
 };
 export const ramp = (x: number, a: number, b: number) => Math.max(0, Math.min(1, (x - a) / (b - a)));
 export function ease(x: number, a: number, b: number) {
   const t = ramp(x, a, b);
   return t * t * (3 - 2 * t);
+}
+
+// [Position, percentage points per second]. Linger on the text, accelerate between chapters.
+const pace = [
+  [0, 0.45],
+  [2, 2.25],
+  [7, 3.6],
+  [14, 3.6],
+  [18, 1.8],
+  [27, 1.8],
+  [30, 2.75],
+  [32.3, 0.56],
+  [34.6, 0.56],
+  [37, 2.5],
+  [42, 2.7],
+  [47, 1.7],
+  [54, 1.7],
+  [59, 2.8],
+  [64, 1.65],
+  [72, 1.65],
+  [76, 2.8],
+  [80, 1.7],
+  [88, 1.7],
+  [92, 2.6],
+  [96, 1.55],
+  [100, 0.65],
+];
+
+export function autoProgress(p: number, delta: number) {
+  let i = 1;
+  while (i < pace.length - 1 && pace[i][0] < p) i++;
+  const [a, from] = pace[i - 1];
+  const [b, to] = pace[i];
+  const speed = from + (to - from) * ease(p, a, b);
+  return Math.min(100, p + speed * Math.min(delta, 0.05));
 }

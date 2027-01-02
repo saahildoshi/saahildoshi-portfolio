@@ -18,10 +18,14 @@ function Stage({ motion, robot, specimen, fail }: Props) {
   const dots = useRef<T.Points>(null!);
   const previous = useRef(-1);
   const hover = useRef(0);
+  const [loaded, load] = useState(false);
+  const [robotLoaded, loadRobot] = useState(false);
   const mount = useMemo(() => new T.Vector3(), []);
   // Run before the child meshes sample the playhead. Sleep when inputs settle.
   useFrame((_, dt) => {
-    if (motion.advance?.(dt)) invalidate();
+    // Let the camera mount stay in view while the robot finishes loading.
+    const ready = loaded && (motion.progress < 34 || robotLoaded);
+    if (motion.advance?.(dt, ready)) invalidate();
   }, -1);
   // Only evaluate sustained animation. Time between isolated scroll events is
   // not frame time. Restore full detail when the camera has settled.
@@ -41,8 +45,6 @@ function Stage({ motion, robot, specimen, fail }: Props) {
     setDpr(fullDpr);
     return () => clearTimeout(restore.current);
   }, [setDpr, fullDpr]);
-  const [loaded, load] = useState(false);
-  const [robotLoaded, loadRobot] = useState(false);
   const rocketReady = useCallback(() => load(true), []);
   const robotReady = useCallback(() => loadRobot(true), []);
   const dust = useMemo(() => {
@@ -80,8 +82,8 @@ function Stage({ motion, robot, specimen, fail }: Props) {
     return () => window.cancelIdleCallback(task);
   }, [robotLoaded, gl, camera, motion, scene]);
 
-  // The camera projection changes after the canvas resizes, even while idle.
-  useEffect(() => invalidate(), [invalidate, move]);
+  // Wake the demand loop on resize and when the next model is ready.
+  useEffect(() => invalidate(), [invalidate, move, loaded, robotLoaded]);
   useFrame((_, delta) => {
     const diff = motion.pointer - hover.current;
     if (Math.abs(diff) > 0.001) {

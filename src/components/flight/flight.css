@@ -54,7 +54,6 @@
 .beat button {
   pointer-events: auto;
 }
-.flight-tools,
 .chapters,
 .begin,
 .track-note {
@@ -97,13 +96,6 @@
   left: -116px;
   top: 92px;
 }
-.flight-tools {
-  top: 3%;
-  right: var(--pad);
-  font-size: 0.84rem;
-}
-.flight-tools a,
-.flight-tools button,
 .begin,
 .chapters button,
 .flight-links-row a {
@@ -112,11 +104,6 @@
   align-items: center;
   min-height: 44px;
 }
-.flight-tools button {
-  color: #c4cdd2;
-}
-.flight-tools a,
-.flight-tools button,
 .track-note,
 .begin,
 .chapters a {
@@ -124,8 +111,6 @@
     0 1px 5px #080c11,
     0 1px 12px #080c11;
 }
-.flight-tools a:hover,
-.flight-tools button:hover,
 .flight a:hover {
   color: var(--gold);
 }
@@ -343,6 +328,7 @@
   font: 0.74rem var(--font-geist-mono);
 }
 .begin {
+  pointer-events: none;
   left: var(--pad);
   font-size: 0.95rem;
   gap: 0.8rem;
@@ -359,9 +345,6 @@
   transform: scaleX(0);
   height: 2px;
 }
-.flight:not(.cinema) .flight-tools {
-  top: 1rem;
-}
 .flight:not(.cinema) .beat {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -370,7 +353,7 @@
   margin: 0 var(--pad);
   padding: 5rem 0;
   border-bottom: 1px solid #ffffff25;
-  scroll-margin-top: 121px;
+  scroll-margin-top: 73px;
 }
 .flight:not(.cinema) .still {
   grid-column: 2;
@@ -415,12 +398,6 @@
   .byline p {
     font-size: clamp(1.25rem, 4.9vw, 2rem);
     margin: 0.45rem 0 0.1rem;
-  }
-  .flight-tools {
-    top: 1%;
-    left: var(--pad);
-    justify-content: space-between;
-    font-size: 0.78rem;
   }
   .cinema .still,
   .cinema .beat-saahil .still {
@@ -592,11 +569,6 @@
   .track-note {
     display: none;
   }
-  .flight-tools {
-    left: auto;
-    top: 0;
-    right: 6vw;
-  }
   .byline h1 {
     font-size: 12svh;
   }
@@ -657,16 +629,6 @@
 .flight.failed .flight-stage {
   overflow: visible;
 }
-.flight.still .flight-tools,
-.flight.failed .flight-tools {
-  position: sticky;
-  top: 73px;
-  height: 48px;
-  background: #0b1116;
-  justify-content: flex-end;
-  padding-inline: var(--pad);
-  margin-bottom: -48px;
-}
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .flight.starting .beat:not(.beat-intro) {
@@ -703,15 +665,6 @@
 @media (max-height: 620px) and (orientation: landscape), (max-height: 590px) {
   .mount-label {
     display: none;
-  }
-}
-@media (max-height: 460px), (max-width: 300px) {
-  .flight-tools button {
-    display: none;
-  }
-  .flight.still .flight-tools {
-    position: relative;
-    top: auto;
   }
 }
 .beat-wind .script h2,
