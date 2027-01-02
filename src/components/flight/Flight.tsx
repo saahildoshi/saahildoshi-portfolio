@@ -3,10 +3,10 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight, List, Pause, Play, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, List, X } from 'lucide-react';
 import { Component, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { efficiencyAtEight } from '@/lib/airfoils';
-import { chapters, ease, Motion } from './story';
+import { autoProgress, chapters, ease, Motion } from './story';
 
 const Scene = dynamic(() => import('./Scene'), { ssr: false });
 class Boundary extends Component<{ children: ReactNode; fail: () => void }, { broken: boolean }> {
@@ -94,6 +94,7 @@ export function Flight() {
   const root = useRef<HTMLDivElement>(null);
   const motion = useRef<Motion>({ progress: 0, pointer: 0 });
   const [mode, setMode] = useState<'starting' | 'play' | 'still' | 'failed'>('starting');
+  const manual = useRef(false);
   const syncScroll = useRef<(() => void) | null>(null);
   const [active, setActive] = useState(0);
   const [robot, setRobot] = useState(false);
@@ -108,6 +109,7 @@ export function Flight() {
   }, []);
   const navigate = useCallback((i: number, hash = true) => {
     const el = root.current!;
+    manual.current = true;
     setMenu(false);
     if (hash) history.pushState(null, '', '#' + chapters[i].id);
     if (!el.classList.contains('cinema')) {
@@ -132,11 +134,8 @@ export function Flight() {
     const lowData = (navigator as Navigator & { connection?: { saveData: boolean } }).connection
       ?.saveData;
     const update = () => {
-      let off = false;
-      try {
-        off = localStorage.getItem('flightMotion') === 'off';
-      } catch {}
-      if (media.matches || lowData || off || compact.matches) {
+      if (media.matches || lowData || compact.matches) {
+        manual.current = true;
         setMode('still');
         return;
       }
@@ -160,6 +159,7 @@ export function Flight() {
   useEffect(() => {
     if (mode === 'starting') return;
     const anchor = () => {
+      if (location.hash) manual.current = true;
       const i = chapters.findIndex((c) => '#' + c.id === location.hash);
       if (i >= 0) navigate(i, false);
       else if (location.hash === '#work')
@@ -211,7 +211,6 @@ export function Flight() {
       beats[i].style.opacity = String(alpha);
       if (i === 0) {
         prompt.style.opacity = String(1 - ease(p, 0.3, 2.4));
-        prompt.toggleAttribute('inert', p >= 2);
       }
       if (i === 4) beats[i].style.setProperty('--visible', String(alpha));
       beats[i].toggleAttribute('inert', alpha < 0.1);
@@ -224,11 +223,22 @@ export function Flight() {
       );
     }
 
-    // Scroll only sets a destination. Advance the DOM and WebGL together once per
-    // rendered frame, with the exact solution of a critically damped spring.
+    // Keep the browser's scroll position aligned with the camera throughout autoplay.
     let span = Math.max(1, el.offsetHeight - stage.offsetHeight);
     let origin = el.getBoundingClientRect().top + window.scrollY - 73;
     const position = () => Math.max(0, Math.min(100, ((window.scrollY - origin) * 100) / span));
+    let expectedY = window.scrollY;
+    const takeOver = () => {
+      manual.current = true;
+    };
+    if (location.hash || window.scrollY > 0) takeOver();
+    const keyDown = (event: KeyboardEvent) => {
+      const keys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Escape', 'Tab'];
+      if (keys.includes(event.key)) takeOver();
+    };
+    const resumeVisible = () => {
+      if (!document.hidden && !manual.current) state.draw?.();
+    };
     const sync = () => {
       target = position();
       velocity = 0;
@@ -236,13 +246,29 @@ export function Flight() {
       state.draw?.();
     };
     const scroll = () => {
+      if (!manual.current) {
+        if (window.scrollY === expectedY) return;
+        takeOver();
+      }
       const next = position();
       if (target === next) return;
       target = next;
       if (state.draw) state.draw();
       else sync();
     };
-    state.advance = (delta) => {
+    state.advance = (delta, ready) => {
+      // Catch a scrollbar drag or restored position even before its scroll event arrives.
+      if (!manual.current && window.scrollY !== expectedY) scroll();
+      if (!manual.current) {
+        if (document.hidden || !ready) return false;
+        target = autoProgress(target, delta);
+        window.scrollTo({ top: origin + (target / 100) * span, behavior: 'instant' });
+        expectedY = window.scrollY; // Browsers round to different pixel grids.
+        paint(target);
+        if (target === 100) takeOver();
+        return !manual.current;
+      }
+      // Manual scrolling uses a critically damped spring in either direction.
       const offset = state.progress - target;
       if (!offset && !velocity) return false;
       // Ignore idle time on the first demand frame and avoid overshoot on reversal.
@@ -263,6 +289,13 @@ export function Flight() {
     };
     syncScroll.current = sync;
     sync();
+    const listeners = new AbortController();
+    const options = { passive: true, capture: true, signal: listeners.signal };
+    for (const input of ['wheel', 'touchstart', 'pointerdown', 'focusin']) {
+      window.addEventListener(input, takeOver, options);
+    }
+    window.addEventListener('keydown', keyDown, options);
+    document.addEventListener('visibilitychange', resumeVisible, options);
     window.addEventListener('scroll', scroll, { passive: true });
     const resize = () => {
       const nextSpan = Math.max(1, el.offsetHeight - stage.offsetHeight);
@@ -274,6 +307,7 @@ export function Flight() {
       }
       if (distance > 0 && distance < span) {
         window.scrollTo({ top: origin + (distance * nextSpan) / span, behavior: 'instant' });
+        expectedY = window.scrollY;
       }
       span = nextSpan;
       sync();
@@ -288,6 +322,7 @@ export function Flight() {
     };
     stage.addEventListener('pointermove', hover);
     return () => {
+      listeners.abort();
       syncScroll.current = null;
       state.advance = undefined;
       state.callout = undefined;
@@ -304,24 +339,6 @@ export function Flight() {
     };
   }, [playing]);
 
-  function switchMode() {
-    const i = playing
-      ? chapters.reduce((last, c, j) => (motion.current.progress >= c.start ? j : last), 0)
-      : Math.max(
-          0,
-          chapters.reduce(
-            (n, c, j) =>
-              document.getElementById(c.id)!.getBoundingClientRect().top < innerHeight * 0.5 ? j : n,
-            0,
-          ),
-        );
-    try {
-      localStorage.setItem('flightMotion', playing ? 'off' : 'on');
-    } catch {}
-    history.replaceState(null, '', '#' + chapters[i].id);
-    setMode(playing ? 'still' : 'play');
-    setMenu(false);
-  }
   return (
     <div
       ref={root}
@@ -341,28 +358,6 @@ export function Flight() {
             </Boundary>
           </div>
         )}
-        <div className="flight-tools">
-          {mode !== 'failed' && mode !== 'starting' && (
-            <button onClick={switchMode}>
-              {playing ? <Pause size={13} /> : <Play size={13} />}
-              {playing ? 'Motion off' : 'Enable 3D'}
-            </button>
-          )}
-          <a
-            href="#work"
-            onClick={(e) => {
-              e.preventDefault();
-              history.pushState(null, '', '#work');
-              const el = document.getElementById('work')!;
-              el.focus({ preventScroll: true });
-              el.scrollIntoView({ behavior: 'instant' });
-              syncScroll.current?.();
-              setMenu(false);
-            }}
-          >
-            Skip to projects <ArrowDown size={15} />
-          </a>
-        </div>
         <div className="flight-content">
           {chapters.map((c, i) => (
             <Story key={c.id} index={i} playing={playing} />
@@ -416,17 +411,9 @@ export function Flight() {
               </svg>
               <span>360° camera mount</span>
             </div>
-            <a
-              className="begin"
-              hidden={active !== 0}
-              href="#ranch"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate(1);
-              }}
-            >
+            <div className="begin" aria-hidden hidden={active !== 0}>
               <ArrowDown size={17} /> Scroll to explore
-            </a>
+            </div>
             <div className="flight-progress" aria-hidden />
           </>
         )}
