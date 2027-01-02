@@ -63,7 +63,7 @@ export function Hardware({ motion, robot = false, ready }: Props) {
   }, [ready, invalidate]);
   useFrame(() => {
     const p = motion.progress;
-    group.current.visible = robot ? p >= 38 && p < 59 : p < 31;
+    group.current.visible = robot ? p >= 38 && p < 60 : p < 31;
     if (!group.current.visible) return;
     const expand = robot ? ease(p, 42, 47) - ease(p, 47, 51) : ease(p, 7, 18);
     const reveal = ease(p, 4, 8) - ease(p, 13, 17);
@@ -79,7 +79,6 @@ export function Hardware({ motion, robot = false, ready }: Props) {
         mesh.visible = name === 'shooter' || p > 40.2;
         if (name === 'shooter') {
           wheelCut[0].constant = 0.071 + ease(p, 40.4, 43.5) * 0.55;
-          mesh.material.clippingPlanes = wheelCut;
         }
         const highlight = ease(p, 50, 53);
         mesh.material.color
@@ -88,9 +87,9 @@ export function Hardware({ motion, robot = false, ready }: Props) {
       } else {
         // Slide the rest of the rocket clear before looking back into the threads.
         item.position.y = (shifts[name] || 0) * expand - ease(p, 24, 30.8) * 0.82;
-        if (name === 'airframe' || name === 'upper') mesh.material.wireframe = p > 7.2 && p < 13.5;
         if (name === 'airframe' || name === 'upper') {
-          mesh.material.opacity = 1 - 0.83 * reveal;
+          // Fade through the airframe instead of switching shaders mid-flight.
+          mesh.material.opacity = 1 - 0.91 * reveal;
           mesh.material.depthWrite = reveal < 0.01;
         }
       }
@@ -105,6 +104,7 @@ export function Hardware({ motion, robot = false, ready }: Props) {
             <mesh geometry={geometry} name={name} position={position} scale={scale}>
               <meshStandardMaterial
                 color={paint[name]}
+                clippingPlanes={name === 'shooter' ? wheelCut : null}
                 vertexColors={!!geometry.attributes.color}
                 metalness={name === 'descorer' ? 0.12 : 0.46}
                 roughness={name === 'upper' ? 0.41 : 0.35}

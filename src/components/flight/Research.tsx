@@ -86,7 +86,7 @@ export function Wind({ motion }: { motion: Motion }) {
   useEffect(() => () => lines.dispose(), [lines]);
   useFrame(() => {
     const p = motion.progress;
-    ref.current.visible = p >= 59 && p < 76;
+    ref.current.visible = p >= 60 && p < 76;
     ref.current.rotation.set(
       0.38 * (1 - ease(p, 61, 69)),
       0.78 * (1 - ease(p, 60, 70)) - 0.48 * ease(p, 70, 76),

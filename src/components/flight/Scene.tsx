@@ -7,8 +7,8 @@ import { Motion, ease } from './story';
 import { Hardware, Cone } from './Hardware';
 import { Wind, Specimen } from './Research';
 
-type Props = { motion: Motion; robot: boolean; fail: () => void };
-function Stage({ motion, robot, fail }: Props) {
+type Props = { motion: Motion; robot: boolean; specimen: boolean; fail: () => void };
+function Stage({ motion, robot, specimen, fail }: Props) {
   const { gl, camera, scene, invalidate, size, setDpr } = useThree();
   const portrait =
     (size.width <= 850 || size.width <= size.height + 73) &&
@@ -18,6 +18,11 @@ function Stage({ motion, robot, fail }: Props) {
   const dots = useRef<T.Points>(null!);
   const previous = useRef(-1);
   const hover = useRef(0);
+  const mount = useMemo(() => new T.Vector3(), []);
+  // Run before the child meshes sample the playhead. Sleep when inputs settle.
+  useFrame((_, dt) => {
+    if (motion.advance?.(dt)) invalidate();
+  }, -1);
   // Only evaluate sustained animation. Time between isolated scroll events is
   // not frame time. Restore full detail when the camera has settled.
   const samples = useRef({ last: 0, total: 0, count: 0 });
@@ -66,6 +71,17 @@ function Stage({ motion, robot, fail }: Props) {
     };
   }, [gl, scene, fail, motion, invalidate]);
 
+  // Compile the hidden robot materials during idle time before the wheel close-up.
+  useEffect(() => {
+    if (!robotLoaded || motion.progress >= 38 || !window.requestIdleCallback) return;
+    const task = window.requestIdleCallback(() => {
+      if (motion.progress < 38) gl.compile(scene, camera);
+    });
+    return () => window.cancelIdleCallback(task);
+  }, [robotLoaded, gl, camera, motion, scene]);
+
+  // The camera projection changes after the canvas resizes, even while idle.
+  useEffect(() => invalidate(), [invalidate, move]);
   useFrame((_, delta) => {
     const diff = motion.pointer - hover.current;
     if (Math.abs(diff) > 0.001) {
@@ -83,8 +99,10 @@ function Stage({ motion, robot, fail }: Props) {
         (portrait ? Math.max(4.4, 2.55 / aspect) : Math.max(2.5, 3.9 / aspect)) *
         (p < 76 ? 0.12 + 0.88 * ease(p, 60, 65) : 1.22 - 0.21 * ease(p, 76, 86) - 0.78 * ease(p, 88, 92));
       const view = camera as T.PerspectiveCamera;
-      view.fov = 36;
-      view.updateProjectionMatrix();
+      if (view.fov !== 36) {
+        view.fov = 36;
+        view.updateProjectionMatrix();
+      }
       view.position.set(
         portrait ? 0 : -0.19 * aspect * height,
         portrait ? -0.24 * height : 0,
@@ -92,10 +110,19 @@ function Stage({ motion, robot, fail }: Props) {
       );
       view.rotation.set(0, hover.current * 0.012, 0);
     }
+    if (motion.callout && (p < 1.8 || previous.current < 1.8)) {
+      const opacity = ready ? 1 - ease(p, 0.15, 1.8) : 0;
+      motion.callout.style.opacity = String(opacity);
+      if (opacity) {
+        camera.updateMatrixWorld();
+        mount.set(0, 0.815, 0).project(camera);
+        motion.callout.style.transform = `translate3d(${((1 + mount.x) * size.width) / 2}px,${((1 - mount.y) * size.height) / 2}px,0)`;
+      }
+    }
     const curtain =
       ease(p, 37, 38) -
       ease(p, 38, 39.3) +
-      ease(p, 58, 59) -
+      ease(p, 58.2, 60) -
       ease(p, 60, 61.5) +
       ease(p, 74, 76) -
       ease(p, 76, 78) +
@@ -159,7 +186,7 @@ function Stage({ motion, robot, fail }: Props) {
         </Suspense>
       )}
       <Wind motion={motion} />
-      {robot && (
+      {specimen && (
         <Suspense fallback={null}>
           <Specimen motion={motion} />
         </Suspense>
